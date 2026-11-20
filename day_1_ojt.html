@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 1 土木・潛盾工程 OJT 雙向實務教材｜全漢字振仮名・收藏複習・跨單位交叉對話</title>
+  <style>
+    :root {
+      --primary: #0f2b48;
+      --secondary: #1a568c;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --bg: #f4f7fb;
+      --card-bg: #ffffff;
+      --jp-text: #0f172a;
+      --zh-text: #1e3a8a;
+      --kana: #c2410c;
+      --pinyin: #6d28d9;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --warning: #b45309;
+      --danger: #b91c1c;
+      --radius: 12px;
+      --shadow: 0 4px 12px rgba(15, 43, 72, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: #334155;
+      line-height: 1.85;
+    }
+
+    /* Ruby Furigana */
+    ruby { ruby-position: over; }
+    rt {
+      font-size: 0.62em;
+      color: var(--kana);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .hide-furigana rt, .hide-furigana .bi-kana, .hide-furigana .td-kana { display: none !important; }
+    .hide-pinyin .bi-pinyin, .hide-pinyin .td-pinyin { display: none !important; }
+
+    /* Header & Sticky TTS Bar */
+    header {
+      background: linear-gradient(135deg, #0b1e36 0%, #163d6b 100%);
+      color: #fff;
+      padding: 0.9rem 1.5rem 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    }
+    .header-top {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .logo-jp { font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .logo-zh { font-size: 0.88rem; color: #cbd5e1; font-weight: 600; margin-top: 2px; }
+    .badge-tag { background: var(--accent); color: #0f172a; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; }
+
+    .view-toggles { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
+    .toggle-btn {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #fff;
+      padding: 0.36rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .toggle-btn:hover { background: rgba(255,255,255,0.24); }
+    .toggle-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+
+    /* TTS Control Bar */
+    .tts-bar {
+      max-width: 1320px;
+      margin: 0.6rem auto 0;
+      padding-top: 0.5rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+    .tts-group { display: flex; align-items: center; gap: 0.4rem; }
+    .tts-btn {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      padding: 0.24rem 0.58rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .tts-btn:hover { background: rgba(255,255,255,0.28); }
+    .tts-btn.active { background: #22c55e; color: #052e16; border-color: #22c55e; }
+    .tts-slider { width: 90px; accent-color: var(--accent); cursor: pointer; }
+    .tts-status { font-size: 0.76rem; color: #93c5fd; margin-left: auto; }
+
+    /* Navigation Tabs */
+    .nav-bar { background: #081627; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .nav-tabs {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding: 0.55rem 1.5rem;
+      max-width: 1320px;
+      margin: 0 auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #94a3b8;
+      padding: 0.45rem 0.85rem;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: left;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .tab-btn.active { background: var(--secondary); color: #fff; border-color: rgba(255,255,255,0.22); }
+    .tab-sub { font-size: 0.71rem; opacity: 0.85; font-weight: 500; display: block; }
+
+    /* Main Layout */
+    main { max-width: 1320px; margin: 1.5rem auto 3rem; padding: 0 1.25rem; }
+    .tab-content { display: none; animation: fadeIn 0.25s ease-out; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+    }
+    .card-header-block {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .card-title-jp { font-size: 1.18rem; font-weight: 800; color: var(--primary); }
+    .card-title-zh { font-size: 0.96rem; font-weight: 700; color: var(--secondary); margin-top: 2px; }
+
+    /* Topic Pills */
+    .topic-badge-a { background: #dbeafe; color: #1e40af; padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
+    .topic-badge-b { background: #fef3c7; color: #92400e; padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
+    .unit-badge { background: #ede9fe; color: #5b21b6; padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
+
+    /* Bilingual Interlinear Block (上日下中) */
+    .bi-block {
+      background: #f8fafc;
+      border-left: 4px solid var(--secondary);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .bi-block.topic-b { border-left-color: var(--accent); }
+    .bi-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; gap: 0.5rem; flex-wrap: wrap; }
+    .bi-label { font-size: 0.82rem; font-weight: 800; color: var(--primary); }
+    .bi-jp { font-size: 1.06rem; font-weight: 700; color: var(--jp-text); margin-bottom: 0.3rem; }
+    .bi-zh { font-size: 0.96rem; font-weight: 600; color: var(--zh-text); border-top: 1px dashed #cbd5e1; padding-top: 0.45rem; margin-top: 0.35rem; }
+    .bi-pinyin { font-size: 0.82rem; color: var(--pinyin); font-weight: 500; margin-top: 0.15rem; }
+
+    /* Action buttons (Audio & Bookmark) */
+    .btn-group-sm { display: inline-flex; gap: 0.35rem; align-items: center; }
+    .audio-btn {
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+      border-radius: 6px;
+      padding: 0.2rem 0.55rem;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.15s;
+    }
+    .audio-btn:hover { background: #bae6fd; }
+    .fav-btn {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #64748b;
+      border-radius: 6px;
+      padding: 0.2rem 0.55rem;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+    .fav-btn:hover { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
+    .fav-btn.saved { background: #fef3c7; border-color: #d97706; color: #b45309; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 1rem 0; }
+    .styled-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .styled-table th { background: #f1f5f9; text-align: left; padding: 0.75rem 0.9rem; border-bottom: 2px solid var(--border); }
+    .styled-table td { padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .styled-table tr:hover td { background: #f8fafc; }
+    .th-jp { font-weight: 800; color: var(--primary); font-size: 0.9rem; }
+    .th-zh { font-weight: 600; color: var(--secondary); font-size: 0.78rem; }
+    .td-jp { font-weight: 700; color: var(--jp-text); }
+    .td-kana { font-size: 0.78rem; color: var(--kana); }
+    .td-zh { font-weight: 600; color: var(--zh-text); }
+    .td-pinyin { font-size: 0.78rem; color: var(--pinyin); }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+
+    /* SVG Diagram & Callout Cards */
+    .diagram-container {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin: 1rem 0;
+      text-align: center;
+    }
+    .diagram-caption-jp { font-size: 0.95rem; font-weight: 800; color: var(--primary); margin-top: 0.6rem; }
+    .diagram-caption-zh { font-size: 0.84rem; font-weight: 600; color: var(--secondary); }
+    .callout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0.85rem; margin-top: 1rem; text-align: left; }
+    .callout-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .callout-card:hover { border-color: var(--secondary); background: #eff6ff; }
+    .callout-num {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-right: 6px;
+    }
+    .callout-maskable.masked .mask-target {
+      filter: blur(6px);
+      user-select: none;
+      background: #cbd5e1;
+      color: transparent;
+      border-radius: 4px;
+    }
+
+    /* Badges */
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; }
+    .badge-official { background: #e0e7ff; color: #3730a3; }
+    .badge-industry { background: #dbeafe; color: #1e40af; }
+    .badge-company { background: #fef3c7; color: #92400e; }
+    .badge-slang { background: #fee2e2; color: #991b1b; }
+
+    /* Search & Filter */
+    .search-box { display: flex; gap: 0.75rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+    .search-input { flex: 1; min-width: 220px; padding: 0.6rem 0.9rem; border: 1px solid var(--border); border-radius: 7px; font-size: 0.9rem; }
+    .filter-select { padding: 0.6rem 0.9rem; border: 1px solid var(--border); border-radius: 7px; font-size: 0.88rem; background: #fff; }
+
+    /* Cloze / Masking Mode */
+    .cloze-blank {
+      display: inline-block;
+      min-width: 90px;
+      padding: 0 8px;
+      border-bottom: 2px dashed var(--accent);
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 800;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cloze-blank.hidden-word {
+      color: transparent;
+      background: #e2e8f0;
+      border-bottom-color: var(--secondary);
+    }
+
+    /* Dialogue Bubbles */
+    .dialogue-thread { display: flex; flex-direction: column; gap: 1rem; margin: 1rem 0; }
+    .chat-bubble { padding: 1rem 1.15rem; border-radius: 12px; max-width: 94%; }
+    .bubble-jp { background: #eff6ff; border: 1px solid #bfdbfe; align-self: flex-start; }
+    .bubble-tw { background: #fefce8; border: 1px solid #fde68a; align-self: flex-end; }
+    .bubble-unit3 { background: #f3e8ff; border: 1px solid #d8b4fe; align-self: flex-start; }
+    .speaker-meta { font-size: 0.82rem; font-weight: 800; margin-bottom: 0.4rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+    .hide-b-col .bubble-tw .bi-jp,
+    .hide-b-col .bubble-tw .bi-zh,
+    .hide-b-col .bubble-tw .bi-pinyin {
+      filter: blur(6px);
+      transition: filter 0.2s;
+    }
+    .hide-b-col .bubble-tw:hover .bi-jp,
+    .hide-b-col .bubble-tw:hover .bi-zh,
+    .hide-b-col .bubble-tw:hover .bi-pinyin {
+      filter: none;
+    }
+
+    /* Flashcard Review Box */
+    .flashcard-stage {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 2px solid var(--secondary);
+      border-radius: 14px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      margin: 1rem 0;
+      transition: transform 0.15s;
+    }
+    .flashcard-stage:hover { transform: translateY(-2px); }
+    .fc-front { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .fc-back { margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed #94a3b8; width: 100%; max-width: 680px; }
+    .fc-controls { display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.75rem; }
+    .fc-btn { padding: 0.45rem 1rem; border-radius: 7px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
+    .fc-btn:hover { background: #f1f5f9; }
+    .fc-btn.mastered { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .fc-btn.review { background: #fef3c7; border-color: #d97706; color: #92400e; }
+
+    /* Quiz */
+    .quiz-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem; margin-bottom: 1.1rem; }
+    .quiz-question-jp { font-weight: 800; font-size: 0.98rem; color: var(--primary); margin-bottom: 0.2rem; }
+    .quiz-question-zh { font-weight: 600; font-size: 0.9rem; color: var(--secondary); margin-bottom: 0.75rem; }
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .quiz-opt-btn { text-align: left; padding: 0.7rem 0.9rem; border: 1px solid var(--border); background: #f8fafc; border-radius: 7px; cursor: pointer; font-size: 0.86rem; transition: all 0.2s; }
+    .quiz-opt-btn:hover:not(:disabled) { background: #edf2f7; border-color: var(--secondary); }
+    .quiz-opt-btn.correct { background: #dcfce7 !important; border-color: var(--success) !important; color: #166534 !important; font-weight: 700; }
+    .quiz-opt-btn.wrong { background: #fee2e2 !important; border-color: var(--danger) !important; color: #991b1b !important; }
+    .quiz-feedback { margin-top: 0.65rem; padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.86rem; display: none; }
+    .quiz-feedback.show { display: block; }
+    .feedback-correct { background: #f0fdf4; color: #15803d; border-left: 4px solid var(--success); }
+    .feedback-wrong { background: #fef2f2; color: #b91c1c; border-left: 4px solid var(--danger); }
+
+    /* Safety Causal Chain */
+    .chain-box { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.75rem 0; }
+    .chain-step { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 0.85rem; font-size: 0.84rem; flex: 1; min-width: 160px; }
+    .chain-arrow { font-weight: 900; color: var(--accent); font-size: 1.1rem; }
+
+    .hw-area { width: 100%; min-height: 110px; padding: 0.8rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; font-family: inherit; margin-top: 0.5rem; }
+
+    @media (max-width: 768px) {
+      header { padding: 0.85rem 1rem; }
+      .grid-2, .quiz-options { grid-template-columns: 1fr; }
+      .chat-bubble { max-width: 100%; }
+      .tts-status { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <div class="logo-jp">
+        <span>🚇 Day 1 <ruby>土木<rt>どぼく</rt></ruby>・シールド<ruby>工事<rt>こうじ</rt></ruby> OJT <ruby>双方向<rt>そうほうこう</rt></ruby><ruby>実務<rt>じつむ</rt></ruby><ruby>教材<rt>きょうざい</rt></ruby></span>
+        <span class="badge-tag">全漢字振仮名・收藏複習・跨單位對話</span>
+      </div>
+      <div class="logo-zh">土木・潛盾工程專業日語 OJT：工作井地下水判讀（主題 A）＆ 潛盾機吊入界面協調（主題 B）</div>
+    </div>
+    <div class="view-toggles">
+      <button id="furiganaToggle" class="toggle-btn active" onclick="toggleAnnotation('furigana')">あ 振仮名：開</button>
+      <button id="pinyinToggle" class="toggle-btn active" onclick="toggleAnnotation('pinyin')">🔤 漢語拼音：開</button>
+      <button class="toggle-btn" onclick="jumpToFavorites()">⭐ 收藏夾 (<span id="favCountBadge">0</span>)</button>
+      <button class="toggle-btn" onclick="window.print()">🖨️ 列印 / PDF</button>
+    </div>
+  </div>
+
+  <!-- TTS Control Bar -->
+  <div class="tts-bar">
+    <div class="tts-group">
+      <span>🎙️ 語音控制：</span>
+      <button class="tts-btn" onclick="pauseTTS()">⏸ 暫停</button>
+      <button class="tts-btn" onclick="resumeTTS()">▶ 繼續</button>
+      <button class="tts-btn" onclick="stopTTS()">⏹ 停止</button>
+    </div>
+    <div class="tts-group">
+      <span>⏩ 語速：</span>
+      <input type="range" id="ttsRate" class="tts-slider" min="0.5" max="1.5" step="0.1" value="1.0" oninput="updateRateLabel()" />
+      <span id="rateLabel">1.0x</span>
+    </div>
+    <div class="tts-group">
+      <button id="selectionReadBtn" class="tts-btn" onclick="toggleSelectionRead()">🖱️ 畫詞發音：關</button>
+    </div>
+    <span class="tts-status" id="ttsStatus">優先語音：Nanami (JP) / HsiaoChen (TW)</span>
+  </div>
+</header>
+
+<div class="nav-bar">
+  <div class="nav-tabs" id="navTabs">
+    <button class="tab-btn active" data-tab="tab1" onclick="switchTab('tab1', this)">
+      <div>01｜總覽與雙語短文</div>
+      <span class="tab-sub">主題 A ＆ B 全漢字標音</span>
+    </button>
+    <button class="tab-btn" data-tab="tab2" onclick="switchTab('tab2', this)">
+      <div>02｜看圖說名稱・剖面圖</div>
+      <span class="tab-sub">SVG 編號標註與遮罩訓練</span>
+    </button>
+    <button class="tab-btn" data-tab="tab3" onclick="switchTab('tab3', this)">
+      <div>03｜四層專業術語庫</div>
+      <span class="tab-sub">26+ 核心單字・收藏篩選</span>
+    </button>
+    <button class="tab-btn" data-tab="tab4" onclick="switchTab('tab4', this)">
+      <div>04｜十大文型與口說遮罩</div>
+      <span class="tab-sub">「～とは言い切れない」「～をもって」</span>
+    </button>
+    <button class="tab-btn" data-tab="tab5" onclick="switchTab('tab5', this)">
+      <div>05｜正常異常・安全因果鏈</div>
+      <span class="tab-sub">四種判斷用語與權限邊界</span>
+    </button>
+    <button class="tab-btn" data-tab="tab6" onclick="switchTab('tab6', this)">
+      <div>06｜現場對話 ＆ 跨單位交叉對話</div>
+      <span class="tab-sub">晨會/協調會 ＋ 5 則不同單位交叉對話</span>
+    </button>
+    <button class="tab-btn" data-tab="tab7" onclick="switchTab('tab7', this)">
+      <div>07｜閃卡複習・收藏夾・測驗</div>
+      <span class="tab-sub">翻卡記憶 ＆ 8 題實戰測驗</span>
+    </button>
+  </div>
+</div>
+
+<main id="appContainer">
+
+  <!-- ==================== TAB 1: OVERVIEW & TEXTS ==================== -->
+  <div id="tab1" class="tab-content active">
+    <div class="card">
+      <div class="card-header-block">
+        <div>
+          <div class="card-title-jp">📌 <ruby>本日<rt>ほんじつ</rt></ruby>の<ruby>学習目標<rt>がくしゅうもくひょう</rt></ruby>と<ruby>位置<rt>いち</rt></ruby>づけ</div>
+          <div class="card-title-zh">Day 1 學習目標、核心能力與假設案例定位</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th><div class="th-jp"><ruby>項目<rt>こうもく</rt></ruby></div><div class="th-zh">項目</div></th>
+              <th><div class="th-jp"><ruby>内容<rt>ないよう</rt></ruby>（<ruby>上日下中<rt>じょうにちげちゅう</rt></ruby>・<ruby>双方向学習<rt>そうほうこうがくしゅう</rt></ruby>）</div><div class="th-zh">今日內容</div></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="topic-badge-a">主題 A｜施工技術</span></td>
+              <td>
+                <div class="td-jp"><ruby>立坑<rt>たてこう</rt></ruby>の<ruby>外<rt>そと</rt></ruby>で、<ruby>深<rt>ふか</rt></ruby>い<ruby>観測井<rt>かんそくせい</rt></ruby>だけ<ruby>水位<rt>すいい</rt></ruby>が<ruby>下<rt>さ</rt></ruby>がった<ruby>理由<rt>りゆう</rt></ruby>をどう<ruby>読<rt>よ</rt></ruby>むか</div>
+                <div class="td-zh">工作井抽水後，為什麼深、淺兩口觀測井的水位反應不同？工程師能下什麼結論？</div>
+                <div class="td-pinyin">Gōngzuòjǐng chōushuǐ hòu, wèishénme shēn, qiǎn liǎng kǒu guāncèjǐng de shuǐwèi fǎnyìng bùtóng?</div>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="topic-badge-b">主題 B｜工程協調</span></td>
+              <td>
+                <div class="td-jp">シールド<ruby>機<rt>き</rt></ruby>の<ruby>吊<rt>つ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>み<ruby>前<rt>まえ</rt></ruby>に、<ruby>搬入口<rt>はんにゅうこう</rt></ruby>の<ruby>寸法<rt>すんぽう</rt></ruby>の<ruby>食<rt>く</rt></ruby>い<ruby>違<rt>ちが</rt></ruby>いをどう<ruby>解消<rt>かいしょう</rt></ruby>するか</div>
+                <div class="td-zh">潛盾機即將吊入工作井，土建圖與設備圖的開口尺寸卻對不起來，協調會要怎麼收尾？</div>
+                <div class="td-pinyin">Qiándùnjī jíjiāng diàorù gōngzuòjǐng, tǔjiàntú yǔ shèbèitú de kāikǒu chǐcùn què duì bù qǐlái.</div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>今日核心能力</strong></td>
+              <td>
+                <div class="td-jp">「<ruby>現時点<rt>げんじてん</rt></ruby>で<ruby>分<rt>わ</rt></ruby>かっていること・<ruby>不足<rt>ふそく</rt></ruby>している<ruby>根拠<rt>こんきょ</rt></ruby>・<ruby>次<rt>つぎ</rt></ruby>に<ruby>誰<rt>だれ</rt></ruby>が<ruby>確認<rt>かくにん</rt></ruby>するか」を<ruby>正確<rt>せいかく</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>える。</div>
+                <div class="td-zh">用日文說清楚「目前知道什麼、還缺哪項證據、下一步由誰確認」，並在日方追問時維持判斷的準確度（N3～N2）。</div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>案例定位與免責</strong></td>
+              <td>
+                <div class="td-zh">兩題均為以台灣捷運地下工程為背景的<strong>假設案例</strong>。人物、觀測結果及會議決議均供教學使用。實際施工與放行依個案設計圖說、契約規範、核定計畫及現場條件辦理。</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 主題 A 短文 -->
+    <div class="card">
+      <div class="card-header-block">
+        <div>
+          <div class="card-title-jp"><span class="topic-badge-a">主題 A</span> <ruby>立坑外<rt>たてこうそと</rt></ruby>の<ruby>深層<rt>しんそう</rt></ruby>・<ruby>浅層<rt>せんそう</rt></ruby><ruby>地下水<rt>ちかすい</rt></ruby>の<ruby>判読<rt>はんどく</rt></ruby></div>
+          <div class="card-title-zh">工作井外深、淺層地下水的判讀（日文專業短文與繁中對照）</div>
+        </div>
+      </div>
+
+      <div class="bi-block">
+        <div class="bi-header">
+          <span class="bi-label">① 先辨認每口井量到哪一層</span>
+          <div class="btn-group-sm">
+            <button class="audio-btn" onclick="speakFromEl(this.closest('.bi-block').querySelector('.bi-jp'), 'ja-JP')">🔊 日文朗讀</button>
+          </div>
+        </div>
+        <div class="bi-jp">
+          <ruby>台湾<rt>たいわん</rt></ruby>の<ruby>地下鉄<rt>ちかてつ</rt></ruby><ruby>工事<rt>こうじ</rt></ruby>で、<ruby>発進立坑<rt>はっしんたてこう</rt></ruby>の<ruby>内側<rt>うちがわ</rt></ruby>に<ruby>設<rt>もう</rt></ruby>けた<ruby>井戸<rt>いど</rt></ruby>から、<ruby>深部<rt>しんぶ</rt></ruby>の<ruby>砂層<rt>さそう</rt></ruby>を<ruby>対象<rt>たいしょう</rt></ruby>に<ruby>揚水<rt>ようすい</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めた。<ruby>翌朝<rt>よくあさ</rt></ruby>、<ruby>立坑<rt>たてこう</rt></ruby>の<ruby>外<rt>そと</rt></ruby>では、<ruby>深<rt>ふか</rt></ruby>い<ruby>観測井<rt>かんそくせい</rt></ruby>の<ruby>水位<rt>すいい</rt></ruby>が<ruby>下<rt>さ</rt></ruby>がった<ruby>一方<rt>いっぽう</rt></ruby>、<ruby>浅<rt>あさ</rt></ruby>い<ruby>観測井<rt>かんそくせい</rt></ruby>には<ruby>目立<rt>めだ</rt></ruby>った<ruby>変化<rt>へんか</rt></ruby>がなかった。<ruby>朝<rt>あさ</rt></ruby>の<ruby>打合<rt>うちあわ</rt></ruby>せで<ruby>日本側<rt>にほんがわ</rt></ruby>から「この<ruby>二本<rt>にほん</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby>は、<ruby>同<rt>おな</rt></ruby>じ<ruby>地下水<rt>ちかすい</rt></ruby>を<ruby>見<rt>み</rt></ruby>ているのですか」と<ruby>質問<rt>しつもん</rt></ruby>が<ruby>出<rt>で</rt></ruby>た。
+        </div>
+        <div class="bi-zh">台灣某捷運工程在始發工作井內設井，開始抽取深部砂層的地下水。隔天早上，工作井外的深層觀測井水位下降，淺層觀測井則無明顯變化。日方在晨會上問：「這兩口井的紀錄，反映的是同一層地下水嗎？」</div>
+        <div class="bi-pinyin">Táiwān mǒu jiéyùn gōngchéng zài shǐfā gōngzuòjǐng nèi shèjǐng, kāishǐ chōuqǔ shēnbù shācéng de dìxiàshuǐ. Gétiān zǎoshang, gōngzuòjǐng wài de shēncéng guāncèjǐng shuǐwèi xiàjiàng, qiǎncéng guāncèjǐng zé wú míngxiǎn biànhuà.</div>
+      </div>
+
+      <div class="bi-block">
+        <div class="bi-header">
+          <span class="bi-label">② 確認濾管、封隔與量測基準</span>
+          <div class="btn-group-sm">
+            <button class="audio-btn" onclick="speakFromEl(this.closest('.bi-block').querySelector('.bi-jp'), 'ja-JP')">🔊 日文朗讀</button>
+          </div>
+        </div>
+        <div class="bi-jp">
+          <ruby>確認<rt>かくにん</rt></ruby>すべきなのは、<ruby>井戸<rt>いど</rt></ruby>の<ruby>底<rt>そこ</rt></ruby>の<ruby>深<rt>ふか</rt></ruby>さよりも、<ruby>地下水<rt>ちかすい</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>込<rt>こ</rt></ruby>むスクリーンの<ruby>位置<rt>いち</rt></ruby>である。<ruby>深<rt>ふか</rt></ruby>い<ruby>井戸<rt>いど</rt></ruby>が<ruby>被圧帯水層<rt>ひあつたいすいそう</rt></ruby>だけに<ruby>通<rt>つう</rt></ruby>じていれば、<ruby>管内<rt>かんない</rt></ruby>の<ruby>水位<rt>すいい</rt></ruby>はその<ruby>層<rt>そう</rt></ruby>の<ruby>水頭<rt>すいとう</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>す。<ruby>観測井<rt>かんそくせい</rt></ruby>の<ruby>設置記録<rt>せっちきろく</rt></ruby>を<ruby>地質柱状図<rt>ちしつちゅうじょうず</rt></ruby>と<ruby>重<rt>かさ</rt></ruby>ね、<ruby>対象層<rt>たいしょうそう</rt></ruby>と、その<ruby>上下<rt>じょうげ</rt></ruby>の<ruby>遮水処理<rt>しゃすいしょり</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>する。また、<ruby>管頭<rt>かんとう</rt></ruby>から<ruby>水面<rt>すいめん</rt></ruby>までの<ruby>距離<rt>きょり</rt></ruby>は、<ruby>管頭<rt>かんとう</rt></ruby>の<ruby>標高<rt>ひょうこう</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>うとそのまま<ruby>比較<rt>ひかく</rt></ruby>できない。
+        </div>
+        <div class="bi-zh">判讀的重點是地下水從哪一段濾管進入井內。若深井只連通受壓含水層，管內水位所反映的就是該層的水頭。應將觀測井設置紀錄與地質柱狀圖套合，確認觀測層位及其上下的止水封隔情形。此外，兩井管頂標高若不同，從管頂量到水面的距離就不能直接拿來比較。</div>
+        <div class="bi-pinyin">Pàndú de zhòngdiǎn shì dìxiàshuǐ cóng nǎ yí duàn lǜguǎn jìnrù jǐngnèi. Ruò shēnjǐng zhǐ liántōng shòuyā hánshuǐcéng, guǎnnèi shuǐwèi suǒ fǎnyìng de jiùshì gāicéng de shuǐtóu.</div>
+      </div>
+
+      <div class="bi-block">
+        <div class="bi-header">
+          <span class="bi-label">③ 把可能原因與施工決策分開說</span>
+          <div class="btn-group-sm">
+            <button class="audio-btn" onclick="speakFromEl(this.closest('.bi-block').querySelector('.bi-jp'), 'ja-JP')">🔊 日文朗讀</button>
+          </div>
+        </div>
+        <div class="bi-jp">
+          そこで<ruby>担当者<rt>たんとうしゃ</rt></ruby>は、<ruby>両井<rt>りょうせい</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby>を<ruby>同<rt>おな</rt></ruby>じ<ruby>基準<rt>きじゅん</rt></ruby>の<ruby>水位標高<rt>すいいひょうこう</rt></ruby>に<ruby>換算<rt>かんさん</rt></ruby>し、<ruby>揚水<rt>ようすい</rt></ruby>の<ruby>開始時刻<rt>かいしじこく</rt></ruby>、<ruby>揚水量<rt>ようすいりょう</rt></ruby>、<ruby>周辺<rt>しゅうへん</rt></ruby>の<ruby>沈下記録<rt>ちんかきろく</rt></ruby>と<ruby>時系列<rt>じけいれつ</rt></ruby>で<ruby>照合<rt>しょうごう</rt></ruby>することにした。<ruby>浅<rt>あさ</rt></ruby>い<ruby>井戸<rt>いど</rt></ruby>の<ruby>反応<rt>はんのう</rt></ruby>が<ruby>小<rt>ちい</rt></ruby>さい<ruby>段階<rt>だんかい</rt></ruby>では、<ruby>周辺<rt>しゅうへん</rt></ruby>への<ruby>影響<rt>えいきょう</rt></ruby>がないとは<ruby>言<rt>い</rt></ruby>い<ruby>切<rt>き</rt></ruby>れない。<ruby>一方<rt>いっぽう</rt></ruby>、<ruby>深<rt>ふか</rt></ruby>い<ruby>井戸<rt>いど</rt></ruby>の<ruby>低下<rt>ていか</rt></ruby>だけで<ruby>地下連続壁<rt>ちかれんぞくへき</rt></ruby>の<ruby>漏水箇所<rt>ろうすいかしょ</rt></ruby>まで<ruby>特定<rt>とくてい</rt></ruby>することも<ruby>難<rt>むずか</rt></ruby>しい。<ruby>次<rt>つぎ</rt></ruby>の<ruby>掘削<rt>くっさく</rt></ruby>に<ruby>移<rt>うつ</rt></ruby>る<ruby>条件<rt>じょうけん</rt></ruby>は、<ruby>設計<rt>せっけい</rt></ruby>で<ruby>想定<rt>そうてい</rt></ruby>した<ruby>水頭<rt>すいとう</rt></ruby>と<ruby>現場<rt>げんば</rt></ruby>の<ruby>管理基準<rt>かんりきじゅん</rt></ruby>に<ruby>照<rt>て</rt></ruby>らして<ruby>確認<rt>かくにん</rt></ruby>する。
+        </div>
+        <div class="bi-zh">因此，承辦工程師決定先將兩井資料換算為同一基準的水位標高，再依時間順序比對開始抽水的時間、抽水量及周邊沉陷紀錄。淺井目前反應小，尚不能斷定周邊未受影響。僅憑深井水位下降，也難以判定地下連續壁究竟哪裡漏水。進入下一階段開挖前，須對照設計採用的水頭條件及現場管理基準，確認開挖條件是否成立。</div>
+        <div class="bi-pinyin">Yīncǐ, chéngbàn gōngchéngshī juédìng xiān jiāng liǎng jǐng zīliào huànsuàn wéi tóngyī jīzhǔn de shuǐwèi biāogāo, zài yī shíjiān shùnxù bǐduì kāishǐ chōushuǐ de shíjiān, chōushuǐliàng jí zhōubiān chénxiàn jìlù.</div>
+      </div>
+
+      <p style="font-size:0.84rem; color:#475569;">
+        <strong>技術依據：</strong>日本地下水觀測資料將觀測層位、濾管深度與井體構造列為選擇觀測條件的重要因素；比較不同井位水位時，須利用高程資料換算水位標高，並區分自由地下水面與受壓地下水的測壓水位。
+        <a href="https://www.cas.go.jp/jp/seisaku/gmpp/guide/technologies/survey.html?utm_source=chatgpt.com" target="_blank" rel="noopener">地下水マネジメント推進プラットフォーム</a>
+      </p>
+    </div>
+
+    <!-- 主題 B 短文 -->
+    <div class="card">
+      <div class="card-header-block">
+        <div>
+          <div class="card-title-jp"><span class="topic-badge-b">主題 B</span> シールド<ruby>機<rt>き</rt></ruby><ruby>吊<rt>つ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>み<ruby>前<rt>まえ</rt></ruby>の<ruby>図面<rt>ずめん</rt></ruby><ruby>取合<rt>とりあ</rt></ruby>い<ruby>調整<rt>ちょうせい</rt></ruby></div>
+          <div class="card-title-zh">潛盾機吊入前的圖說界面協調（日文專業短文與繁中對照）</div>
+        </div>
+      </div>
+
+      <div class="bi-block topic-b">
+        <div class="bi-header">
+          <span class="bi-label">① 同樣叫「開口寬度」，兩組量的是哪一段？</span>
+          <div class="btn-group-sm">
+            <button class="audio-btn" onclick="speakFromEl(this.closest('.bi-block').querySelector('.bi-jp'), 'ja-JP')">🔊 日文朗讀</button>
+          </div>
+        </div>
+        <div class="bi-jp">
+          <ruby>台湾<rt>たいわん</rt></ruby>の<ruby>地下鉄<rt>ちかてつ</rt></ruby><ruby>工事<rt>こうじ</rt></ruby>で、シールド<ruby>機<rt>き</rt></ruby>を<ruby>分割<rt>ぶんかつ</rt></ruby>して<ruby>発進立坑<rt>はっしんたてこう</rt></ruby>に<ruby>吊<rt>つ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>む<ruby>準備<rt>じゅんび</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めていた。<ruby>前日<rt>ぜんじつ</rt></ruby>の<ruby>調整会議<rt>ちょうせいかいぎ</rt></ruby>で、<ruby>土木側<rt>どぼくがわ</rt></ruby>の<ruby>開口詳細図<rt>かいこうしょうさいず</rt></ruby>と<ruby>設備側<rt>せつびがわ</rt></ruby>の<ruby>搬入計画図<rt>はんにゅうけいかくず</rt></ruby>に<ruby>記載<rt>きさい</rt></ruby>された<ruby>幅<rt>はば</rt></ruby>が<ruby>一致<rt>いっち</rt></ruby>しないことが<ruby>分<rt>わ</rt></ruby>かった。<ruby>土木側<rt>どぼくがわ</rt></ruby>はコンクリートの<ruby>内面間<rt>ないめんかん</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>し、<ruby>設備側<rt>せつびがわ</rt></ruby>は<ruby>仮設材<rt>かせつざい</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>付<rt>つ</rt></ruby>けた<ruby>状態<rt>じょうたい</rt></ruby>で<ruby>使<rt>つか</rt></ruby>える<ruby>幅<rt>はば</rt></ruby>を<ruby>想定<rt>そうてい</rt></ruby>していた。<ruby>図面<rt>ずめん</rt></ruby>には、<ruby>寸法<rt>すんぽう</rt></ruby>の<ruby>起点<rt>きてん</rt></ruby>と<ruby>終点<rt>しゅうてん</rt></ruby>が<ruby>明記<rt>めいき</rt></ruby>されていなかった。
+        </div>
+        <div class="bi-zh">台灣某捷運工程準備將潛盾機分塊吊入始發工作井。作業前一天的協調會發現，土建組的開口詳圖與設備組的吊運計畫圖所列寬度不一致。土建組指的是兩側混凝土內緣之間的距離，設備組考慮的則是臨時構件安裝後的可用寬度。圖面沒有明確標出尺寸起訖點。</div>
+        <div class="bi-pinyin">Táiwān mǒu jiéyùn gōngchéng zhǔnbèi jiāng qiándùnjī fēnkuài diàorù shǐfā gōngzuòjǐng. Tǔjiànzǔ zhǐ de shì liǎngcè hùnníngtǔ nèiyuán zhījiān de jùlí, shèbèizǔ kǎolǜ de zéshì línshí gòujiàn ānzhuāng hòu de kěyòng kuāndù.</div>
+      </div>
+
+      <div class="bi-block topic-b">
+        <div class="bi-header">
+          <span class="bi-label">② 同一剖面上，要放進哪三組資料？</span>
+          <div class="btn-group-sm">
+            <button class="audio-btn" onclick="speakFromEl(this.closest('.bi-block').querySelector('.bi-jp'), 'ja-JP')">🔊 日文朗讀</button>
+          </div>
+        </div>
+        <div class="bi-jp">
+          まず<ruby>双方<rt>そうほう</rt></ruby>が<ruby>使用<rt>しよう</rt></ruby>した<ruby>図面<rt>ずめん</rt></ruby>の<ruby>改訂番号<rt>かいていばんごう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>し、<ruby>同<rt>おな</rt></ruby>じ<ruby>断面<rt>だんめん</rt></ruby>に<ruby>寸法線<rt>すんぽうせん</rt></ruby>を<ruby>入<rt>い</rt></ruby>れ<ruby>直<rt>なお</rt></ruby>す。<ruby>土木側<rt>どぼくがわ</rt></ruby>は、<ruby>張<rt>は</rt></ruby>り<ruby>出<rt>だ</rt></ruby>した<ruby>金物<rt>かなもの</rt></ruby>を<ruby>含<rt>ふく</rt></ruby>め、<ruby>搬入経路<rt>はんにゅうけいろ</rt></ruby>が<ruby>最<rt>もっと</rt></ruby>も<ruby>狭<rt>せま</rt></ruby>くなる<ruby>位置<rt>いち</rt></ruby>と、その<ruby>位置<rt>いち</rt></ruby>での<ruby>有効幅<rt>ゆうこうはば</rt></ruby>を<ruby>実測<rt>じっそく</rt></ruby>する。<ruby>設備側<rt>せつびがわ</rt></ruby>は、<ruby>吊<rt>つ</rt></ruby>り<ruby>姿勢<rt>しせい</rt></ruby>に<ruby>応<rt>おう</rt></ruby>じた<ruby>機体<rt>きたい</rt></ruby>の<ruby>外形<rt>がいけい</rt></ruby>に、<ruby>吊<rt>つ</rt></ruby>り<ruby>具<rt>ぐ</rt></ruby>の<ruby>張<rt>は</rt></ruby>り<ruby>出<rt>だ</rt></ruby>しと<ruby>計画上<rt>けいかくじょう</rt></ruby><ruby>必要<rt>ひつよう</rt></ruby>な<ruby>離隔<rt>りかく</rt></ruby>を<ruby>加<rt>くわ</rt></ruby>え、<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>幅<rt>はば</rt></ruby>の<ruby>根拠<rt>こんきょ</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>す。<ruby>入口<rt>いりぐち</rt></ruby>で<ruby>幅<rt>はば</rt></ruby>が<ruby>足<rt>た</rt></ruby>りていても、<ruby>途中<rt>とちゅう</rt></ruby>で<ruby>部材<rt>ぶざい</rt></ruby>と<ruby>干渉<rt>かんしょう</rt></ruby>するおそれがある。
+        </div>
+        <div class="bi-zh">先核對雙方使用圖說的修訂版次，再於同一剖面上重新標示尺寸線。土建組要把凸出的金屬構件算進去，找出吊運路徑最窄的位置並實測該處淨寬。設備組則須依吊運姿態確認機體外形，納入吊具突出範圍及計畫要求的淨距，提出所需寬度的依據。即使入口夠寬，吊入途中仍可能與構件碰撞。</div>
+        <div class="bi-pinyin">Xiān héduì shuāngfāng shǐyòng túshuō de xiūdìng bǎncì, zài yú tóngyī pōumiàn shàng chóngxīn biāoshì chǐcùnxiàn. Tǔjiànzǔ yào bǎ tūchū de jīnshǔ gòujiàn suàn jìnqù, zhǎochū diàoyùn lùjìng zuìzhǎi de wèizhì bìng shícè gāichù jìngkuān.</div>
+      </div>
+
+      <div class="bi-block topic-b">
+        <div class="bi-header">
+          <span class="bi-label">③ 散會前，把暫緩範圍和放行條件寫清楚</span>
+          <div class="btn-group-sm">
+            <button class="audio-btn" onclick="speakFromEl(this.closest('.bi-block').querySelector('.bi-jp'), 'ja-JP')">🔊 日文朗讀</button>
+          </div>
+        </div>
+        <div class="bi-jp">
+          <ruby>会議<rt>かいぎ</rt></ruby>では、<ruby>照合<rt>しょうごう</rt></ruby>が<ruby>済<rt>す</rt></ruby>むまで<ruby>機体<rt>きたい</rt></ruby>の<ruby>吊<rt>つ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>みを<ruby>保留<rt>ほりゅう</rt></ruby>とした。<ruby>仮設材<rt>かせつざい</rt></ruby>の<ruby>移設<rt>いせつ</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>になれば、その<ruby>部材<rt>ぶざい</rt></ruby>の<ruby>役割<rt>やくわり</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>し、<ruby>所定<rt>しょてい</rt></ruby>の<ruby>手続<rt>てつづき</rt></ruby>で<ruby>変更案<rt>へんこうあん</rt></ruby>を<ruby>審査<rt>しんさ</rt></ruby>する。<ruby>議事録<rt>ぎじろく</rt></ruby>には、<ruby>図面<rt>ずめん</rt></ruby>を<ruby>直<rt>なお</rt></ruby>す<ruby>担当者<rt>たんとうしゃ</rt></ruby>、<ruby>回答期限<rt>かいとうきげん</rt></ruby>、<ruby>着手<rt>ちゃくしゅ</rt></ruby>の<ruby>可否<rt>かひ</rt></ruby>を<ruby>判断<rt>はんだん</rt></ruby>する<ruby>責任者<rt>せきにんしゃ</rt></ruby>を<ruby>記載<rt>きさい</rt></ruby>する。<ruby>工程表<rt>こうていひょう</rt></ruby>に<ruby>予定日<rt>よていび</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>っていても、それだけで<ruby>着手<rt>ちゃくしゅ</rt></ruby>できるわけではない。
+        </div>
+        <div class="bi-zh">會議決議，在比對完成前暫緩機體吊入。若須移設臨時構件，應先確認構件功能，再依既定程序審查變更方案。會議紀錄要寫明圖說修正人員、回覆期限，以及判斷能否開始作業的負責人。進度表上即使仍列著原定日期，也不能據此認定已可開工。</div>
+        <div class="bi-pinyin">Huìyì juéyì, zài bǐduì wánchéng qián zànhuǎn jītǐ diàorù. Ruò xū yíshè línshí gòujiàn, yīng xiān quèrèn gòujiàn gōngnéng, zài yī jìdìng chéngxù shěnchá biàngēng fāng'àn.</div>
+      </div>
+
+      <p style="font-size:0.84rem; color:#475569;">
+        <strong>台日文件用語依據：</strong>日本公共工程「工事打合せ簿」區分協議、承諾、指示、提出等處理類別；台灣會議紀錄中的「已提送」「已協調」「已核可」須依實際文件狀態翻譯並確認權責。
+        <a href="https://www.cbr.mlit.go.jp/kisya_manage/app/press/file/20240304_31560c1f6d1fb70300373ea424a66d2e/20240304_65e52a715fcac_upfile.pdf?utm_source=chatgpt.com" target="_blank" rel="noopener">国土交通省 中部地方整備局 工事打合せ簿</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: DIAGRAMS & CALLOUTS ==================== -->
+  <div id="tab2" class="tab-content">
+    <div class="card">
+      <div class="card-header-block">
+        <div>
+          <div class="card-title-jp">🖼️ <ruby>図解<rt>ずかい</rt></ruby>トレーニング（A：<ruby>観測井<rt>かんそくせい</rt></ruby><ruby>断面<rt>だんめん</rt></ruby> ／ B：<ruby>搬入口<rt>はんにゅうこう</rt></ruby><ruby>取合<rt>とりあ</rt></ruby>い）</div>
+          <div class="card-title-zh">工程示意圖編號標註 ＆ 五階段看圖訓練（點擊下方編號卡可切換遮罩自測）</div>
+        </div>
+        <button class="toggle-btn" style="background:var(--primary); color:#fff;" onclick="toggleCalloutMask()">👁️ 一鍵遮罩／顯示圖面名稱</button>
+      </div>
+
+      <!-- SVG A -->
+      <div class="diagram-container">
+        <svg viewBox="0 0 920 380" width="100%" height="310" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; border-radius:8px;">
+          <line x1="20" y1="70" x2="900" y2="70" stroke="#334155" stroke-width="2.5"/>
+          <text x="30" y="55" font-size="12" font-weight="bold" fill="#334155">GL ±0.0m (地表線)</text>
+          <rect x="20" y="70" width="880" height="80" fill="#fef3c7" opacity="0.65"/>
+          <text x="640" y="105" font-size="12" font-weight="bold" fill="#92400e">淺層透水層（自由地下水）</text>
+          <rect x="20" y="150" width="880" height="65" fill="#cbd5e1" opacity="0.75"/>
+          <text x="640" y="185" font-size="12" font-weight="bold" fill="#334155">不透水黏土層（遮水・隔水層）</text>
+          <rect x="20" y="215" width="880" height="145" fill="#dbeafe" opacity="0.75"/>
+          <text x="640" y="295" font-size="12" font-weight="bold" fill="#1e40af">深部砂層（被圧帯水層・受壓含水層）</text>
+
+          <rect x="90" y="70" width="220" height="250" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+          <rect x="74" y="70" width="16" height="280" fill="#64748b" stroke="#0f172a"/>
+          <rect x="310" y="70" width="16" height="280" fill="#64748b" stroke="#0f172a"/>
+          <text x="145" y="135" font-size="13" font-weight="bold" fill="#0f2b48">① 発進立坑</text>
+          <text x="145" y="153" font-size="11" fill="#1e3a8a">(始發工作井)</text>
+
+          <rect x="188" y="190" width="20" height="125" fill="#0284c7" opacity="0.85"/>
+          <text x="145" y="340" font-size="11" font-weight="bold" fill="#0369a1">井內揚水井 (抽水深部砂層)</text>
+
+          <rect x="415" y="55" width="14" height="85" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="415" y="95" width="14" height="35" fill="#f59e0b" stroke="#b45309" stroke-dasharray="3,2"/>
+          <circle cx="422" cy="40" r="12" fill="#0f2b48"/><text x="417" y="44" font-size="11" font-weight="bold" fill="#fff">4</text>
+          <text x="380" y="25" font-size="11" font-weight="bold" fill="#0f172a">淺層観測井 (水頭平穩)</text>
+
+          <rect x="540" y="45" width="16" height="260" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="537" y="150" width="22" height="65" fill="#475569"/>
+          <rect x="540" y="230" width="16" height="65" fill="#2563eb" stroke="#1e3a8a" stroke-dasharray="3,2"/>
+          <circle cx="548" cy="30" r="12" fill="#0f2b48"/><text x="543" y="34" font-size="11" font-weight="bold" fill="#fff">3</text>
+          <text x="515" y="15" font-size="11" font-weight="bold" fill="#dc2626">深層観測井 (水位下降)</text>
+
+          <circle cx="318" cy="110" r="12" fill="#0f2b48"/><text x="313" y="114" font-size="11" font-weight="bold" fill="#fff">2</text>
+          <circle cx="548" cy="182" r="12" fill="#dc2626"/><text x="543" y="186" font-size="11" font-weight="bold" fill="#fff">6</text>
+          <circle cx="548" cy="262" r="12" fill="#0f2b48"/><text x="543" y="266" font-size="11" font-weight="bold" fill="#fff">5</text>
+          <line x1="422" y1="55" x2="548" y2="45" stroke="#dc2626" stroke-dasharray="4,2" stroke-width="1.5"/>
+          <circle cx="485" cy="48" r="12" fill="#d97706"/><text x="480" y="52" font-size="11" font-weight="bold" fill="#fff">7</text>
+        </svg>
+        <div class="diagram-caption-jp">【<ruby>図<rt>ず</rt></ruby> A】<ruby>発進立坑<rt>はっしんたてこう</rt></ruby><ruby>内外<rt>ないがい</rt></ruby>の<ruby>揚水<rt>ようすい</rt></ruby>・<ruby>深浅観測井<rt>しんせんかんそくせい</rt></ruby>・<ruby>被圧帯水層<rt>ひあつたいすいそう</rt></ruby> <ruby>断面模式図<rt>だんめんもしきず</rt></ruby></div>
+        <div class="diagram-caption-zh">【圖 A】始發工作井抽水與井外深、淺層觀測井地質剖面示意圖</div>
+
+        <div class="callout-grid">
+          <div class="callout-card callout-maskable" onclick="this.classList.toggle('masked')">
+            <div class="td-jp"><span class="callout-num">1</span><span class="mask-target"><ruby>発進立坑<rt>はっしんたてこう</rt></ruby></span></div>
+            <div class="td-zh mask-target">始發工作井 (Shǐfā gōngzuòjǐng)</div>
+          </div>
+          <div class="callout-card callout-maskable" onclick="this.classList.toggle('masked')">
+            <div class="td-jp"><span class="callout-num">2</span><span class="mask-target"><ruby>地下連続壁<rt>ちかれんぞくへき</rt></ruby></span></div>
+            <div class="td-zh mask-target">地下連續壁 (Dìxià liánxùbì)</div>
+          </div>
+          <div class="callout-card callout-maskable" onclick="this.classList.toggle('masked')">
+            <div class="td-jp"><span class="callout-num">3</span><span class="mask-target"><ruby>深層観測井<rt>しんそうかんそくせい</rt></ruby>・スクリーン</span></div>
+            <div class="td-zh mask-target">深層觀測井與濾管 (Shēncéng guāncèjǐng yǔ lǜguǎn)</div>
+          </div>
+          <div class="callout-card callout-maskable" onclick="this.classList.toggle('masked')">
+            <div class="td-jp"><span class="callout-num">4</span><span class="mask-target"><ruby>浅層観測井<rt>せんそうかんそくせい</rt></ruby></span></div>
+            <div class="td-zh mask-target">淺層觀測井 (Qiǎncéng guāncèjǐng)</div>
+          </div>
+          <div class="callout-card callout-maskable" onclick="this.classList.toggle('masked')">
+            <div class="td-jp"><span class="callout-num">5</span><span class="mask-target"><ruby>被圧帯水層<rt>ひあつたいすいそう</rt></ruby>・<ruby>水頭<rt>すいとう</rt></ruby></span></div>
+            <div class="td-zh mask-target">受壓含水層與水頭 (Shòuyā hánshuǐcéng yǔ shuǐtóu)</div>
+          </div>
+          <div class="callout-card callout-maskable" onclick="this.classList.toggle('masked')">
+            <div class="td-jp"><span class="callout-num">6</span><span class="mask-target"><ruby>層間遮水<rt>そうかんしゃすい</rt></ruby>・<ruby>止水<rt>しすい</rt></ruby>シール</span></div>
+            <div class="td-zh mask-target">層間止水封隔 (Céngjiān zhǐshuǐ fēnggé)</div>
+          </div>
+          <div class="callout-card callout-maskable" onclick="this.classList.toggle('masked')">
+            <div class="td-jp"><span class="callout-num">7</span><span class="mask-target"><ruby>管頭標高<rt>かんとうひょうこう</rt></ruby> → <ruby>水位標高<rt>すいいひょうこう</rt></ruby><ruby>換算<rt>かんさん</rt></ruby></span></div>
+            <div class="td-zh mask-target">管頂標高換算水位標高 (Guǎndǐng biāogāo huànsuàn)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG B -->
+      <div class="diagram-container">
+        <svg viewBox="0 0 920 340" width="100%" height="280" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; border-radius:8px;">
+          <rect x="110" y="40" width="90" height="260" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
+          <rect x="720" y="40" width="90" height="260" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
+          <text x="118" y="175" font-size="12" font-weight="bold" fill="#fff">混凝土牆</text>
+          <text x="730" y="175" font-size="12" font-weight="bold" fill="#fff">混凝土牆</text>
+          <line x1="200" y1="60" x2="720" y2="60" stroke="#1e40af" stroke-width="2"/>
+          <text x="360" y="52" font-size="12" font-weight="bold" fill="#1e40af">① 土木図：コンクリート内面間（開口詳細図）</text>
+          <rect x="635" y="110" width="85" height="28" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+          <circle cx="655" cy="100" r="10" fill="#dc2626"/>
+          <text x="580" y="96" font-size="11" font-weight="bold" fill="#b45309">② 仮設材（配管受け）張り出し</text>
+          <line x1="200" y1="124" x2="635" y2="124" stroke="#15803d" stroke-width="2.5" stroke-dasharray="5,3"/>
+          <text x="315" y="116" font-size="12" font-weight="bold" fill="#15803d">③ 実測有効幅 (最窄處淨寬)</text>
+          <rect x="280" y="175" width="260" height="105" rx="8" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+          <text x="330" y="232" font-size="13" font-weight="bold" fill="#fff">④ シールド機分割体外形</text>
+          <path d="M 280,175 L 250,150 L 570,150 L 540,175" fill="none" stroke="#dc2626" stroke-width="3"/>
+          <text x="315" y="145" font-size="11" font-weight="bold" fill="#dc2626">⑤ 吊り具の張り出し ＆ 吊り姿勢</text>
+          <line x1="570" y1="205" x2="635" y2="205" stroke="#7c3aed" stroke-width="2.5"/>
+          <text x="550" y="224" font-size="11" font-weight="bold" fill="#6d28d9">⑥ 離隔（淨距）＆ 干渉確認</text>
+        </svg>
+        <div class="diagram-caption-jp">【<ruby>図<rt>ず</rt></ruby> B】シールド<ruby>機<rt>き</rt></ruby><ruby>吊<rt>つ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>み<ruby>搬入口<rt>はんにゅうこう</rt></ruby>・<ruby>有効幅<rt>ゆうこうはば</rt></ruby>・<ruby>仮設材<rt>かせつざい</rt></ruby><ruby>干渉<rt>かんしょう</rt></ruby> チェック<ruby>断面図<rt>だんめんず</rt></ruby></div>
+        <div class="diagram-caption-zh">【圖 B】潛盾機吊入開口有效淨寬、吊具突出與假設材干涉檢查剖面圖</div>
+
+        <div class="callout-grid">
+          <div class="callout-card callout-maskable" onclick="this.classList.toggle('masked')">
+            <div class="td-jp"><span class="callout-num">1</span><span class="mask-target"><ruby>開口詳細図<rt>かいこうしょうさいず</rt></ruby>（<ruby>内面間<rt>ないめんかん</rt></ruby>）</span></div>
+            <div class="td-zh mask-target">開口詳圖／混凝土內緣間距 (Kāikǒu xiángtú)</div>
+          </div>
+          <div class="callout-card callout-maskable" onclick="this.classList.toggle('masked')">
+            <div class="td-jp"><span class="callout-num">2</span><span class="mask-target"><ruby>仮設材<rt>かせつざい</rt></ruby>・<ruby>配管受<rt>はいかんう</rt></ruby>け</span></div>
+            <div class="td-zh mask-target">臨時構件／管線支架 (Línshí gòujiàn / Guǎnxiàn zhījià)</div>
+          </div>
+          <div class="callout-card callout-maskable" onclick="this.classList.toggle('masked')">
+            <div class="td-jp"><span class="callout-num">3</span><span class="mask-target"><ruby>有効幅<rt>ゆうこうはば</rt></ruby>（<ruby>実測値<rt>じっそくち</rt></ruby>）</span></div>
+            <div class="td-zh mask-target">有效淨寬實測值 (Yǒuxiào jìngkuān shícèzhí)</div>
+          </div>
+          <div class="callout-card callout-maskable" onclick="this.classList.toggle('masked')">
+            <div class="td-jp"><span class="callout-num">4</span><span class="mask-target"><ruby>吊<rt>つ</rt></ruby>り<ruby>姿勢<rt>しせい</rt></ruby>・<ruby>機体外形<rt>きたいがいけい</rt></ruby></span></div>
+            <div class="td-zh mask-target">吊運姿態與機體外形 (Diàoyùn zītài)</div>
+          </div>
+          <div class="callout-card callout-maskable" onclick="this.classList.toggle('masked')">
+            <div class="td-jp"><span class="callout-num">5</span><span class="mask-target"><ruby>吊<rt>つ</rt></ruby>り<ruby>具<rt>ぐ</rt></ruby>の<ruby>張<rt>は</rt></ruby>り<ruby>出<rt>だ</rt></ruby>し</span></div>
+            <div class="td-zh mask-target">吊具突出範圍 (Diàojù tūchū fànwéi)</div>
+          </div>
+          <div class="callout-card callout-maskable" onclick="this.classList.toggle('masked')">
+            <div class="td-jp"><span class="callout-num">6</span><span class="mask-target"><ruby>離隔<rt>りかく</rt></ruby>・<ruby>干渉<rt>かんしょう</rt></ruby>チェック</span></div>
+            <div class="td-zh mask-target">淨距與空間碰撞檢查 (Jìngjù yǔ gānshè jiǎnchá)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: VOCABULARY ==================== -->
+  <div id="tab3" class="tab-content">
+    <div class="card">
+      <div class="card-header-block">
+        <div>
+          <div class="card-title-jp">📚 <ruby>専門用語集<rt>せんもんようごしゅう</rt></ruby>（4<ruby>階層分類<rt>かいそうぶんるい</rt></ruby>・<ruby>全漢字振仮名<rt>ぜんかんじふりがな</rt></ruby>・<ruby>登録機能<rt>とうろくきのう</rt></ruby>）</div>
+          <div class="card-title-zh">Day 1 核心專業單字庫（支援 ⭐ 收藏、四層篩選、例句全標假名與語音朗讀）</div>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="termSearch" class="search-input" placeholder="🔍 搜尋關鍵字（日文、假名、繁體中文、漢語拼音）..." onkeyup="filterTerms()" />
+        <select id="topicFilter" class="filter-select" onchange="filterTerms()">
+          <option value="ALL">全部主題 (主題 A + B)</option>
+          <option value="A">主題 A｜地下水判讀</option>
+          <option value="B">主題 B｜吊裝界面協調</option>
+          <option value="FAV">⭐ 僅顯示已收藏單字</option>
+        </select>
+        <select id="levelFilter" class="filter-select" onchange="filterTerms()">
+          <option value="ALL">全四層術語層級</option>
+          <option value="OFFICIAL">① 公式標準規範</option>
+          <option value="INDUSTRY">② 業界慣用語</option>
+          <option value="COMPANY">③ 社内／圖說用語</option>
+          <option value="SLANG">④ 現場口語／易混</option>
+        </select>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1.25rem;">
+        <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:0.9rem;">
+          <strong style="color:#b91c1c;">⚠ 主題 A 易混詞｜「水位降了半公尺」</strong>
+          <p style="font-size:0.86rem; margin-top:0.3rem;">
+            從固定管頂往下量時，水面變低，量得的距離反而變大！勿說「<ruby>水位<rt>すいい</rt></ruby>の<ruby>深度<rt>しんど</rt></ruby>が<ruby>増加<rt>ぞうか</rt></ruby>しました」，應說：
+            <strong>「<ruby>管頭<rt>かんとう</rt></ruby>から<ruby>水面<rt>すいめん</rt></ruby>までの<ruby>距離<rt>きょり</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きくなり、<ruby>水位<rt>すいい</rt></ruby>は 0.5m <ruby>低下<rt>ていか</rt></ruby>しました。」</strong>
+          </p>
+        </div>
+        <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:0.9rem;">
+          <strong style="color:#92400e;">⚠ 主題 B 易混詞｜「淨空不足」</strong>
+          <p style="font-size:0.86rem; margin-top:0.3rem;">
+            日文須補出方向：左右不足用「<strong><ruby>有効幅<rt>ゆうこうはば</rt></ruby>が<ruby>足<rt>た</rt></ruby>りません</strong>」，上方不足用「<strong><ruby>有効高<rt>ゆうこうだか</rt></ruby>さが<ruby>足<rt>た</rt></ruby>りません</strong>」；與支架太近則說「<strong>ブラケットとの<ruby>離隔<rt>りかく</rt></ruby>が<ruby>確保<rt>かくほ</rt></ruby>できません</strong>」。
+          </p>
+        </div>
+      </div>
+
+      <div id="vocabGrid" class="grid-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 4: PATTERNS & CLOZE ==================== -->
+  <div id="tab4" class="tab-content">
+    <div class="card">
+      <div class="card-header-block">
+        <div>
+          <div class="card-title-jp">🧩 <ruby>実践文型<rt>じっせんぶんけい</rt></ruby>10<ruby>選<rt>せん</rt></ruby> ＆ <ruby>穴埋<rt>あなう</rt></ruby>めスピーキング<ruby>練習<rt>れんしゅう</rt></ruby></div>
+          <div class="card-title-zh">十大實用工程文型 ＋ 口說組塊遮罩練習（點擊黃色色塊可隱藏／顯示關鍵詞，支援 ⭐ 收藏）</div>
+        </div>
+        <button class="toggle-btn" style="background:var(--primary); color:#fff;" onclick="toggleAllCloze()">🎯 切換全部遮罩自測</button>
+      </div>
+
+      <h3 style="color:var(--secondary); margin-bottom:0.75rem;">主題 A｜地下水判讀五大文型</h3>
+      <div id="patternsA"></div>
+
+      <h3 style="color:var(--accent); margin:1.5rem 0 0.75rem;">主題 B｜圖說界面協調五大文型</h3>
+      <div id="patternsB"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 5: NORMAL VS ABNORMAL & SAFETY ==================== -->
+  <div id="tab5" class="tab-content">
+    <div class="card">
+      <div class="card-header-block">
+        <div>
+          <div class="card-title-jp">⚖️ <ruby>正常<rt>せいじょう</rt></ruby> vs <ruby>異常判読<rt>いじょうはんどく</rt></ruby> ＆ <ruby>安全因果鎖<rt>あんぜんいんがさ</rt></ruby></div>
+          <div class="card-title-zh">正常 vs 異常徵兆對照、安全因果鏈、四種判斷用語與權限邊界</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th><div class="th-jp"><ruby>項目<rt>こうもく</rt></ruby></div><div class="th-zh">判讀項目</div></th>
+              <th><div class="th-jp"><ruby>正常状態<rt>せいじょうじょうたい</rt></ruby></div><div class="th-zh">正常狀態</div></th>
+              <th><div class="th-jp"><ruby>異常徴候<rt>いじょうちょうこう</rt></ruby></div><div class="th-zh">異常徵兆</div></th>
+              <th><div class="th-jp"><ruby>考<rt>かんが</rt></ruby>えられる<ruby>原因<rt>げんいん</rt></ruby></div><div class="th-zh">可能原因</div></th>
+              <th><div class="th-jp"><ruby>初動対応<rt>しょどうたいおう</rt></ruby></div><div class="th-zh">第一動作</div></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>A｜井外水位反應</strong></td>
+              <td>換算水位標高後，符合設計抽水影響曲線，周邊沉陷在管理值內。</td>
+              <td>單一測點水位驟降或急劇跳動，或鄰近結構物出現異常沉陷趨勢。</td>
+              <td>濾管連通層位誤判、井孔止水封隔失效、連續壁接縫滲漏或計器異常。</td>
+              <td>保留原始紀錄、核對管頭標高與柱狀圖、比對泵浦運轉時序、檢查現場與計器。</td>
+            </tr>
+            <tr>
+              <td><strong>B｜吊裝開口淨寬</strong></td>
+              <td>同版次剖面套合確認，實測最窄處有效淨寬 &ge; 機體外形＋吊具突出＋計畫離隔。</td>
+              <td>圖面起訖點未標示、現場有未入圖之假設材或管線支架突出，淨寬不足。</td>
+              <td>土建僅標示混凝土內緣、設備未計入吊具突出或臨時支架功能未確認。</td>
+              <td>立即保留（暫緩）吊入作業、實測最窄處、套合同一剖面、由權責主管判定。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:1.5rem 0 0.5rem; color:var(--danger);">🛡️ 安全因果鏈（Hazard → Consequence → Stop Condition）</h3>
+      <div class="chain-box">
+        <div class="chain-step"><strong>1. 危害源</strong><br>誤判水頭／開口淨寬不足強行吊入</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-step"><strong>2. 暴露條件</strong><br>未換算管頭標高開挖／未實測最窄處與吊具</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-step"><strong>3. 異常失控</strong><br>湧水・周邊沉陷／機體與既有管架碰撞</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-step"><strong>4. 停止與通報</strong><br>未達管理基準暫緩開挖／照合前保留吊入</div>
+      </div>
+
+      <h3 style="margin:1.5rem 0 0.5rem; color:var(--primary);">📋 晨會四種判斷用語區分（主題 A）</h3>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th><div class="th-jp"><ruby>用語<rt>ようご</rt></ruby></div><div class="th-zh">判斷用語</div></th>
+              <th><div class="th-jp"><ruby>定義<rt>ていぎ</rt></ruby>と<ruby>本題<rt>ほんだい</rt></ruby>での<ruby>位置<rt>いち</rt></ruby>づけ</div><div class="th-zh">本題理解</div></th>
+              <th><div class="th-jp"><ruby>会議<rt>かいぎ</rt></ruby>での<ruby>言<rt>い</rt></ruby>い<ruby>方<rt>かた</rt></ruby></div><div class="th-zh">日文會議說法</div></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><ruby>設計上<rt>せっけいじょう</rt></ruby>の<ruby>要求事項<rt>ようきゅうじこう</rt></ruby></strong><br><span class="td-zh">設計要求</span></td>
+              <td>本階段開挖必須滿足的設計條件，須回查設計圖說與計算前提。</td>
+              <td>この<ruby>掘削段階<rt>くっさくだんかい</rt></ruby>で<ruby>満<rt>み</rt></ruby>たすべき<ruby>水頭条件<rt>すいとうじょうけん</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>します。 <button class="audio-btn" onclick="speakFromEl(this.parentElement, 'ja-JP')">🔊</button></td>
+            </tr>
+            <tr>
+              <td><strong><ruby>施工管理値<rt>せこうかんりち</rt></ruby></strong><br><span class="td-zh">施工管理值</span></td>
+              <td>核定施工或監測計畫中用來管理施工的目標、範圍或判斷值。</td>
+              <td>この<ruby>管理値<rt>かんりち</rt></ruby>は、どの<ruby>観測井<rt>かんそくせい</rt></ruby>の、どの<ruby>段階<rt>だんかい</rt></ruby>に<ruby>適用<rt>てきよう</rt></ruby>しますか。 <button class="audio-btn" onclick="speakFromEl(this.parentElement, 'ja-JP')">🔊</button></td>
+            </tr>
+            <tr>
+              <td><strong><ruby>警戒値<rt>けいかいち</rt></ruby></strong><br><span class="td-zh">警戒值</span></td>
+              <td>用以觸發指定通報、加密觀測或其他應對的門檻（依個案計畫）。</td>
+              <td><ruby>警戒値<rt>けいかいち</rt></ruby>に<ruby>達<rt>たっ</rt></ruby>した<ruby>場合<rt>ばあい</rt></ruby>の<ruby>連絡先<rt>れんらくさき</rt></ruby>と<ruby>対応<rt>たいおう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>します。 <button class="audio-btn" onclick="speakFromEl(this.parentElement, 'ja-JP')">🔊</button></td>
+            </tr>
+            <tr>
+              <td><strong><ruby>異常値<rt>いじょうち</rt></ruby></strong><br><span class="td-zh">異常值</span></td>
+              <td>偏離預期而須查證的讀值；須保留原始紀錄並同時確認現場與計器。</td>
+              <td><ruby>急変<rt>きゅうへん</rt></ruby>した<ruby>値<rt>あたい</rt></ruby>を<ruby>記録<rt>きろく</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>し、<ruby>現地<rt>げんち</rt></ruby>の<ruby>状況<rt>じょうきょう</rt></ruby>と<ruby>計器<rt>けいき</rt></ruby>の<ruby>両方<rt>りょうほう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>します。 <button class="audio-btn" onclick="speakFromEl(this.parentElement, 'ja-JP')">🔊</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 6: DIALOGUES & CROSS-UNIT ==================== -->
+  <div id="tab6" class="tab-content">
+    <!-- 5 Cross-Unit Dialogues -->
+    <div class="card">
+      <div class="card-header-block">
+        <div>
+          <div class="card-title-jp">🤝 <ruby>異部署<rt>いぶしょ</rt></ruby>・<ruby>他単位<rt>たたんい</rt></ruby> <ruby>クロス調整会話<rt>ちょうせいかいわ</rt></ruby>（5<ruby>場面<rt>ばめん</rt></ruby>）</div>
+          <div class="card-title-zh">不同單位交叉協調對話（5 則實務場景：監造×計測×業主×潛盾SV×管線×職安×夜班交接）</div>
+        </div>
+      </div>
+      <div id="crossUnitDialogues"></div>
+    </div>
+
+    <!-- Original 8+8 Dialogues -->
+    <div class="card">
+      <div class="card-header-block">
+        <div>
+          <div class="card-title-jp">💬 <ruby>現場<rt>げんば</rt></ruby>シミュレーション<ruby>会話<rt>かいわ</rt></ruby>（A：8<ruby>往復<rt>おうふく</rt></ruby> ／ B：8<ruby>往復<rt>おうふく</rt></ruby>）</div>
+          <div class="card-title-zh">主題 A 晨會 ＆ 主題 B 協調會基本會話（可遮罩 B 欄台灣工程師回答，進行口譯訓練）</div>
+        </div>
+        <button id="hideBBtn" class="toggle-btn" style="background:var(--primary); color:#fff;" onclick="toggleHideB()">🙈 遮罩 B 欄（懸停顯示）</button>
+      </div>
+
+      <h3 style="color:var(--secondary); margin-bottom:0.5rem;">主題 A｜晨會地下水判讀對話（8 回合）</h3>
+      <div id="dialogueA" class="dialogue-thread"></div>
+
+      <h3 style="color:var(--accent); margin:1.75rem 0 0.5rem;">主題 B｜潛盾機吊入前界面協調會對話（8 回合）</h3>
+      <div id="dialogueB" class="dialogue-thread"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-block">
+        <div>
+          <div class="card-title-jp">🎯 5<ruby>段階<rt>だんかい</rt></ruby><ruby>技術討論<rt>ぎじゅつとうろん</rt></ruby>テーマ（30～60<ruby>秒<rt>びょう</rt></ruby>スピーキング）</div>
+          <div class="card-title-zh">五層次技術討論議題（全漢字標音，先用一句話回答，再指出支持判斷的紀錄）</div>
+        </div>
+      </div>
+      <div id="discussionTables"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 7: REVIEW, FAVORITES, QUIZ & HOMEWORK ==================== -->
+  <div id="tab7" class="tab-content">
+    <!-- Flashcard Review -->
+    <div class="card">
+      <div class="card-header-block">
+        <div>
+          <div class="card-title-jp">🔄 <ruby>復習<rt>ふくしゅう</rt></ruby>フラッシュカード ＆ お<ruby>気<rt>き</rt></ruby>に<ruby>入<rt>い</rt></ruby>り（<ruby>収蔵<rt>しゅうぞう</rt></ruby>）</div>
+          <div class="card-title-zh">主動複習模式：單字與文型翻卡記憶（點擊卡片翻面、可切換僅複習「⭐ 已收藏」或「📌 需再複習」）</div>
+        </div>
+        <div class="btn-group-sm">
+          <select id="fcMode" class="filter-select" onchange="initFlashcards()">
+            <option value="ALL">全部項目（26 單字 ＋ 10 文型）</option>
+            <option value="FAV">⭐ 僅複習已收藏項目</option>
+            <option value="TODO">📌 僅複習「需再複習」項目</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="fcCounter" style="font-size:0.85rem; font-weight:700; color:var(--secondary);">進度：0 / 0</div>
+      <div class="flashcard-stage" onclick="flipFlashcard()">
+        <div class="fc-front" id="fcFront">載入中...</div>
+        <div class="fc-back" id="fcBack" style="display:none;"></div>
+      </div>
+      <div class="fc-controls">
+        <button class="fc-btn" onclick="prevFlashcard()">⬅ 上一張</button>
+        <button class="fc-btn" onclick="speakFlashcard()">🔊 朗讀日文</button>
+        <button class="fc-btn review" onclick="markFlashcard('TODO')">📌 需再複習</button>
+        <button class="fc-btn mastered" onclick="markFlashcard('DONE')">✅ 已熟練</button>
+        <button class="fc-btn" onclick="nextFlashcard()">下一張 ➡</button>
+      </div>
+    </div>
+
+    <!-- Favorites List -->
+    <div class="card" id="favoritesSection">
+      <div class="card-header-block">
+        <div>
+          <div class="card-title-jp">⭐ お<ruby>気<rt>き</rt></ruby>に<ruby>入<rt>い</rt></ruby>り<ruby>リスト<rt></rt></ruby>（<ruby>収蔵夾<rt>しゅうぞうきょう</rt></ruby>）</div>
+          <div class="card-title-zh">我的收藏夾（自動儲存於瀏覽器，隨時點擊移除或朗讀複習）</div>
+        </div>
+        <button class="toggle-btn" style="background:#fee2e2; color:#991b1b; border-color:#fecaca;" onclick="clearFavorites()">🗑️ 清空收藏</button>
+      </div>
+      <div id="favoritesList" class="grid-2"></div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="card">
+      <div class="card-header-block">
+        <div>
+          <div class="card-title-jp">✅ Day 1 <ruby>理解度確認<rt>りかいどかくにん</rt></ruby>テスト（全8<ruby>問<rt>もん</rt></ruby>）</div>
+          <div class="card-title-zh">現場實戰隨堂測驗（全漢字標音，答錯可重測複習）</div>
+        </div>
+        <button class="toggle-btn" style="background:var(--primary); color:#fff;" onclick="renderQuiz()">🔄 重新測驗</button>
+      </div>
+      <div id="quizContainer"></div>
+    </div>
+
+    <!-- Homework -->
+    <div class="card">
+      <div class="card-header-block">
+        <div>
+          <div class="card-title-jp">✍️ <ruby>課後<rt>かご</rt></ruby>タスク（<ruby>日文<rt>にほんご</rt></ruby> 100～150<ruby>字<rt>じ</rt></ruby>）</div>
+          <div class="card-title-zh">課後任務：交班紀錄（主題 A）＆ 會議決議（主題 B）</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:1rem;">
+          <strong>📝 任務 A｜交班紀錄（100～150 字）</strong>
+          <p style="font-size:0.85rem; color:#475569; margin:0.35rem 0;">說明深井與淺井各發生什麼變化、目前能推論到什麼程度，以及接班人要先核對哪一份紀錄。</p>
+          <textarea id="hwA" class="hw-area" placeholder="在此輸入日文交班紀錄..." oninput="updateCount('hwA', 'countA')"></textarea>
+          <div style="font-size:0.8rem; color:var(--secondary); margin-top:4px;">目前字數：<span id="countA">0</span> 字</div>
+        </div>
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:1rem;">
+          <strong>📝 任務 B｜JV 會議決議（100～150 字）</strong>
+          <p style="font-size:0.85rem; color:#475569; margin:0.35rem 0;">交代尺寸差異、土建與設備各自的待辦、回覆期限及放行條件，讓夜班主任看懂今晚哪些作業仍須暫緩。</p>
+          <textarea id="hwB" class="hw-area" placeholder="在此輸入日文會議決議..." oninput="updateCount('hwB', 'countB')"></textarea>
+          <div style="font-size:0.8rem; color:var(--secondary); margin-top:4px;">目前字數：<span id="countB">0</span> 字</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  // ==================== STATE & STORAGE ====================
+  let favorites = [];
+  let reviewStatus = {};
+  try {
+    favorites = JSON.parse(localStorage.getItem("day1_ojt_favs") || "[]");
+    reviewStatus = JSON.parse(localStorage.getItem("day1_ojt_review") || "{}");
+  } catch (e) {}
+
+  function saveState() {
+    try {
+      localStorage.setItem("day1_ojt_favs", JSON.stringify(favorites));
+      localStorage.setItem("day1_ojt_review", JSON.stringify(reviewStatus));
+    } catch (e) {}
+    document.getElementById("favCountBadge").textContent = favorites.length;
+  }
+
+  function toggleFav(id, labelJp, labelZh, plainJp) {
+    const idx = favorites.findIndex(f => f.id === id);
+    if (idx >= 0) favorites.splice(idx, 1);
+    else favorites.push({ id, labelJp, labelZh, plainJp });
+    saveState();
+    renderVocab();
+    renderPatterns(patternsA, "patternsA", false);
+    renderPatterns(patternsB, "patternsB", true);
+    renderCrossUnit();
+    renderFavorites();
+  }
+
+  function isFav(id) { return favorites.some(f => f.id === id); }
+
+  function clearFavorites() {
+    favorites = [];
+    saveState();
+    renderVocab();
+    renderPatterns(patternsA, "patternsA", false);
+    renderPatterns(patternsB, "patternsB", true);
+    renderCrossUnit();
+    renderFavorites();
+  }
+
+  function jumpToFavorites() {
+    const btn = document.querySelector('[data-tab="tab7"]');
+    switchTab("tab7", btn);
+    setTimeout(() => {
+      document.getElementById("favoritesSection").scrollIntoView({ behavior: "smooth" });
+    }, 100);
+  }
+
+  // ==================== DATA (ALL KANJI WITH <ruby>) ====================
+  const vocabData = [
+    { id:"vA1", topic:"A", level:"OFFICIAL", jp:"<ruby>発進立坑<rt>はっしんたてこう</rt></ruby>", plain:"発進立坑", kana:"はっしんたてこう", zh:"始發工作井", pinyin:"shǐfā gōngzuòjǐng", desc:"潛盾機組裝、始發所使用的工作井。", ex:"<ruby>発進立坑<rt>はっしんたてこう</rt></ruby>の<ruby>外<rt>そと</rt></ruby>にも<ruby>観測点<rt>かんそくてん</rt></ruby>があります。" },
+    { id:"vA2", topic:"A", level:"OFFICIAL", jp:"<ruby>揚水<rt>ようすい</rt></ruby>", plain:"揚水", kana:"ようすい", zh:"抽水", pinyin:"chōushuǐ", desc:"本例指以井抽取指定地層的地下水。", ex:"<ruby>昨日<rt>きのう</rt></ruby>から<ruby>深部<rt>しんぶ</rt></ruby>の<ruby>砂層<rt>さそう</rt></ruby>で<ruby>揚水<rt>ようすい</rt></ruby>しています。" },
+    { id:"vA3", topic:"A", level:"INDUSTRY", jp:"<ruby>揚水量<rt>ようすいりょう</rt></ruby>", plain:"揚水量", kana:"ようすいりょう", zh:"抽水量", pinyin:"chōushuǐliàng", desc:"比對紀錄時要交代單位及統計時間。", ex:"<ruby>一時間<rt>いちじかん</rt></ruby>ごとの<ruby>揚水量<rt>ようすいりょう</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>してください。" },
+    { id:"vA4", topic:"A", level:"OFFICIAL", jp:"<ruby>観測井<rt>かんそくせい</rt></ruby>", plain:"観測井", kana:"かんそくせい", zh:"觀測井", pinyin:"guāncèjǐng", desc:"用於觀測地下水狀況的井，須辨識它連通的地層。", ex:"<ruby>観測井<rt>かんそくせい</rt></ruby>は<ruby>立坑<rt>たてこう</rt></ruby>の<ruby>東側<rt>ひがしがわ</rt></ruby>にあります。" },
+    { id:"vA5", topic:"A", level:"INDUSTRY", jp:"スクリーン", plain:"スクリーン", kana:"すくりーん", zh:"濾管、濾水管段", pinyin:"lǜguǎn", desc:"井管中供地下水流入的開孔或開縫區段。", ex:"スクリーンはどの<ruby>砂層<rt>さそう</rt></ruby>に<ruby>入<rt>はい</rt></ruby>っていますか。" },
+    { id:"vA6", topic:"A", level:"OFFICIAL", jp:"<ruby>帯水層<rt>たいすいそう</rt></ruby>", plain:"帯水層", kana:"たいすいそう", zh:"含水層", pinyin:"hánshuǐcéng", desc:"可儲存並傳輸地下水的地層。", ex:"<ruby>二本<rt>にほん</rt></ruby>の<ruby>井戸<rt>いど</rt></ruby>は<ruby>別々<rt>べつべつ</rt></ruby>の<ruby>帯水層<rt>たいすいそう</rt></ruby>を<ruby>観測<rt>かんそく</rt></ruby>しています。" },
+    { id:"vA7", topic:"A", level:"OFFICIAL", jp:"<ruby>被圧地下水<rt>ひあつちかすい</rt></ruby>", plain:"被圧地下水", kana:"ひあつちかすい", zh:"受壓地下水", pinyin:"shòuyā dìxiàshuǐ", desc:"受隔水或弱透水地層拘束，具有壓力水頭的地下水。", ex:"<ruby>深<rt>ふか</rt></ruby>い<ruby>井戸<rt>いど</rt></ruby>では<ruby>被圧地下水<rt>ひあつちかすい</rt></ruby>を<ruby>観測<rt>かんそく</rt></ruby>しています。" },
+    { id:"vA8", topic:"A", level:"OFFICIAL", jp:"<ruby>水頭<rt>すいとう</rt></ruby>", plain:"水頭", kana:"すいとう", zh:"水頭", pinyin:"shuǐtóu", desc:"以水柱高度表示水的能量狀態。", ex:"この<ruby>水位<rt>すいい</rt></ruby>は<ruby>深部<rt>しんぶ</rt></ruby><ruby>砂層<rt>さそう</rt></ruby>の<ruby>水頭<rt>すいとう</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>します。" },
+    { id:"vA9", topic:"A", level:"COMPANY", jp:"<ruby>管頭標高<rt>かんとうひょうこう</rt></ruby>", plain:"管頭標高", kana:"かんとうひょうこう", zh:"管頂標高", pinyin:"guǎndǐng biāogāo", desc:"從管頂向下量測水面深度時，換算水位標高所用的基準。", ex:"<ruby>管頭標高<rt>かんとうひょうこう</rt></ruby>は<ruby>再測量済<rt>さいそくりょうず</rt></ruby>みです。" },
+    { id:"vA10", topic:"A", level:"OFFICIAL", jp:"<ruby>水位標高<rt>すいいひょうこう</rt></ruby>", plain:"水位標高", kana:"すいいひょうこう", zh:"水位標高", pinyin:"shuǐwèi biāogāo", desc:"水面相對共同高程基準的位置，單位與基準須一致。", ex:"<ruby>水位標高<rt>すいいひょうこう</rt></ruby>に<ruby>換算<rt>かんさん</rt></ruby>して<ruby>比較<rt>ひかく</rt></ruby>します。" },
+    { id:"vA11", topic:"A", level:"OFFICIAL", jp:"<ruby>地質柱状図<rt>ちしつちゅうじょうず</rt></ruby>", plain:"地質柱状図", kana:"ちしつちゅうじょうず", zh:"地質柱狀圖、鑽孔柱狀圖", pinyin:"dìzhì zhùzhuàngtú", desc:"依深度呈現地層分布，供核對濾管對應層位。", ex:"<ruby>柱状図<rt>ちゅうじょうず</rt></ruby>にスクリーンの<ruby>区間<rt>くかん</rt></ruby>を<ruby>書<rt>か</rt></ruby>き<ruby>込<rt>こ</rt></ruby>みました。" },
+    { id:"vA12", topic:"A", level:"INDUSTRY", jp:"<ruby>遮水<rt>しゃすい</rt></ruby>", plain:"遮水", kana:"しゃすい", zh:"止水、阻隔水流", pinyin:"zhǐshuǐ", desc:"本例指觀測井孔內的層間封隔，避免不同層位經井孔連通。", ex:"<ruby>観測対象外<rt>かんそくたいしょうがい</rt></ruby>の<ruby>層<rt>そう</rt></ruby>をどう<ruby>遮水<rt>しゃすい</rt></ruby>したか<ruby>確認<rt>かくにん</rt></ruby>します。" },
+    { id:"vA13", topic:"A", level:"SLANG", jp:"<ruby>地下連続壁<rt>ちかれんぞくへき</rt></ruby>", plain:"地下連続壁", kana:"ちかれんぞくへき", zh:"地下連續壁（連續壁）", pinyin:"dìxià liánxùbì", desc:"台灣現場簡稱「連續壁」。詢問漏水須說明位置和依據。", ex:"<ruby>地下連続壁<rt>ちかれんぞくへき</rt></ruby>の<ruby>継手<rt>つぎて</rt></ruby>を<ruby>目視<rt>もくし</rt></ruby>で<ruby>確認<rt>かくにん</rt></ruby>しました。" },
+
+    { id:"vB1", topic:"B", level:"INDUSTRY", jp:"<ruby>吊<rt>つ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>み", plain:"吊り込み", kana:"つりこみ", zh:"吊入、吊放就位", pinyin:"diàorù", desc:"本例指將潛盾機體分塊吊入井內。", ex:"<ruby>機体<rt>きたい</rt></ruby>の<ruby>吊<rt>つ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>みは<ruby>保留<rt>ほりゅう</rt></ruby>です。" },
+    { id:"vB2", topic:"B", level:"INDUSTRY", jp:"<ruby>搬入口<rt>はんにゅうこう</rt></ruby>", plain:"搬入口", kana:"はんにゅうこう", zh:"搬入口、吊裝開口", pinyin:"bānrùkǒu", desc:"設備運入工作井所經的開口。", ex:"<ruby>搬入口<rt>はんにゅうこう</rt></ruby>の<ruby>断面<rt>だんめん</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>してください。" },
+    { id:"vB3", topic:"B", level:"COMPANY", jp:"<ruby>開口詳細図<rt>かいこうしょうさいず</rt></ruby>", plain:"開口詳細図", kana:"かいこうしょうさいず", zh:"開口詳圖", pinyin:"kāikǒu xiángtú", desc:"標示開口位置、尺寸及周邊構造的圖說。", ex:"<ruby>開口詳細図<rt>かいこうしょうさいず</rt></ruby>に<ruby>寸法線<rt>すんぽうせん</rt></ruby>を<ruby>追記<rt>ついき</rt></ruby>します。" },
+    { id:"vB4", topic:"B", level:"OFFICIAL", jp:"<ruby>改訂番号<rt>かいていばんごう</rt></ruby>", plain:"改訂番号", kana:"かいていばんごう", zh:"修訂版次", pinyin:"xiūdìng bǎncì", desc:"辨識同一份圖說歷次修訂的編號。", ex:"<ruby>図番<rt>ずばん</rt></ruby>と<ruby>改訂番号<rt>かいていばんごう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>み<ruby>上<rt>あ</rt></ruby>げてください。" },
+    { id:"vB5", topic:"B", level:"COMPANY", jp:"<ruby>寸法線<rt>すんぽうせん</rt></ruby>", plain:"寸法線", kana:"すんぽうせん", zh:"尺寸線", pinyin:"chǐcùnxiàn", desc:"界定圖示尺寸對應哪兩個位置。", ex:"<ruby>寸法線<rt>すんぽうせん</rt></ruby>の<ruby>端<rt>はし</rt></ruby>は<ruby>金物<rt>かなもの</rt></ruby>の<ruby>内側<rt>うちがわ</rt></ruby>です。" },
+    { id:"vB6", topic:"B", level:"INDUSTRY", jp:"<ruby>有効幅<rt>ゆうこうはば</rt></ruby>", plain:"有効幅", kana:"ゆうこうはば", zh:"有效淨寬", pinyin:"yǒuxiào jìngkuān", desc:"考慮突出物後，某一位置實際可用的寬度。", ex:"<ruby>最<rt>もっと</rt></ruby>も<ruby>狭<rt>せま</rt></ruby>い<ruby>位置<rt>いち</rt></ruby>で<ruby>有効幅<rt>ゆうこうはば</rt></ruby>を<ruby>測<rt>はか</rt></ruby>ります。" },
+    { id:"vB7", topic:"B", level:"OFFICIAL", jp:"<ruby>実測値<rt>じっそくち</rt></ruby>", plain:"実測値", kana:"じっそくち", zh:"實測值", pinyin:"shícèzhí", desc:"在特定時間、位置及安裝狀態下量得的數值。", ex:"<ruby>実測値<rt>じっそくち</rt></ruby>には<ruby>測定位置<rt>そくていいち</rt></ruby>を<ruby>添<rt>そ</rt></ruby>えてください。" },
+    { id:"vB8", topic:"B", level:"INDUSTRY", jp:"<ruby>吊<rt>つ</rt></ruby>り<ruby>具<rt>ぐ</rt></ruby>", plain:"吊り具", kana:"つりぐ", zh:"吊具", pinyin:"diàojù", desc:"吊運荷物所用器具，其突出範圍可能影響通行空間。", ex:"<ruby>吊<rt>つ</rt></ruby>り<ruby>具<rt>ぐ</rt></ruby>の<ruby>張<rt>は</rt></ruby>り<ruby>出<rt>だ</rt></ruby>しを<ruby>図<rt>ず</rt></ruby>に<ruby>入<rt>い</rt></ruby>れました。" },
+    { id:"vB9", topic:"B", level:"INDUSTRY", jp:"<ruby>吊<rt>つ</rt></ruby>り<ruby>姿勢<rt>しせい</rt></ruby>", plain:"吊り姿勢", kana:"つりしせい", zh:"吊運姿態", pinyin:"diàoyùn zītài", desc:"荷物吊起時的方向及傾斜狀態，會影響所占空間。", ex:"<ruby>計画<rt>けいかく</rt></ruby>した<ruby>吊<rt>つ</rt></ruby>り<ruby>姿勢<rt>しせい</rt></ruby>で<ruby>外形<rt>がいけい</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>します。" },
+    { id:"vB10", topic:"B", level:"OFFICIAL", jp:"<ruby>離隔<rt>りかく</rt></ruby>", plain:"離隔", kana:"りかく", zh:"淨距、間距", pinyin:"jìngjù", desc:"兩物件之間須考慮的間隔，本例取值依吊裝計畫。", ex:"<ruby>壁<rt>かべ</rt></ruby>との<ruby>離隔<rt>りかく</rt></ruby>をどこで<ruby>確保<rt>かくほ</rt></ruby>しますか。" },
+    { id:"vB11", topic:"B", level:"INDUSTRY", jp:"<ruby>干渉<rt>かんしょう</rt></ruby>", plain:"干渉", kana:"かんしょう", zh:"干涉、空間衝突", pinyin:"gānshè", desc:"機體或吊具所需空間與既有構件重疊。", ex:"<ruby>途中<rt>とちゅう</rt></ruby>のブラケットと<ruby>干渉<rt>かんしょう</rt></ruby>するおそれがあります。" },
+    { id:"vB12", topic:"B", level:"SLANG", jp:"<ruby>仮設材<rt>かせつざい</rt></ruby>", plain:"仮設材", kana:"かせつざい", zh:"臨時構件、假設工程用構材", pinyin:"línshí gòujiàn", desc:"施工階段使用的構件，移設前須確認功能及影響。", ex:"この<ruby>仮設材<rt>かせつざい</rt></ruby>は<ruby>配管<rt>はいかん</rt></ruby>を<ruby>支持<rt>しじ</rt></ruby>しています。" },
+    { id:"vB13", topic:"B", level:"OFFICIAL", jp:"<ruby>着手<rt>ちゃくしゅ</rt></ruby>の<ruby>可否<rt>かひ</rt></ruby>", plain:"着手の可否", kana:"ちゃくしゅのかひ", zh:"能否開始作業", pinyin:"néngfǒu kāishǐ zuòyè", desc:"對指定工項能否開始所作的決定。", ex:"<ruby>着手<rt>ちゃくしゅ</rt></ruby>の<ruby>可否<rt>かひ</rt></ruby>は<ruby>誰<rt>だれ</rt></ruby>が<ruby>判断<rt>はんだん</rt></ruby>しますか。" }
+  ];
+
+  const patternsA = [
+    { id:"pA1", pat:"～<ruby>一方<rt>いっぽう</rt></ruby>で", plainPat:"～一方で", meaning:"另一方面、相較之下", scene:"並列兩筆不同的觀測結果", jp:"<ruby>深<rt>ふか</rt></ruby>い<ruby>井戸<rt>いど</rt></ruby>では<ruby>水位<rt>すいい</rt></ruby>が<ruby>下<rt>さ</rt></ruby>がった<span class='cloze-blank' onclick='this.classList.toggle(\"hidden-word\")'><ruby>一方<rt>いっぽう</rt></ruby>で</span>、<ruby>浅<rt>あさ</rt></ruby>い<ruby>井戸<rt>いど</rt></ruby>ではほぼ<ruby>横<rt>よこ</rt></ruby>ばいです。", zh:"深井水位下降，淺井則大致持平。", py:"Shēnjǐng shuǐwèi xiàjiàng, qiǎnjǐng zé dàzhì chípíng." },
+    { id:"pA2", pat:"～に<ruby>換算<rt>かんさん</rt></ruby>して", plainPat:"～に換算して", meaning:"換算為……後", scene:"說明兩份資料如何取得共同比較基準", jp:"<ruby>管頭<rt>かんとう</rt></ruby>からの<ruby>深<rt>ふか</rt></ruby>さを<ruby>水位標高<rt>すいいひょうこう</rt></ruby><span class='cloze-blank' onclick='this.classList.toggle(\"hidden-word\")'>に<ruby>換算<rt>かんさん</rt></ruby>して</span><ruby>比較<rt>ひかく</rt></ruby>します。", zh:"將自管頂量得的深度換算成水位標高後比較。", py:"Jiāng zì guǎndǐng liángdé de shēndù huànsuàn chéng shuǐwèi biāogāo hòu bǐjiào." },
+    { id:"pA3", pat:"～と<ruby>照合<rt>しょうごう</rt></ruby>する", plainPat:"～と照合する", meaning:"與……比對", scene:"檢查不同來源的證據", jp:"<ruby>水位<rt>すいい</rt></ruby>が<ruby>下<rt>さ</rt></ruby>がり<ruby>始<rt>はじ</rt></ruby>めた<ruby>時刻<rt>じこく</rt></ruby>をポンプの<ruby>運転記録<rt>うんてんきろく</rt></ruby><span class='cloze-blank' onclick='this.classList.toggle(\"hidden-word\")'>と<ruby>照合<rt>しょうごう</rt></ruby>します</span>。", zh:"將水位開始下降的時間與抽水機運轉紀錄比對。", py:"Jiāng shuǐwèi kāishǐ xiàjiàng de shíjiān yǔ chōushuǐjī yùnzhuǎn jìlù bǐduì." },
+    { id:"pA4", pat:"～だけでは、～とは<ruby>言<rt>い</rt></ruby>い<ruby>切<rt>き</rt></ruby>れない", plainPat:"～だけでは、～とは言い切れない", meaning:"僅憑……還不能斷定……", scene:"回應對方要求立即判定原因", jp:"この<ruby>記録<rt>きろく</rt></ruby><span class='cloze-blank' onclick='this.classList.toggle(\"hidden-word\")'>だけでは</span>、<ruby>壁<rt>かべ</rt></ruby>の<ruby>継手<rt>つぎて</rt></ruby>から<ruby>漏<rt>も</rt></ruby>れている<span class='cloze-blank' onclick='this.classList.toggle(\"hidden-word\")'>とは<ruby>言<rt>い</rt></ruby>い<ruby>切<rt>き</rt></ruby>れません</span>。", zh:"僅憑這筆紀錄，還無法斷定是壁體接縫漏水。", py:"Jǐn píng zhè bǐ jìlù, hái wúfǎ duàndìng shì bìtǐ jiēfèng lòushuǐ." },
+    { id:"pA5", pat:"～に<ruby>照<rt>て</rt></ruby>らして", plainPat:"～に照らして", meaning:"對照……加以判斷", scene:"說明判斷所依據的要求", jp:"<ruby>承認済<rt>しょうにんず</rt></ruby>みの<ruby>管理基準<rt>かんりきじゅん</rt></ruby><span class='cloze-blank' onclick='this.classList.toggle(\"hidden-word\")'>に<ruby>照<rt>て</rt></ruby>らして</span>、<ruby>次<rt>つぎ</rt></ruby>の<ruby>掘削<rt>くっさく</rt></ruby>に<ruby>移<rt>うつ</rt></ruby>れるか<ruby>判断<rt>はんだん</rt></ruby>します。", zh:"對照核定管理基準，判斷能否進入下一階段開挖。", py:"Duìzhào hédìng guǎnlǐ jīzhǔn, pànduàn néngfǒu jìnrù xià yí jiēduàn kāiwā." }
+  ];
+
+  const patternsB = [
+    { id:"pB1", pat:"～を<ruby>含<rt>ふく</rt></ruby>めた", plainPat:"～を含めた", meaning:"包含……在內的", scene:"界定尺寸所涵蓋的範圍", jp:"<ruby>吊<rt>つ</rt></ruby>り<ruby>具<rt>ぐ</rt></ruby><span class='cloze-blank' onclick='this.classList.toggle(\"hidden-word\")'>を<ruby>含<rt>ふく</rt></ruby>めた</span><ruby>最大幅<rt>さいだいはば</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてください。", zh:"請告知包含吊具在內的最大寬度。", py:"Qǐng gàozhī bāohán diàojù zàinèi de zuìdà kuāndù." },
+    { id:"pB2", pat:"～に<ruby>応<rt>おう</rt></ruby>じて", plainPat:"～に応じて", meaning:"依……而定、隨……調整", scene:"解釋設備所需空間會變動", jp:"<ruby>吊<rt>つ</rt></ruby>り<ruby>姿勢<rt>しせい</rt></ruby><span class='cloze-blank' onclick='this.classList.toggle(\"hidden-word\")'>に<ruby>応<rt>おう</rt></ruby>じて</span>、<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>幅<rt>はば</rt></ruby>が<ruby>変<rt>か</rt></ruby>わります。", zh:"所需寬度會隨吊運姿態而改變。", py:"Suǒxū kuāndù huì suí diàoyùn zītài ér gǎibiàn." },
+    { id:"pB3", pat:"～に<ruby>先立<rt>さきだ</rt></ruby>ち", plainPat:"～に先立ち", meaning:"在……之前", scene:"指定前置作業", jp:"<ruby>吊<rt>つ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>み<span class='cloze-blank' onclick='this.classList.toggle(\"hidden-word\")'>に<ruby>先立<rt>さきだ</rt></ruby>ち</span>、<ruby>搬入経路<rt>はんにゅうけいろ</rt></ruby>の<ruby>最狭部<rt>さいきょうぶ</rt></ruby>を<ruby>実測<rt>じっそく</rt></ruby>します。", zh:"吊入前先實測吊運路徑的最窄處。", py:"Diàorù qián xiān shícè diàoyùn lùjìng de zuìzhǎichù." },
+    { id:"pB4", pat:"～を<ruby>条件<rt>じょうけん</rt></ruby>に", plainPat:"～を条件に", meaning:"以……為條件", scene:"設定特定準備作業的執行條件", jp:"<ruby>作業区画<rt>さぎょうくかく</rt></ruby>を<ruby>分<rt>わ</rt></ruby>けること<span class='cloze-blank' onclick='this.classList.toggle(\"hidden-word\")'>を<ruby>条件<rt>じょうけん</rt></ruby>に</span>、<ruby>別区画<rt>べつくかく</rt></ruby>での<ruby>資材整理<rt>しざいせいり</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めます。", zh:"以完成作業區隔為條件，在另一區進行材料整理。", py:"Yǐ wánchéng zuòyè qūgé wéi tiáojiàn, zài lìng yì qū jìnxíng cáiliào zhěnglǐ." },
+    { id:"pB5", pat:"～をもって", plainPat:"～をもって", meaning:"以……作為正式依據或節點", scene:"界定本案何時解除暫緩", jp:"<ruby>本件<rt>ほんけん</rt></ruby>では、<ruby>責任者<rt>せきにんしゃ</rt></ruby>による<ruby>書面<rt>しょめん</rt></ruby>での<ruby>確認<rt>かくにん</rt></ruby><span class='cloze-blank' onclick='this.classList.toggle(\"hidden-word\")'>をもって</span>、<ruby>保留<rt>ほりゅう</rt></ruby>を<ruby>解除<rt>かいじょ</rt></ruby>します。", zh:"在本案，以負責人的書面確認作為解除暫緩的依據。", py:"Zài běn'àn, yǐ fùzérén de shūmiàn quèrèn zuòwéi jiěchú zànhuǎn de yījù." }
+  ];
+
+  // 5 Cross-Unit Dialogues (不同單位交叉對話)
+  const crossUnitData = [
+    {
+      id: "cu1",
+      title: "交叉對話 1｜監造顧問 × JV 土木施工組 × 計測協力廠商（主題 A：標高換算與沉陷比對）",
+      badge: "監造 × 土木 × 計測",
+      turns: [
+        { role: "🔍 監造工程師（顧問公司）", cls: "bubble-jp", jp: "<ruby>計測担当<rt>けいそくたんとう</rt></ruby>へ<ruby>確認<rt>かくにん</rt></ruby>します。<ruby>昨日<rt>きのう</rt></ruby>の<ruby>水位<rt>すいい</rt></ruby>グラフは<ruby>管頭標高<rt>かんとうひょうこう</rt></ruby>で<ruby>補正済<rt>ほせいず</rt></ruby>みですか。", zh: "向計測人員確認一下，昨天的水位圖表已經用管頂標高修正過了嗎？", py: "Xiàng jìcè rényuán quèrèn yíxià, zuótiān de shuǐwèi túbiǎo yǐjīng yòng guǎndǐng biāogāo xiūzhèng guò le ma?" },
+        { role: "📊 計測協力廠商", cls: "bubble-unit3", jp: "いいえ、<ruby>生<rt>なま</rt></ruby>データのまま<ruby>出力<rt>しゅつりょく</rt></ruby>していました。<ruby>本日<rt>ほんじつ</rt></ruby><ruby>正午<rt>しょうご</rt></ruby>までに<ruby>水位標高<rt>すいいひょうこう</rt></ruby>に<ruby>換算<rt>かんさん</rt></ruby>し<ruby>直<rt>なお</rt></ruby>し、<ruby>周辺<rt>しゅうへん</rt></ruby>の<ruby>沈下計<rt>ちんかけい</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じ<ruby>時間軸<rt>じかんじく</rt></ruby>で<ruby>再提出<rt>さいていしゅつ</rt></ruby>します。", zh: "還沒，目前是直接輸出原始讀數。今天中午以前會重新換算成水位標高，並與周邊沉陷計對齊時間軸後重新提交。", py: "Hái méi, mùqián shì zhíjiē shūchū yuánshǐ dúshù. Jīntiān zhōngwǔ yǐqián huì chóngxīn huànsuàn." },
+        { role: "👷 JV 土木施工組", cls: "bubble-tw", jp: "<ruby>当社<rt>とうしゃ</rt></ruby>も<ruby>ポンプ<rt>ぽんぷ</rt></ruby>の<ruby>運転時刻<rt>うんてんじこく</rt></ruby>と<ruby>揚水量<rt>ようすいりょう</rt></ruby>を<ruby>渡<rt>わた</rt></ruby>しますので、<ruby>三者<rt>さんしゃ</rt></ruby>で<ruby>時系列<rt>じけいれつ</rt></ruby>を<ruby>照合<rt>しょうごう</rt></ruby>しましょう。", zh: "我們也會把抽水機運轉時刻與抽水量交給你們，三方一起做時序比對。", py: "Wǒmen yě huì bǎ chōushuǐjī yùnzhuǎn shíkè yǔ chōushuǐliàng jiāogěi nǐmen." }
+      ]
+    },
+    {
+      id: "cu2",
+      title: "交叉對話 2｜業主（捷運局工務所）× JV 所長 × 承辦工程師（主題 A：開挖放行與管理値界線）",
+      badge: "業主 × JV所長 × 承辦",
+      turns: [
+        { role: "🏛️ 業主代表（捷運局工務所）", cls: "bubble-jp", jp: "<ruby>浅<rt>あさ</rt></ruby>い<ruby>井戸<rt>いど</rt></ruby>が<ruby>横<rt>よこ</rt></ruby>ばいなら、<ruby>次<rt>つぎ</rt></ruby>の<ruby>掘削段階<rt>くっさくだんかい</rt></ruby>へ<ruby>入<rt>はい</rt></ruby>っても<ruby>問題<rt>もんだい</rt></ruby>ないと<ruby>判断<rt>はんだん</rt></ruby>してよいですか。", zh: "如果淺井水位持平，可以判定進入下一階段開挖沒問題嗎？", py: "Rúguǒ qiǎnjǐng shuǐwèi chípíng, kěyǐ pàndìng jìnrù xià yí jiēduàn kāiwā méi wèntí ma?" },
+        { role: "👨‍💼 JV 承辦工程師", cls: "bubble-tw", jp: "<ruby>現時点<rt>げんじてん</rt></ruby>では、<ruby>影響<rt>えいきょう</rt></ruby>がないとは<ruby>言<rt>い</rt></ruby>い<ruby>切<rt>き</rt></ruby>れません。<ruby>設計<rt>せっけい</rt></ruby>で<ruby>想定<rt>そうてい</rt></ruby>した<ruby>水頭条件<rt>すいとうじょうけん</rt></ruby>と<ruby>施工管理値<rt>せこうかんりち</rt></ruby>に<ruby>照<rt>て</rt></ruby>らした<ruby>照合表<rt>しょうごうひょう</rt></ruby>がまだ<ruby>未完<rt>みかん</rt></ruby>です。", zh: "現階段還不能斷定沒有影響。對照設計水頭條件與施工管理值的比對表尚未完成。", py: "Xiànjiēduàn hái bùnéng duàndìng méiyǒu yǐngxiǎng." },
+        { role: "🇯🇵 JV 所長", cls: "bubble-unit3", jp: "<ruby>承知<rt>しょうち</rt></ruby>しました。<ruby>夕方<rt>ゆうがた</rt></ruby>までに<ruby>照合結果<rt>しょうごうけっか</rt></ruby>を<ruby>提出<rt>ていしゅつ</rt></ruby>し、<ruby>監督員<rt>かんとくいん</rt></ruby>の<ruby>承認<rt>しょうにん</rt></ruby>をもって<ruby>掘削<rt>くっさく</rt></ruby>に<ruby>着手<rt>ちゃくしゅ</rt></ruby>します。", zh: "了解。傍晚前會提送比對結果，待監造／業主核可後再行開挖。", py: "Liǎojiě. Bàngwǎn qián huì tísòng bǐduì jiéguǒ." }
+      ]
+    },
+    {
+      id: "cu3",
+      title: "交叉對話 3｜土木施工組 × 設備組 × 潛盾機製造商 SV（主題 B：有效淨寬與吊具外形套合）",
+      badge: "土木 × 設備 × 日籍SV",
+      turns: [
+        { role: "🔧 潛盾機製造商 SV（日籍技師）", cls: "bubble-jp", jp: "<ruby>前胴<rt>まえどう</rt></ruby>の<ruby>分割体<rt>ぶんかつたい</rt></ruby>を<ruby>吊<rt>つ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>む<ruby>際<rt>さい</rt></ruby>、<ruby>吊<rt>つ</rt></ruby>り<ruby>具<rt>ぐ</rt></ruby>を含めた<ruby>最大幅<rt>さいだいはば</rt></ruby>は<ruby>片側<rt>かたがわ</rt></ruby>150ミリ<ruby>張<rt>は</rt></ruby>り<ruby>出<rt>だ</rt></ruby>します。", zh: "吊入前盾分塊時，包含吊具在內的最大寬度單側會突出 150 mm。", py: "Diàorù qiándùn fēnkuài shí, bāohán diàojù zàinèi de zuìdà kuāndù dāncè huì tūchū 150 mm." },
+        { role: "🏗️ 土木施工組", cls: "bubble-tw", jp: "<ruby>開口詳細図<rt>かいこうしょうさいず</rt></ruby>はコンクリート<ruby>内面間<rt>ないめんかん</rt></ruby>のみでした。<ruby>配管受<rt>はいかんう</rt></ruby>けを含めた<ruby>最狭部<rt>さいきょうぶ</rt></ruby>の<ruby>有効幅<rt>ゆうこうはば</rt></ruby>を<ruby>今<rt>いま</rt></ruby>すぐ<ruby>実測<rt>じっそく</rt></ruby>します。", zh: "開口詳圖原本只標了混凝土內緣間距。我們馬上實測計入管線支架後最窄處的有效淨寬。", py: "Kāikǒu xiángtú yuánběn zhǐ biāo le hùnníngtǔ nèiyuán jiānjù." },
+        { role: "⚡ 設備協調組", cls: "bubble-unit3", jp: "<ruby>午後<rt>ごご</rt></ruby>2<ruby>時<rt>じ</rt></ruby>までに<ruby>吊<rt>つ</rt></ruby>り<ruby>姿勢<rt>しせい</rt></ruby>と<ruby>計画上<rt>けいかくじょう</rt></ruby><ruby>必要<rt>ひつよう</rt></ruby>な<ruby>離隔<rt>りかく</rt></ruby>を<ruby>同<rt>おな</rt></ruby>じ<ruby>断面図<rt>だんめんず</rt></ruby>に<ruby>重<rt>かさ</rt></ruby>ねて<ruby>干渉<rt>かんしょう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>します。", zh: "下午兩點前會把吊運姿態與計畫所需淨距套合在同一剖面圖上，確認是否碰撞。", py: "Xiàwǔ liǎngdiǎn qián huì bǎ diàoyùn zītài yǔ jìhuà suǒxū jìngjù tàohé." }
+      ]
+    },
+    {
+      id: "cu4",
+      title: "交叉對話 4｜設備吊裝組 × 既設管線維護組 × 職安衛管理員（主題 B：臨時支架移設與安全審查）",
+      badge: "吊裝 × 管線 × 職安衛",
+      turns: [
+        { role: "🏗️ 設備吊裝組", cls: "bubble-jp", jp: "<ruby>東側<rt>ひがしがわ</rt></ruby>の<ruby>仮設材<rt>かせつざい</rt></ruby>が<ruby>邪魔<rt>じゃま</rt></ruby>なため、<ruby>一時的<rt>いちじてき</rt></ruby>に<ruby>取<rt>と</rt></ruby>り<ruby>外<rt>はず</rt></ruby>して<ruby>吊<rt>つ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>みを<ruby>進<rt>すす</rt></ruby>めたいです。", zh: "東側臨時構件會擋到，希望能暫時拆掉並進行吊入作業。", py: "Dōngcè línshí gòujiàn huì dǎngdào, xīwàng néng zànshí chāidiào." },
+        { role: "💧 既設管線維護組", cls: "bubble-unit3", jp: "あの<ruby>配管受<rt>はいかんう</rt></ruby>けは<ruby>稼働中<rt>かどうちゅう</rt></ruby>の<ruby>排水管<rt>はいすいかん</rt></ruby>を<ruby>支持<rt>しじ</rt></ruby>しています。<ruby>代替支持<rt>だいたいしじ</rt></ruby>の<ruby>検討<rt>けんとう</rt></ruby>なしに<ruby>外<rt>はず</rt></ruby>すことはできません。", zh: "那個管線支架正支撐著運轉中的排水管，沒有替代支撐方案前不能拆除。", py: "Nàge guǎnxiàn zhījià zhèng zhīchēng zhe yùnzhuǎnzhōng de páishuǐguǎn." },
+        { role: "🦺 職安衛管理員（安全担当）", cls: "bubble-tw", jp: "<ruby>変更案<rt>へんこうあん</rt></ruby>の<ruby>審査<rt>しんさ</rt></ruby>が<ruby>済<rt>す</rt></ruby>むまで<ruby>吊<rt>つ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>みと<ruby>撤去<rt>てっきょ</rt></ruby>は<ruby>保留<rt>ほりゅう</rt></ruby>とし、<ruby>別区画<rt>べつくかく</rt></ruby>での<ruby>資材整理<rt>しざいせいり</rt></ruby>のみ<ruby>区画分離<rt>くかくぶんり</rt></ruby>を<ruby>条件<rt>じょうけん</rt></ruby>に<ruby>許可<rt>きょか</rt></ruby>します。", zh: "變更案審查完成前，吊入與拆除作業一律暫緩；僅准許在完成區隔的另一區域整理材料。", py: "Biàngēng'àn shěnchá wánchéng qián, diàorù yǔ chāichú zuòyè yílǜ zànhuǎn." }
+      ]
+    },
+    {
+      id: "cu5",
+      title: "交叉對話 5｜日班主任 × 夜班主任 × 品管／圖控工程師（跨班交接：暫緩範圍與加密監測）",
+      badge: "日班 × 夜班 × 品管",
+      turns: [
+        { role: "☀️ 日班主任", cls: "bubble-jp", jp: "<ruby>今夜<rt>こんや</rt></ruby>の<ruby>夜勤<rt>やきん</rt></ruby>では、シールド<ruby>機<rt>き</rt></ruby>の<ruby>吊<rt>つ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>みと<ruby>配管受<rt>はいかんう</rt></ruby>けの<ruby>撤去<rt>てっきょ</rt></ruby>は<ruby>保留<rt>ほりゅう</rt></ruby>です。<ruby>工程表<rt>こうていひょう</rt></ruby>に<ruby>予定<rt>よてい</rt></ruby>があっても<ruby>着手<rt>ちゃくしゅ</rt></ruby>しないでください。", zh: "今晚夜班暫緩潛盾機吊入與拆除管線支架，即使進度表上有列也請勿開工。", py: "Jīnwǎn yèbān zànhuǎn qiándùnjī diàorù yǔ chāichú guǎnxiàn zhījià." },
+        { role: "🌙 夜班主任", cls: "bubble-tw", jp: "<ruby>了解<rt>りょうかい</rt></ruby>しました。<ruby>立坑外<rt>たてこうそと</rt></ruby>の<ruby>観測井<rt>かんそくせい</rt></ruby>について、<ruby>夜間<rt>やかん</rt></ruby>に<ruby>異常値<rt>いじょうち</rt></ruby>が<ruby>出<rt>で</rt></ruby>た<ruby>場合<rt>ばあい</rt></ruby>の<ruby>対応<rt>たいおう</rt></ruby>は？", zh: "了解。那關於工作井外的觀測井，若夜間出現異常值該如何處置？", py: "Liǎojiě. Nà guānyú gōngzuòjǐng wài de guāncèjǐng, ruò yèjiān chūxiàn yìchángzhí gāi rúhé chǔzhì?" },
+        { role: "📋 品管／圖控工程師", cls: "bubble-unit3", jp: "<ruby>急変<rt>きゅうへん</rt></ruby>した<ruby>値<rt>あたい</rt></ruby>は<ruby>元記録<rt>もときろく</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>し、<ruby>現地<rt>げんち</rt></ruby>と<ruby>計器<rt>けいき</rt></ruby>の<ruby>両方<rt>りょうほう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>して<ruby>警戒値連絡網<rt>けいかいちれんらくもう</rt></ruby>へ<ruby>通報<rt>つうほう</rt></ruby>してください。", zh: "請保留跳動原始紀錄，同時檢查現場與儀器並依警戒值通報網聯絡。", py: "Qǐng bǎoliú tiàodòng yuánshǐ jìlù, tóngshí jiǎnchá xiànchǎng yǔ yíqì." }
+      ]
+    }
+  ];
+
+  const dlgA = [
+    { a_jp:"<ruby>昨夜<rt>さくや</rt></ruby>、<ruby>揚水<rt>ようすい</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めてから、<ruby>立坑<rt>たてこう</rt></ruby>の<ruby>外<rt>そと</rt></ruby>でどんな<ruby>変化<rt>へんか</rt></ruby>が<ruby>出<rt>で</rt></ruby>ましたか。", a_zh:"昨晚開始抽水後，工作井外出現什麼變化？", b_jp:"<ruby>東側<rt>ひがしがわ</rt></ruby>の<ruby>深<rt>ふか</rt></ruby>い<ruby>観測井<rt>かんそくせい</rt></ruby>で<ruby>水位<rt>すいい</rt></ruby>が<ruby>下<rt>さ</rt></ruby>がりました。<ruby>同<rt>おな</rt></ruby>じ<ruby>側<rt>がわ</rt></ruby>の<ruby>浅<rt>あさ</rt></ruby>い<ruby>井戸<rt>いど</rt></ruby>はほぼ<ruby>横<rt>よこ</rt></ruby>ばいです。", b_zh:"東側深層觀測井的水位下降了，同側淺井則大致持平。", b_py:"Dōngcè shēncéng guāncèjǐng de shuǐwèi xiàjiàng le, tóngcè qiǎnjǐng zé dàzhì chípíng." },
+    { a_jp:"このグラフは<ruby>管頭<rt>かんとう</rt></ruby>からの<ruby>深<rt>ふか</rt></ruby>さですか、<ruby>水位<rt>すいい</rt></ruby>の<ruby>標高<rt>ひょうこう</rt></ruby>ですか。", a_zh:"這張圖是從管頂量下去的深度，還是水位標高？", b_jp:"すみません、<ruby>縦軸<rt>たてじく</rt></ruby>の<ruby>表記<rt>ひょうき</rt></ruby>が<ruby>抜<rt>ぬ</rt></ruby>けています。これは<ruby>管頭<rt>かんとう</rt></ruby>から<ruby>水面<rt>すいめん</rt></ruby>までの<ruby>深<rt>ふか</rt></ruby>さです。", b_zh:"抱歉，漏標了縱軸。這是管頂到水面的深度。", b_py:"Bàoqiàn, lòubiāo le zòngzhóu. Zhè shì guǎndǐng dào shuǐmiàn de shēndù." },
+    { a_jp:"では、<ruby>深<rt>ふか</rt></ruby>い<ruby>井戸<rt>いど</rt></ruby>の<ruby>線<rt>せん</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がっているのは、どう<ruby>読<rt>よ</rt></ruby>めばいいですか。", a_zh:"那麼深井這條線往上走，該怎麼解讀？", b_jp:"<ruby>水面<rt>すいめん</rt></ruby>までの<ruby>距離<rt>きょり</rt></ruby>が<ruby>長<rt>なが</rt></ruby>くなったので、<ruby>水位<rt>すいい</rt></ruby>は<ruby>下<rt>さ</rt></ruby>がったという<ruby>意味<rt>いみ</rt></ruby>です。<ruby>標高<rt>ひょうこう</rt></ruby>に<ruby>換算<rt>かんさん</rt></ruby>した<ruby>図<rt>ず</rt></ruby>も<ruby>用意<rt>ようい</rt></ruby>します。", b_zh:"量到水面的距離變長，代表水位下降。我會再準備換算成標高的圖。", b_py:"Liángdào shuǐmiàn de jùlí biàncháng, dàibiǎo shuǐwèi xiàjiàng." },
+    { a_jp:"<ruby>深<rt>ふか</rt></ruby>い<ruby>方<rt>ほう</rt></ruby>は、<ruby>揚水<rt>ようすい</rt></ruby>している<ruby>砂層<rt>さそう</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じ<ruby>層<rt>そう</rt></ruby>を<ruby>見<rt>み</rt></ruby>ているんですか。", a_zh:"深井觀測的是抽水所在的那一層砂層嗎？", b_jp:"<ruby>柱状図<rt>ちゅうじょうず</rt></ruby>と<ruby>設置記録<rt>せっちきろく</rt></ruby>では<ruby>同<rt>おな</rt></ruby>じ<ruby>砂層<rt>さそう</rt></ruby>です。スクリーンの<ruby>上下<rt>じょうげ</rt></ruby>をどう<ruby>遮水<rt>しゃすい</rt></ruby>したかも<ruby>確認<rt>かくにん</rt></ruby>します。", b_zh:"依柱狀圖及設置紀錄，是同一砂層。我也會確認濾管上下如何封隔。", b_py:"Yī zhùzhuàngtú jí shèzhì jìlù, shì tóngyī shācéng." },
+    { a_jp:"<ruby>連続壁<rt>れんぞくへき</rt></ruby>の<ruby>継手<rt>つぎて</rt></ruby>から<ruby>水<rt>みず</rt></ruby>が<ruby>入<rt>はい</rt></ruby>っている<ruby>可能性<rt>かのうせい</rt></ruby>はどうですか。", a_zh:"有沒有可能是連續壁接縫進水？", b_jp:"<ruby>可能性<rt>かのうせい</rt></ruby>はあります。ただ、この<ruby>井戸<rt>いど</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby>だけでは、<ruby>水<rt>みず</rt></ruby>の<ruby>通<rt>とお</rt></ruby>り<ruby>道<rt>みち</rt></ruby>までは<ruby>特定<rt>とくてい</rt></ruby>できません。", b_zh:"有這個可能，但單憑這口井的紀錄，還無法確定滲流路徑。", b_py:"Yǒu zhège kěnéng, dàn dān píng zhè kǒu jǐng de jìlù, hái wúfǎ quèdìng shènliú lùjìng." },
+    { a_jp:"<ruby>何<rt>なに</rt></ruby>を<ruby>追加<rt>ついか</rt></ruby>で<ruby>見<rt>み</rt></ruby>れば、<ruby>原因<rt>げんいん</rt></ruby>を<ruby>絞<rt>しぼ</rt></ruby>れますか。", a_zh:"再看哪些資料，能縮小可能原因的範圍？", b_jp:"ポンプの<ruby>運転時刻<rt>うんてんじこく</rt></ruby>と<ruby>照合<rt>しょうごう</rt></ruby>し、<ruby>別<rt>べつ</rt></ruby>の<ruby>観測点<rt>かんそくてん</rt></ruby>でも<ruby>同<rt>おな</rt></ruby>じ<ruby>時間帯<rt>じかんたい</rt></ruby>に<ruby>変化<rt>へんか</rt></ruby>が<ruby>出<rt>で</rt></ruby>たかを<ruby>調<rt>しら</rt></ruby>べます。", b_zh:"我們會比對抽水機運轉時間，再查其他測點同一時段是否也有變化。", b_py:"Wǒmen huì bǐduì chōushuǐjī yùnzhuǎn shíjiān, zài chá qítā cèdiǎn." },
+    { a_jp:"<ruby>浅<rt>あさ</rt></ruby>い<ruby>井戸<rt>いど</rt></ruby>が<ruby>動<rt>うご</rt></ruby>いていない<ruby>点<rt>てん</rt></ruby>は、<ruby>周辺<rt>しゅうへん</rt></ruby>への<ruby>説明<rt>せつめい</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えますか。", a_zh:"淺井水位沒變動這件事，能拿來向周邊住戶說明嗎？", b_jp:"はい。「この<ruby>地点<rt>ちてん</rt></ruby>の<ruby>浅<rt>あさ</rt></ruby>い<ruby>層<rt>そう</rt></ruby>では、<ruby>今朝<rt>けさ</rt></ruby>まで<ruby>目立<rt>めだ</rt></ruby>った<ruby>変化<rt>へんか</rt></ruby>は<ruby>確認<rt>かくにん</rt></ruby>されていません」と、<ruby>場所<rt>ばしょ</rt></ruby>と<ruby>期間<rt>きかん</rt></ruby>を<ruby>添<rt>そ</rt></ruby>えて<ruby>伝<rt>つた</rt></ruby>えます。", b_zh:"可以。我會把地點與期間交代清楚：「截至今晨，這個測點的淺層尚未觀察到明顯變化。」", b_py:"Kěyǐ. Wǒ huì bǎ dìdiǎn yǔ qíjiān jiāodài qīngchǔ." },
+    { a_jp:"<ruby>次<rt>つぎ</rt></ruby>の<ruby>掘削<rt>くっさく</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、<ruby>誰<rt>だれ</rt></ruby>が<ruby>何<rt>なに</rt></ruby>を<ruby>取<rt>と</rt></ruby>りまとめますか。", a_zh:"進入下一階段開挖前，由誰彙整哪些資料？", b_jp:"<ruby>私<rt>わたし</rt></ruby>が<ruby>井内外<rt>せいがい</rt></ruby>の<ruby>水位<rt>すいい</rt></ruby>、<ruby>揚水量<rt>ようすいりょう</rt></ruby>、<ruby>周辺<rt>しゅうへん</rt></ruby>の<ruby>沈下記録<rt>ちんかきろく</rt></ruby>をまとめます。<ruby>現場責任者<rt>げんばせきにんしゃ</rt></ruby>には、<ruby>着手条件<rt>ちゃくしゅじょうけん</rt></ruby>との<ruby>照合結果<rt>しょうごうけっか</rt></ruby>も<ruby>報告<rt>ほうこく</rt></ruby>します。", b_zh:"由我彙整井內外水位、抽水量及周邊沉陷紀錄，並向現場負責人報告比對開挖條件的結果。", b_py:"Yóu wǒ huìzhěng jǐng nèiwài shuǐwèi, chōushuǐliàng jí zhōubiān chénxiàn jìlù." }
+  ];
+
+  const dlgB = [
+    { a_jp:"<ruby>明日<rt>あした</rt></ruby>の<ruby>吊<rt>つ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>みですが、<ruby>開口<rt>かいこう</rt></ruby>の<ruby>寸法<rt>すんぽう</rt></ruby>が<ruby>合<rt>あ</rt></ruby>わないというのは、どこの<ruby>話<rt>はなし</rt></ruby>ですか。", a_zh:"關於明天的吊入作業，你說開口尺寸對不起來，具體是哪裡？", b_jp:"<ruby>立坑上部<rt>たてこうじょうぶ</rt></ruby>の<ruby>東側<rt>ひがしがわ</rt></ruby>です。<ruby>土木図<rt>どぼくず</rt></ruby>ではコンクリートの<ruby>面<rt>めん</rt></ruby>まで、<ruby>設備図<rt>せつびず</rt></ruby>では<ruby>配管受<rt>はいかんう</rt></ruby>けの<ruby>先端<rt>せんたん</rt></ruby>までを<ruby>見<rt>み</rt></ruby>ています。", b_zh:"在工作井上部東側。土建圖量到混凝土面，設備圖則把管線支架前端當成界線。", b_py:"Zài gōngzuòjǐng shàngbù dōngcè. Tǔjiàntú liángdào hùnníngtǔ miàn." },
+    { a_jp:"つまり、<ruby>開口自体<rt>かいこうじたい</rt></ruby>が<ruby>図面<rt>ずめん</rt></ruby>より<ruby>小<rt>ちい</rt></ruby>さくできているんですか。", a_zh:"所以是開口本身做得比圖面小嗎？", b_jp:"そこはまだ<ruby>判断<rt>はんだん</rt></ruby>できません。まず<ruby>同<rt>おな</rt></ruby>じ<ruby>位置<rt>いち</rt></ruby>で、コンクリートの<ruby>内面間<rt>ないめんかん</rt></ruby>と、<ruby>金物<rt>かなもの</rt></ruby>を<ruby>含<rt>ふく</rt></ruby>めた<ruby>有効幅<rt>ゆうこうはば</rt></ruby>を<ruby>別々<rt>べつべつ</rt></ruby>に<ruby>測<rt>はか</rt></ruby>ります。", b_zh:"這點還不能判定。我們會先在同一位置分別量測混凝土內緣間距，以及計入金屬構件後的有效淨寬。", b_py:"Zhèdiǎn hái bùnéng pàndìng. Wǒmen huì xiān zài tóngyī wèizhì fēnbié liángcè." },
+    { a_jp:"<ruby>図面<rt>ずめん</rt></ruby>の<ruby>版<rt>はん</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>っている<ruby>可能性<rt>かのうせい</rt></ruby>はありませんか。", a_zh:"有沒有可能是圖面版次不同？", b_jp:"<ruby>両方<rt>りょうほう</rt></ruby>とも<ruby>図面台帳上<rt>ずめんだいちょうじょう</rt></ruby>の<ruby>最新版<rt>さいしんばん</rt></ruby>です。ただ、<ruby>土木図<rt>どぼくず</rt></ruby>には<ruby>配管受<rt>はいかんう</rt></ruby>けの<ruby>張<rt>は</rt></ruby>り<ruby>出<rt>だ</rt></ruby>し<ruby>寸法<rt>すんぽう</rt></ruby>が<ruby>入<rt>はい</rt></ruby>っていません。", b_zh:"兩份都是圖說台帳上的最新版，不過土建圖沒有標出管線支架的突出尺寸。", b_py:"Liǎng fèn dōushì túshuō táizhàng shàng de zuìxīnbǎn." },
+    { a_jp:"<ruby>機体<rt>きたい</rt></ruby>の<ruby>幅<rt>はば</rt></ruby>なら、メーカーの<ruby>外形図<rt>がいけいず</rt></ruby>で<ruby>分<rt>わ</rt></ruby>かりますよね。", a_zh:"機體寬度看製造商的外形圖就知道了吧？", b_jp:"はい。<ruby>吊<rt>つ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>みに<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>幅<rt>はば</rt></ruby>については、<ruby>吊<rt>つ</rt></ruby>り<ruby>姿勢<rt>しせい</rt></ruby>と<ruby>吊<rt>つ</rt></ruby>り<ruby>具<rt>ぐ</rt></ruby>の<ruby>張<rt>は</rt></ruby>り<ruby>出<rt>だ</rt></ruby>しも<ruby>設備側<rt>せつびがわ</rt></ruby>に<ruby>図示<rt>ずし</rt></ruby>してもらいます。", b_zh:"是的。至於吊入所需的寬度，會請設備組一併標出吊運姿態與吊具突出範圍。", b_py:"Shì de. Zhìyú diàorù suǒxū de kuāndù, huì qǐng shèbèizǔ yíbìng biāochū." },
+    { a_jp:"<ruby>東側<rt>ひがしがわ</rt></ruby>の<ruby>配管受<rt>はいかんう</rt></ruby>けを<ruby>一時的<rt>いちじてき</rt></ruby>に<ruby>外<rt>はず</rt></ruby>す<ruby>案<rt>あん</rt></ruby>はどうですか。", a_zh:"暫時拆下東側管線支架的方案如何？", b_jp:"その<ruby>受<rt>う</rt></ruby>けは<ruby>既設配管<rt>きせつはいかん</rt></ruby>を<ruby>支<rt>ささ</rt></ruby>えています。<ruby>移設案<rt>いせつあん</rt></ruby>を<ruby>出<rt>だ</rt></ruby>すなら、<ruby>先<rt>さき</rt></ruby>に<ruby>配管担当<rt>はいかんたんとう</rt></ruby>と<ruby>代<rt>か</rt></ruby>わりの<ruby>支持方法<rt>しじほうほう</rt></ruby>を<ruby>検討<rt>けんとう</rt></ruby>します。", b_zh:"該支架支撐既有管線。如要提出移設方案，會先和管線負責人研議替代支撐方式。", b_py:"Gāi zhījià zhīchēng jìyǒu guǎnxiàn. Rú yào tíchū yíshè fāng'àn." },
+    { a_jp:"クレーンはもう<ruby>手配<rt>てはい</rt></ruby>しています。<ruby>今日中<rt>きょうじゅう</rt></ruby>にどこまで<ruby>判断<rt>はんだん</rt></ruby>できますか。", a_zh:"吊車已安排好了，今天能確認到什麼程度？", b_jp:"<ruby>午後<rt>ごご</rt></ruby>の<ruby>打合<rt>うちあわ</rt></ruby>せまでに<ruby>実測断面<rt>じっそくだんめん</rt></ruby>と<ruby>設備側<rt>せつびがわ</rt></ruby>の<ruby>図<rt>ず</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねます。その<ruby>時点<rt>じてん</rt></ruby>で、<ruby>計画<rt>けいかく</rt></ruby>どおりの<ruby>経路<rt>けいろ</rt></ruby>が<ruby>使<rt>つか</rt></ruby>えるか<ruby>報告<rt>ほうこく</rt></ruby>します。", b_zh:"下午開會前會把實測剖面與設備圖套合，屆時報告原定吊運路徑是否可用。", b_py:"Xiàwǔ kāihuì qián huì bǎ shícè pōumiàn yǔ shèbèitú tàohé." },
+    { a_jp:"それまでは、<ruby>何<rt>なに</rt></ruby>を<ruby>保留<rt>ほりゅう</rt></ruby>にしますか。", a_zh:"在那之前，哪些工作暫緩？", b_jp:"<ruby>機体<rt>きたい</rt></ruby>の<ruby>吊<rt>つ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>みと、<ruby>配管受<rt>はいかんう</rt></ruby>けの<ruby>取<rt>と</rt></ruby>り<ruby>外<rt>はず</rt></ruby>しです。<ruby>別区画<rt>べつくかく</rt></ruby>で<ruby>予定<rt>よてい</rt></ruby>している<ruby>資材整理<rt>しざいせいり</rt></ruby>は、<ruby>作業区画<rt>さぎょうくかく</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>して<ruby>進<rt>すす</rt></ruby>めます。", b_zh:"暫緩機體吊入及拆除管線支架。另一區原定的材料整理，在確認作業區隔後進行。", b_py:"Zànhuǎn jītǐ diàorù jí chāichú guǎnxiàn zhījià." },
+    { a_jp:"<ruby>最後<rt>さいご</rt></ruby>に、<ruby>図面<rt>ずめん</rt></ruby>をまとめる<ruby>人<rt>ひと</rt></ruby>と、<ruby>着手<rt>ちゃくしゅ</rt></ruby>を<ruby>判断<rt>はんだん</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しましょう。", a_zh:"最後確認一下，由誰彙整圖面、由誰決定能否開始？", b_jp:"<ruby>図面<rt>ずめん</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>が<ruby>取<rt>と</rt></ruby>りまとめます。<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>審査<rt>しんさ</rt></ruby>を<ruby>終<rt>お</rt></ruby>えたうえで、<ruby>本件<rt>ほんけん</rt></ruby>の<ruby>施工計画<rt>せこうけいかく</rt></ruby>で<ruby>定<rt>さだ</rt></ruby>めた<ruby>責任者<rt>せきにんしゃ</rt></ruby>が<ruby>着手<rt>ちゃくしゅ</rt></ruby>の<ruby>可否<rt>かひ</rt></ruby>を<ruby>判断<rt>はんだん</rt></ruby>します。<ruby>期限<rt>きげん</rt></ruby>と<ruby>保留範囲<rt>ほりゅうはんい</rt></ruby>は<ruby>議事録<rt>ぎじろく</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>します。", b_zh:"由我彙整圖面。完成必要審查後，由本案施工計畫指定的負責人決定能否開始；期限及暫緩範圍會記入會議紀錄。", b_py:"Yóu wǒ huìzhěng túmiàn. Wánchéng bìyào shěnchá hòu, yóu fùzérén juédìng." }
+  ];
+
+  const quizData = [
+    {
+      jp: "【Q1｜主題A】<ruby>深<rt>ふか</rt></ruby>い<ruby>観測井<rt>かんそくせい</rt></ruby>が<ruby>被圧帯水層<rt>ひあつたいすいそう</rt></ruby>だけに<ruby>通<rt>つう</rt></ruby>じている<ruby>場合<rt>ばあい</rt></ruby>、<ruby>管内<rt>かんない</rt></ruby>の<ruby>水位<rt>すいい</rt></ruby>は<ruby>何<rt>なに</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>しているか？",
+      zh: "【Q1｜主題A】若深層觀測井僅連通受壓含水層，管內水位反映的是什麼？",
+      opts: ["<ruby>地表面<rt>ちひょうめん</rt></ruby>の<ruby>高<rt>たか</rt></ruby>さ（地表高程）", "その<ruby>被圧帯水層<rt>ひあつたいすいそう</rt></ruby>の<ruby>水頭<rt>すいとう</rt></ruby>（該層測壓水頭）", "<ruby>浅層<rt>せんそう</rt></ruby><ruby>自由地下水<rt>じゆうちかすい</rt></ruby>の<ruby>全量<rt>ぜんりょう</rt></ruby>", "<ruby>連続壁<rt>れんぞくへき</rt></ruby>の<ruby>正確<rt>せいかく</rt></ruby>な<ruby>漏水位置<rt>ろうすいいち</rt></ruby>"],
+      ans: 1,
+      exp: "若深井只連通受壓含水層且上下止水封隔良好，管內水位即反映該層的測壓水頭（すいとう）。"
+    },
+    {
+      jp: "【Q2｜主題A】<ruby>管頭<rt>かんとう</rt></ruby>から<ruby>水面<rt>すいめん</rt></ruby>までの<ruby>距離<rt>きょり</rt></ruby>が<ruby>昨日<rt>きのう</rt></ruby>より「<ruby>大<rt>おお</rt></ruby>きく（<ruby>長<rt>なが</rt></ruby>く）なった」<ruby>場合<rt>ばあい</rt></ruby>、<ruby>水位<rt>すいい</rt></ruby>はどう<ruby>変化<rt>へんか</rt></ruby>したか？",
+      zh: "【Q2｜主題A】從固定管頂往下量到水面的距離比昨天「變長了」，代表水位如何變化？",
+      opts: ["<ruby>水位<rt>すいい</rt></ruby>が<ruby>上昇<rt>じょうしょう</rt></ruby>した（水位上升）", "<ruby>水位<rt>すいい</rt></ruby>が<ruby>低下<rt>ていか</rt></ruby>した（水位下降）", "<ruby>計器<rt>けいき</rt></ruby>が<ruby>必<rt>かなら</rt></ruby>ず<ruby>故障<rt>こしょう</rt></ruby>している", "<ruby>管頭標高<rt>かんとうひょうこう</rt></ruby>が<ruby>高<rt>たか</rt></ruby>くなった"],
+      ans: 1,
+      exp: "易混詞重點：從固定管頂往下量，距離變長代表水面變低（水位下降），日文應說「水位が低下しました」。"
+    },
+    {
+      jp: "【Q3｜主題A】<ruby>浅<rt>あさ</rt></ruby>い<ruby>観測井<rt>かんそくせい</rt></ruby>に<ruby>変化<rt>へんか</rt></ruby>がない<ruby>段階<rt>だんかい</rt></ruby>で「<ruby>周辺<rt>しゅうへん</rt></ruby>への<ruby>影響<rt>えいきょう</rt></ruby>はゼロだ」と<ruby>断言<rt>だんげん</rt></ruby>してよいか？",
+      zh: "【Q3｜主題A】淺井目前無明顯變化，能否在晨會斷言「對周邊毫無影響」？",
+      opts: ["<ruby>断言<rt>だんげん</rt></ruby>してよい", "<ruby>言<rt>い</rt></ruby>い<ruby>切<rt>き</rt></ruby>れない（不能斷定，需比對多點與沉陷紀錄）", "<ruby>浅井<rt>あさいいど</rt></ruby>を<ruby>撤去<rt>てっきょ</rt></ruby>してよい", "<ruby>無条件<rt>むじょうけん</rt></ruby>で<ruby>掘削<rt>くっさく</rt></ruby>を<ruby>完了<rt>かんりょう</rt></ruby>できる"],
+      ans: 1,
+      exp: "受限於單一點位與觀測期間，應使用「～だけでは、～とは言い切れない」保留推論並持續比對。"
+    },
+    {
+      jp: "【Q4｜主題A】<ruby>異<rt>こと</rt></ruby>なる<ruby>観測井<rt>かんそくせい</rt></ruby>の<ruby>水位<rt>すいい</rt></ruby>を<ruby>比較<rt>ひかく</rt></ruby>するとき、<ruby>最初<rt>さいしょ</rt></ruby>に<ruby>揃<rt>そろ</rt></ruby>えるべき<ruby>基準<rt>きじゅん</rt></ruby>はどれか？",
+      zh: "【Q4｜主題A】比較不同觀測井的水位時，應先換算為哪一個共同基準？",
+      opts: ["<ruby>井戸<rt>いど</rt></ruby>の<ruby>底<rt>そこ</rt></ruby>の<ruby>深<rt>ふか</rt></ruby>さ", "<ruby>同<rt>おな</rt></ruby>じ<ruby>基準<rt>きじゅん</rt></ruby>の<ruby>水位標高<rt>すいいひょうこう</rt></ruby>（共同基準之水位標高）", "ポンプの<ruby>馬力<rt>ばりき</rt></ruby>", "<ruby>管<rt>かん</rt></ruby>の<ruby>直径<rt>ちょっけい</rt></ruby>"],
+      ans: 1,
+      exp: "各井管頂標高不同時，不可直接比較管頂到水面的距離，須先換算為同一基準的「水位標高」。"
+    },
+    {
+      jp: "【Q5｜主題B】<ruby>土木側<rt>どぼくがわ</rt></ruby>の「<ruby>開口詳細図<rt>かいこうしょうさいず</rt></ruby>」と<ruby>設備側<rt>せつびがわ</rt></ruby>の「<ruby>搬入計画図<rt>はんにゅうけいかくず</rt></ruby>」で<ruby>寸法<rt>すんぽう</rt></ruby>が<ruby>合<rt>あ</rt></ruby>わなかった<ruby>主因<rt>しゅいん</rt></ruby>は？",
+      zh: "【Q5｜主題B】土建開口詳圖與設備搬入計畫圖寬度不一致的主要原因為何？",
+      opts: ["<ruby>単位<rt>たんい</rt></ruby>がフィートとメートルだった", "<ruby>寸法<rt>すんぽう</rt></ruby>の<ruby>起点<rt>きてん</rt></ruby>と<ruby>終点<rt>しゅうてん</rt></ruby>（コンクリート<ruby>内面<rt>ないめん</rt></ruby> vs <ruby>仮設材取付後<rt>かせつざいとりつけご</rt></ruby>）の<ruby>定義<rt>ていぎ</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>った", "クレーンが<ruby>故障<rt>こしょう</rt></ruby>した", "<ruby>図面<rt>ずめん</rt></ruby>が<ruby>白黒<rt>しろくろ</rt></ruby>だった"],
+      ans: 1,
+      exp: "土建量測混凝土內緣，設備則假設臨時構件安裝後的可用寬度，兩者未標明尺寸起訖點。"
+    },
+    {
+      jp: "【Q6｜主題B】<ruby>設備側<rt>せつびがわ</rt></ruby>が<ruby>搬入<rt>はんにゅう</rt></ruby>に<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>幅<rt>はば</rt></ruby>を<ruby>算出<rt>さんしゅつ</rt></ruby>する<ruby>際<rt>さい</rt></ruby>、<ruby>機体<rt>きたい</rt></ruby>の<ruby>外形<rt>がいけい</rt></ruby>のほかに<ruby>何<rt>なに</rt></ruby>を<ruby>加<rt>くわ</rt></ruby>える<ruby>必要<rt>ひつよう</rt></ruby>があるか？",
+      zh: "【Q6｜主題B】設備組計算吊入所需寬度時，除了機體外形外，還必須加上哪些項目？",
+      opts: ["<ruby>作業員<rt>さぎょういん</rt></ruby>の<ruby>数<rt>かず</rt></ruby>だけ", "<ruby>吊<rt>つ</rt></ruby>り<ruby>姿勢<rt>しせい</rt></ruby>・<ruby>吊<rt>つ</rt></ruby>り<ruby>具<rt>ぐ</rt></ruby>の<ruby>張<rt>は</rt></ruby>り<ruby>出<rt>だ</rt></ruby>し・<ruby>計画上<rt>けいかくじょう</rt></ruby><ruby>必要<rt>ひつよう</rt></ruby>な<ruby>離隔<rt>りかく</rt></ruby>", "コンクリートの<ruby>圧縮強度<rt>あっしゅくきょうど</rt></ruby>", "<ruby>揚水<rt>ようすい</rt></ruby>ポンプの<ruby>容量<rt>ようりょう</rt></ruby>"],
+      ans: 1,
+      exp: "須依「吊り姿勢」納入「吊り具の張り出し」與計畫要求的「離隔（淨距）」，並檢查沿途是否干渉。"
+    },
+    {
+      jp: "【Q7｜主題B】「<ruby>配管受<rt>はいかんう</rt></ruby>け（<ruby>仮設材<rt>かせつざい</rt></ruby>）」を<ruby>一時的<rt>いちじてき</rt></ruby>に<ruby>外<rt>はず</rt></ruby>す<ruby>提案<rt>ていあん</rt></ruby>が<ruby>出<rt>で</rt></ruby>た<ruby>場合<rt>ばあい</rt></ruby>、<ruby>最初<rt>さいしょ</rt></ruby>に<ruby>行<rt>おこな</rt></ruby>うべき<ruby>確認<rt>かくにん</rt></ruby>は？",
+      zh: "【Q7｜主題B】當有人提議「先拆掉管線支架」時，第一步應做什麼？",
+      opts: ["すぐ<ruby>現場<rt>げんば</rt></ruby>で<ruby>切断<rt>せつだん</rt></ruby>する", "その<ruby>部材<rt>ぶざい</rt></ruby>の<ruby>役割<rt>やくわり</rt></ruby>（<ruby>既設配管<rt>きせつはいかん</rt></ruby>の<ruby>支持<rt>しじ</rt></ruby>等）を<ruby>確認<rt>かくにん</rt></ruby>し、<ruby>代替案<rt>だいたいあん</rt></ruby>と<ruby>所定手続<rt>しょていてつづき</rt></ruby>で<ruby>審査<rt>しんさ</rt></ruby>する", "<ruby>無断<rt>むだん</rt></ruby>で<ruby>夜間<rt>やかん</rt></ruby>に<ruby>撤去<rt>てっきょ</rt></ruby>する", "<ruby>工程表<rt>こうていひょう</rt></ruby>を<ruby>書<rt>か</rt></ruby>き<ruby>換<rt>か</rt></ruby>える"],
+      ans: 1,
+      exp: "假設材可能支撐既有管線，移設前必須確認其功能、研議替代支撐並依既定程序審查。"
+    },
+    {
+      jp: "【Q8｜主題B】「<ruby>本件<rt>ほんけん</rt></ruby>では、<ruby>責任者<rt>せきにんしゃ</rt></ruby>による<ruby>書面<rt>しょめん</rt></ruby>での<ruby>確認<rt>かくにん</rt></ruby>をもって、<ruby>保留<rt>ほりゅう</rt></ruby>を<ruby>解除<rt>かいじょ</rt></ruby>します」の<ruby>意味<rt>いみ</rt></ruby>は？",
+      zh: "【Q8｜主題B】這句日文中的「～をもって」在工程協調會上表達什麼意思？",
+      opts: ["<ruby>責任者<rt>せきにんしゃ</rt></ruby>の<ruby>書面確認<rt>しょめんかくにん</rt></ruby>を<ruby>保留解除<rt>ほりゅうかいじょ</rt></ruby>の<ruby>正式根拠<rt>せいしきこんきょ</rt></ruby>とする", "クレーンで<ruby>保留<rt>ほりゅう</rt></ruby>を<ruby>取消<rt>とりけ</rt></ruby>す", "<ruby>工程表<rt>こうていひょう</rt></ruby>に<ruby>日付<rt>ひづけ</rt></ruby>があれば<ruby>着工<rt>ちゃっこう</rt></ruby>できる", "<ruby>口頭<rt>こうとう</rt></ruby>の<ruby>約束<rt>やくそく</rt></ruby>だけで<ruby>放行<rt>ほうこう</rt></ruby>する"],
+      ans: 0,
+      exp: "「～をもって」用於正式會議決議，明確界定解除暫緩（保留解除）的正式依據或時間節點。"
+    }
+  ];
+
+  // ==================== CLEAN SPEECH TEXT HELPER ====================
+  function stripRubyRt(htmlOrEl) {
+    const tmp = document.createElement("div");
+    if (typeof htmlOrEl === "string") tmp.innerHTML = htmlOrEl;
+    else tmp.appendChild(htmlOrEl.cloneNode(true));
+    tmp.querySelectorAll("rt").forEach(rt => rt.remove());
+    return tmp.textContent.replace(/\s+/g, " ").trim();
+  }
+
+  function speakFromEl(el, lang) {
+    speakText(stripRubyRt(el), lang);
+  }
+
+  // ==================== RENDER FUNCTIONS ====================
+  function renderVocab() {
+    const grid = document.getElementById("vocabGrid");
+    const q = document.getElementById("termSearch").value.toLowerCase();
+    const tFilter = document.getElementById("topicFilter").value;
+    const lFilter = document.getElementById("levelFilter").value;
+    const badgeMap = {
+      OFFICIAL: '<span class="badge badge-official">① 公式規範</span>',
+      INDUSTRY: '<span class="badge badge-industry">② 業界慣用</span>',
+      COMPANY: '<span class="badge badge-company">③ 社内/圖說</span>',
+      SLANG: '<span class="badge badge-slang">④ 現場口語</span>'
+    };
+
+    const filtered = vocabData.filter(v => {
+      const matchT = (tFilter === "ALL" || (tFilter === "FAV" && isFav(v.id)) || v.topic === tFilter);
+      const matchL = (lFilter === "ALL" || v.level === lFilter);
+      const text = (v.plain + v.kana + v.zh + v.pinyin + v.desc).toLowerCase();
+      return matchT && matchL && text.includes(q);
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1; padding:1.5rem; text-align:center; color:#64748b;">沒有符合條件的單字（請嘗試切換篩選或先點擊 ⭐ 收藏單字）。</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(v => {
+      const favOn = isFav(v.id);
+      return `
+      <div style="background:#fff; border:1px solid var(--border); border-left:4px solid ${v.topic === 'A' ? 'var(--secondary)' : 'var(--accent)'}; border-radius:8px; padding:1rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.25rem; flex-wrap:wrap;">
+          <span class="td-jp" style="font-size:1.08rem;">${v.jp}</span>
+          <div class="btn-group-sm">
+            <span class="${v.topic === 'A' ? 'topic-badge-a' : 'topic-badge-b'}">主題 ${v.topic}</span>
+            ${badgeMap[v.level]}
+            <button class="fav-btn ${favOn ? 'saved' : ''}" onclick="toggleFav('${v.id}', '${v.plain}', '${v.zh}', '${v.plain}')">${favOn ? '⭐ 已收藏' : '☆ 收藏'}</button>
+          </div>
+        </div>
+        <div class="td-kana">${v.kana}</div>
+        <div class="td-zh" style="margin-top:0.25rem;">${v.zh}</div>
+        <div class="td-pinyin">${v.pinyin}</div>
+        <p style="font-size:0.82rem; color:#475569; margin-top:0.4rem;">${v.desc}</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.45rem; padding-top:0.4rem; border-top:1px dashed #e2e8f0; font-size:0.84rem; gap:0.5rem;">
+          <span>例：${v.ex}</span>
+          <button class="audio-btn" onclick="speakText('${v.plain}。' + stripRubyRt(this.previousElementSibling), 'ja-JP')">🔊</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  function filterTerms() { renderVocab(); }
+
+  function renderPatterns(list, targetId, isB) {
+    document.getElementById(targetId).innerHTML = list.map(p => {
+      const favOn = isFav(p.id);
+      return `
+      <div class="bi-block ${isB ? 'topic-b' : ''}">
+        <div class="bi-header">
+          <span class="bi-label">【${p.pat}】${p.meaning}（${p.scene}）</span>
+          <div class="btn-group-sm">
+            <button class="audio-btn" onclick="speakFromEl(this.closest('.bi-block').querySelector('.bi-jp'), 'ja-JP')">🔊 日文</button>
+            <button class="fav-btn ${favOn ? 'saved' : ''}" onclick="toggleFav('${p.id}', '${p.plainPat}', '${p.meaning}：${p.zh}', '${p.plainPat}')">${favOn ? '⭐ 已收藏' : '☆ 收藏'}</button>
+          </div>
+        </div>
+        <div class="bi-jp">${p.jp}</div>
+        <div class="bi-zh">${p.zh}</div>
+        <div class="bi-pinyin">${p.py}</div>
+      </div>`;
+    }).join("");
+  }
+
+  function renderCrossUnit() {
+    document.getElementById("crossUnitDialogues").innerHTML = crossUnitData.map(cu => `
+      <div style="border:1px solid var(--border); border-radius:10px; padding:1rem 1.15rem; margin-bottom:1.25rem; background:#fcfdff;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.8rem; border-bottom:1px solid #e2e8f0; padding-bottom:0.5rem;">
+          <strong style="color:var(--primary); font-size:0.96rem;">${cu.title}</strong>
+          <span class="unit-badge">${cu.badge}</span>
+        </div>
+        <div class="dialogue-thread" style="margin:0;">
+          ${cu.turns.map((t, idx) => {
+            const tid = `${cu.id}_t${idx}`;
+            const favOn = isFav(tid);
+            const cleanJp = stripRubyRt(t.jp);
+            return `
+            <div class="chat-bubble ${t.cls}">
+              <div class="speaker-meta">
+                <span>${t.role}</span>
+                <div class="btn-group-sm">
+                  <button class="audio-btn" onclick="speakFromEl(this.closest('.chat-bubble').querySelector('.bi-jp'), 'ja-JP')">🔊 日文</button>
+                  <button class="audio-btn" onclick="speakText('${t.zh}', 'zh-TW')">🔊 中文</button>
+                  <button class="fav-btn ${favOn ? 'saved' : ''}" onclick="toggleFav('${tid}', '${cleanJp.replace(/'/g, "")}', '${t.zh.replace(/'/g, "")}', '${cleanJp.replace(/'/g, "")}')">${favOn ? '⭐ 已收藏' : '☆ 收藏'}</button>
+                </div>
+              </div>
+              <div class="bi-jp">${t.jp}</div>
+              <div class="bi-zh">${t.zh}</div>
+              <div class="bi-pinyin">${t.py}</div>
+            </div>`;
+          }).join("")}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderDialogues(list, targetId) {
+    document.getElementById(targetId).innerHTML = list.map((d, i) => `
+      <div class="chat-bubble bubble-jp">
+        <div class="speaker-meta" style="color:#1d4ed8;">
+          <span>🇯🇵 回合 ${i+1}｜日本工程師 (A)</span>
+          <button class="audio-btn" onclick="speakFromEl(this.closest('.chat-bubble').querySelector('.bi-jp'), 'ja-JP')">🔊 日文</button>
+        </div>
+        <div class="bi-jp">${d.a_jp}</div>
+        <div class="bi-zh">${d.a_zh}</div>
+      </div>
+      <div class="chat-bubble bubble-tw">
+        <div class="speaker-meta" style="color:#92400e;">
+          <span>🇹🇼 回合 ${i+1}｜台灣工程師 (B)</span>
+          <div class="btn-group-sm">
+            <button class="audio-btn" onclick="speakFromEl(this.closest('.chat-bubble').querySelector('.bi-jp'), 'ja-JP')">🔊 日文</button>
+            <button class="audio-btn" onclick="speakText('${d.b_zh}', 'zh-TW')">🔊 中文</button>
+          </div>
+        </div>
+        <div class="bi-jp">${d.b_jp}</div>
+        <div class="bi-zh">${d.b_zh}</div>
+        <div class="bi-pinyin">${d.b_py}</div>
+      </div>
+    `).join("");
+  }
+
+  function renderDiscussion() {
+    document.getElementById("discussionTables").innerHTML = `
+      <h4 style="color:var(--secondary); margin:0.5rem 0;">主題 A｜五層次技術討論</h4>
+      <div class="table-wrap"><table class="styled-table">
+        <thead><tr><th>層次</th><th>日文問題 / 繁中翻譯</th><th>建議表達</th></tr></thead>
+        <tbody>
+          <tr><td>① 技術理解</td><td><ruby>観測井<rt>かんそくせい</rt></ruby>がどの<ruby>層<rt>そう</rt></ruby>の<ruby>水頭<rt>すいとう</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>すか、<ruby>何<rt>なに</rt></ruby>を<ruby>見<rt>み</rt></ruby>て<ruby>説明<rt>せつめい</rt></ruby>しますか。<br><span class="td-zh">要看哪些資料，才能說明觀測井反映哪一層的水頭？</span></td><td>～の<ruby>区間<rt>くかん</rt></ruby>に<ruby>設置<rt>せっち</rt></ruby>されています。</td></tr>
+          <tr><td>② 原因分析</td><td><ruby>深<rt>ふか</rt></ruby>い<ruby>井戸<rt>いど</rt></ruby>が<ruby>先<rt>さき</rt></ruby>に<ruby>反応<rt>はんのう</rt></ruby>した<ruby>理由<rt>りゆう</rt></ruby>として、<ruby>何<rt>なに</rt></ruby>が<ruby>考<rt>かんが</rt></ruby>えられますか。<br><span class="td-zh">深井先有反應，可能有哪些原因？</span></td><td>～と<ruby>同<rt>おな</rt></ruby>じ<ruby>帯水層<rt>たいすいそう</rt></ruby>に<ruby>通<rt>つう</rt></ruby>じている<ruby>可能性<rt>かのうせい</rt></ruby>があります。</td></tr>
+          <tr><td>③ 風險判斷</td><td><ruby>浅<rt>あさ</rt></ruby>い<ruby>井戸<rt>いど</rt></ruby>の<ruby>水位<rt>すいい</rt></ruby>が<ruby>横<rt>よこ</rt></ruby>ばいでも、<ruby>周辺<rt>しゅうへん</rt></ruby>への<ruby>影響<rt>えいきょう</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>き<ruby>続<rt>つづ</rt></ruby>き<ruby>見<rt>み</rt></ruby>るのはなぜですか。<br><span class="td-zh">淺井水位持平，為何仍要持續觀察周邊影響？</span></td><td><ruby>現時点<rt>げんじてん</rt></ruby>の<ruby>観測範囲<rt>かんそくはんい</rt></ruby>では、～まで<ruby>判断<rt>はんだん</rt></ruby>できません。</td></tr>
+          <tr><td>④ 改善方案</td><td><ruby>日報<rt>にっぽう</rt></ruby>のグラフをどう<ruby>直<rt>なお</rt></ruby>せば、<ruby>揚水<rt>ようすい</rt></ruby>との<ruby>関係<rt>かんけい</rt></ruby>を<ruby>読<rt>よ</rt></ruby>み<ruby>取<rt>と</rt></ruby>りやすくなりますか。<br><span class="td-zh">怎麼調整日報圖表，才能更容易判讀與抽水的關係？</span></td><td><ruby>横軸<rt>よこじく</rt></ruby>をそろえ、～を<ruby>併記<rt>へいき</rt></ruby>します。</td></tr>
+          <tr><td>⑤ 會議應對</td><td><ruby>所長<rt>しょちょう</rt></ruby>から「<ruby>次<rt>つぎ</rt></ruby>の<ruby>掘削<rt>くっさく</rt></ruby>に<ruby>入<rt>はい</rt></ruby>れるか」と<ruby>聞<rt>き</rt></ruby>かれたら、どの<ruby>条件<rt>じょうけん</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>して<ruby>答<rt>こた</rt></ruby>えますか。<br><span class="td-zh">所長問能否進入下一階段開挖，你要列出哪些條件？</span></td><td><ruby>着手<rt>ちゃくしゅ</rt></ruby>の<ruby>条件<rt>じょうけん</rt></ruby>は～です。<ruby>現在確認中<rt>げんざいかくにんちゅう</rt></ruby>なのは～です。</td></tr>
+        </tbody>
+      </table></div>
+      <h4 style="color:var(--accent); margin:1rem 0 0.5rem;">主題 B｜五層次技術討論</h4>
+      <div class="table-wrap"><table class="styled-table">
+        <thead><tr><th>層次</th><th>日文問題 / 繁中翻譯</th><th>建議表達</th></tr></thead>
+        <tbody>
+          <tr><td>① 技術理解</td><td><ruby>図面<rt>ずめん</rt></ruby>にある<ruby>開口幅<rt>かいこうはば</rt></ruby>と、<ruby>現場<rt>げんば</rt></ruby>の<ruby>有効幅<rt>ゆうこうはば</rt></ruby>をどう<ruby>区別<rt>くべつ</rt></ruby>して<ruby>説明<rt>せつめい</rt></ruby>しますか。<br><span class="td-zh">如何區分圖面開口寬度與現場有效淨寬？</span></td><td>こちらは～の<ruby>内面間<rt>ないめんかん</rt></ruby>、こちらは～を<ruby>差<rt>さ</rt></ruby>し<ruby>引<rt>ひ</rt></ruby>いた<ruby>幅<rt>はば</rt></ruby>です。</td></tr>
+          <tr><td>② 原因分析</td><td><ruby>両者<rt>りょうしゃ</rt></ruby>の<ruby>図面<rt>ずめん</rt></ruby>が<ruby>最新版<rt>さいしんばん</rt></ruby>でも、<ruby>幅<rt>はば</rt></ruby>が<ruby>一致<rt>いっち</rt></ruby>しないのはなぜでしょうか。<br><span class="td-zh">即使雙方都使用最新版，為什麼寬度仍可能對不起來？</span></td><td><ruby>版<rt>はん</rt></ruby>は<ruby>同<rt>おな</rt></ruby>じでも、<ruby>寸法<rt>すんぽう</rt></ruby>の<ruby>取<rt>と</rt></ruby>り<ruby>方<rt>かた</rt></ruby>が<ruby>異<rt>こと</rt></ruby>なります。</td></tr>
+          <tr><td>③ 風險判斷</td><td><ruby>入口<rt>いりぐち</rt></ruby>の<ruby>実測幅<rt>じっそくはば</rt></ruby>だけで<ruby>吊<rt>つ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>みを<ruby>決<rt>き</rt></ruby>めると、どこに<ruby>見落<rt>みお</rt></ruby>としが<ruby>生<rt>しょう</rt></ruby>じますか。<br><span class="td-zh">僅憑入口實測寬度決定吊入，可能漏看哪裡？</span></td><td><ruby>下降<rt>かこう</rt></ruby>する<ruby>途中<rt>とちゅう</rt></ruby>で、～と<ruby>干渉<rt>かんしょう</rt></ruby>するおそれがあります。</td></tr>
+          <tr><td>④ 改善方案</td><td><ruby>土木側<rt>どぼくがわ</rt></ruby>と<ruby>設備側<rt>せつびがわ</rt></ruby>は、<ruby>次<rt>つぎ</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby>までにそれぞれ<ruby>何<rt>なに</rt></ruby>を<ruby>用意<rt>ようい</rt></ruby>すべきですか。<br><span class="td-zh">下次會議前，土建組與設備組應各自準備什麼？</span></td><td><ruby>土木側<rt>どぼくがわ</rt></ruby>で～を<ruby>実測<rt>じっそく</rt></ruby>し、<ruby>設備側<rt>せつびがわ</rt></ruby>で～を<ruby>明示<rt>めいじ</rt></ruby>します。</td></tr>
+          <tr><td>⑤ 會議應對</td><td>「クレーンを<ruby>手配済<rt>てはいず</rt></ruby>みだから、<ruby>予定<rt>よてい</rt></ruby>どおり<ruby>進<rt>すす</rt></ruby>めたい」と<ruby>言<rt>い</rt></ruby>われたら、どう<ruby>答<rt>こた</rt></ruby>えますか。<br><span class="td-zh">對方說吊車已安排，希望照原定計畫進行，你怎麼回應？</span></td><td><ruby>手配状況<rt>てはいじょうきょう</rt></ruby>は<ruby>承知<rt>しょうち</rt></ruby>しています。<ruby>着手判断<rt>ちゃくしゅはんだん</rt></ruby>に<ruby>必要<rt>ひつよう</rt></ruby>なのは～です。</td></tr>
+        </tbody>
+      </table></div>
+    `;
+  }
+
+  function renderQuiz() {
+    document.getElementById("quizContainer").innerHTML = quizData.map((q, idx) => `
+      <div class="quiz-card" id="quiz-${idx}">
+        <div class="quiz-question-jp">${q.jp}</div>
+        <div class="quiz-question-zh">${q.zh}</div>
+        <div class="quiz-options">
+          ${q.opts.map((opt, oIdx) => `
+            <button class="quiz-opt-btn" onclick="checkQuiz(${idx}, ${oIdx})">${String.fromCharCode(65+oIdx)}. ${opt}</button>
+          `).join("")}
+        </div>
+        <div class="quiz-feedback" id="quiz-fb-${idx}"></div>
+      </div>
+    `).join("");
+  }
+
+  function checkQuiz(qIdx, oIdx) {
+    const q = quizData[qIdx];
+    const card = document.getElementById(`quiz-${qIdx}`);
+    const fb = document.getElementById(`quiz-fb-${qIdx}`);
+    const btns = card.querySelectorAll(".quiz-opt-btn");
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (i === q.ans) b.classList.add("correct");
+      else if (i === oIdx) b.classList.add("wrong");
+    });
+    const ok = (oIdx === q.ans);
+    fb.className = "quiz-feedback show " + (ok ? "feedback-correct" : "feedback-wrong");
+    fb.innerHTML = `<strong>${ok ? "✅ 正解！" : "❌ 不正確。"}</strong> ${q.exp}`;
+  }
+
+  // ==================== FLASHCARD REVIEW ====================
+  let fcList = [];
+  let fcIdx = 0;
+
+  function buildAllFlashcardItems() {
+    const vItems = vocabData.map(v => ({
+      id: v.id,
+      front: v.jp,
+      plain: v.plain,
+      back: `<div class="td-zh" style="font-size:1.1rem;">${v.zh}</div><div class="td-pinyin">${v.pinyin}</div><div style="font-size:0.86rem; color:#475569; margin-top:0.4rem;">${v.desc}</div>`
+    }));
+    const pItems = [...patternsA, ...patternsB].map(p => ({
+      id: p.id,
+      front: p.pat,
+      plain: p.plainPat,
+      back: `<div class="td-zh" style="font-size:1.05rem;">${p.meaning}（${p.scene}）</div><div style="margin-top:0.4rem; font-weight:700;">${stripRubyRt(p.jp)}</div><div class="td-zh">${p.zh}</div><div class="td-pinyin">${p.py}</div>`
+    }));
+    return [...vItems, ...pItems];
+  }
+
+  function initFlashcards() {
+    const mode = document.getElementById("fcMode").value;
+    const all = buildAllFlashcardItems();
+    if (mode === "FAV") fcList = all.filter(x => isFav(x.id));
+    else if (mode === "TODO") fcList = all.filter(x => reviewStatus[x.id] !== "DONE");
+    else fcList = all;
+    fcIdx = 0;
+    renderFlashcard();
+  }
+
+  function renderFlashcard() {
+    const front = document.getElementById("fcFront");
+    const back = document.getElementById("fcBack");
+    const counter = document.getElementById("fcCounter");
+    back.style.display = "none";
+    if (!fcList.length) {
+      counter.textContent = "進度：0 / 0";
+      front.innerHTML = `<span style="font-size:1rem; color:#64748b;">此篩選條件目前沒有項目（可先收藏單字或切換「全部項目」）。</span>`;
+      back.innerHTML = "";
+      return;
+    }
+    const item = fcList[fcIdx];
+    const st = reviewStatus[item.id] === "DONE" ? " ✅ 已熟練" : (reviewStatus[item.id] === "TODO" ? " 📌 需再複習" : "");
+    counter.textContent = `進度：${fcIdx + 1} / ${fcList.length}${st}`;
+    front.innerHTML = item.front;
+    back.innerHTML = item.back;
+  }
+
+  function flipFlashcard() {
+    if (!fcList.length) return;
+    const back = document.getElementById("fcBack");
+    back.style.display = (back.style.display === "none") ? "block" : "none";
+  }
+
+  function prevFlashcard() {
+    if (!fcList.length) return;
+    fcIdx = (fcIdx - 1 + fcList.length) % fcList.length;
+    renderFlashcard();
+  }
+
+  function nextFlashcard() {
+    if (!fcList.length) return;
+    fcIdx = (fcIdx + 1) % fcList.length;
+    renderFlashcard();
+  }
+
+  function markFlashcard(status) {
+    if (!fcList.length) return;
+    reviewStatus[fcList[fcIdx].id] = status;
+    saveState();
+    nextFlashcard();
+  }
+
+  function speakFlashcard() {
+    if (!fcList.length) return;
+    speakText(fcList[fcIdx].plain, "ja-JP");
+  }
+
+  function renderFavorites() {
+    const container = document.getElementById("favoritesList");
+    if (!favorites.length) {
+      container.innerHTML = `<div style="grid-column:1/-1; color:#64748b; padding:1rem; text-align:center;">尚無收藏項目。點擊各單字、文型或跨單位對話旁的「☆ 收藏」即可加入！</div>`;
+      return;
+    }
+    container.innerHTML = favorites.map(f => `
+      <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:0.85rem; display:flex; justify-content:space-between; align-items:center; gap:0.6rem;">
+        <div>
+          <div class="td-jp">${f.labelJp}</div>
+          <div class="td-zh" style="font-size:0.86rem;">${f.labelZh}</div>
+        </div>
+        <div class="btn-group-sm">
+          <button class="audio-btn" onclick="speakText('${f.plainJp.replace(/'/g, "")}', 'ja-JP')">🔊</button>
+          <button class="fav-btn saved" onclick="toggleFav('${f.id}', '', '', '')">✖ 移除</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // ==================== INTERACTIVITY ====================
+  function switchTab(tabId, btn) {
+    document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    if (btn) btn.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function toggleAnnotation(type) {
+    const app = document.getElementById("appContainer");
+    if (type === "furigana") {
+      app.classList.toggle("hide-furigana");
+      const on = !app.classList.contains("hide-furigana");
+      const btn = document.getElementById("furiganaToggle");
+      btn.classList.toggle("active", on);
+      btn.textContent = on ? "あ 振仮名：開" : "あ 振仮名：關";
+    } else {
+      app.classList.toggle("hide-pinyin");
+      const on = !app.classList.contains("hide-pinyin");
+      const btn = document.getElementById("pinyinToggle");
+      btn.classList.toggle("active", on);
+      btn.textContent = on ? "🔤 漢語拼音：開" : "🔤 漢語拼音：關";
+    }
+  }
+
+  function toggleCalloutMask() {
+    const cards = document.querySelectorAll(".callout-maskable");
+    const anyUnmasked = Array.from(cards).some(c => !c.classList.contains("masked"));
+    cards.forEach(c => c.classList.toggle("masked", anyUnmasked));
+  }
+
+  function toggleAllCloze() {
+    const blanks = document.querySelectorAll(".cloze-blank");
+    const anyVisible = Array.from(blanks).some(b => !b.classList.contains("hidden-word"));
+    blanks.forEach(b => b.classList.toggle("hidden-word", anyVisible));
+  }
+
+  function toggleHideB() {
+    const app = document.getElementById("appContainer");
+    app.classList.toggle("hide-b-col");
+    const hidden = app.classList.contains("hide-b-col");
+    document.getElementById("hideBBtn").textContent = hidden ? "👁️ 顯示 B 欄回答" : "🙈 遮罩 B 欄（懸停顯示）";
+  }
+
+  function updateCount(id, outId) {
+    document.getElementById(outId).textContent = document.getElementById(id).value.trim().length;
+  }
+
+  // ==================== TTS ENGINE ====================
+  let selectionReadEnabled = false;
+  let availableVoices = [];
+
+  function loadVoices() {
+    if ("speechSynthesis" in window) availableVoices = window.speechSynthesis.getVoices();
+  }
+  if ("speechSynthesis" in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function pickVoice(lang) {
+    if (!availableVoices.length) loadVoices();
+    if (lang === "ja-JP") {
+      return availableVoices.find(v => v.name.includes("Nanami") && v.name.includes("Natural"))
+          || availableVoices.find(v => v.name.includes("Nanami"))
+          || availableVoices.find(v => v.lang.startsWith("ja")) || null;
+    } else {
+      return availableVoices.find(v => v.name.includes("HsiaoChen") && v.name.includes("Natural"))
+          || availableVoices.find(v => v.name.includes("HsiaoChen"))
+          || availableVoices.find(v => v.lang === "zh-TW" || v.lang.startsWith("zh")) || null;
+    }
+  }
+
+  function speakText(text, forceLang) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const clean = text.replace(/\s+/g, " ").trim();
+    if (!clean) return;
+    const lang = forceLang || (/[ぁ-んァ-ン]/.test(clean) ? "ja-JP" : "zh-TW");
+    const utter = new SpeechSynthesisUtterance(clean);
+    utter.lang = lang;
+    utter.rate = parseFloat(document.getElementById("ttsRate").value) || 1.0;
+    const v = pickVoice(lang);
+    if (v) utter.voice = v;
+    document.getElementById("ttsStatus").textContent = `朗讀中 (${lang}): ${v ? v.name : "系統預設"}`;
+    utter.onend = () => { document.getElementById("ttsStatus").textContent = "待命中｜優先 Nanami / HsiaoChen"; };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function pauseTTS() { if ("speechSynthesis" in window) window.speechSynthesis.pause(); }
+  function resumeTTS() { if ("speechSynthesis" in window) window.speechSynthesis.resume(); }
+  function stopTTS() {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    document.getElementById("ttsStatus").textContent = "已停止";
+  }
+  function updateRateLabel() {
+    document.getElementById("rateLabel").textContent = parseFloat(document.getElementById("ttsRate").value).toFixed(1) + "x";
+  }
+
+  function toggleSelectionRead() {
+    selectionReadEnabled = !selectionReadEnabled;
+    const btn = document.getElementById("selectionReadBtn");
+    btn.classList.toggle("active", selectionReadEnabled);
+    btn.textContent = selectionReadEnabled ? "🖱️ 畫詞發音：開" : "🖱️ 畫詞發音：關";
+  }
+
+  document.addEventListener("mouseup", () => {
+    if (!selectionReadEnabled) return;
+    const sel = window.getSelection().toString().trim();
+    if (sel.length > 0 && sel.length <= 200) speakText(sel);
+  });
+
+  // Init
+  saveState();
+  renderVocab();
+  renderPatterns(patternsA, "patternsA", false);
+  renderPatterns(patternsB, "patternsB", true);
+  renderCrossUnit();
+  renderDialogues(dlgA, "dialogueA");
+  renderDialogues(dlgB, "dialogueB");
+  renderDiscussion();
+  renderQuiz();
+  initFlashcards();
+  renderFavorites();
+</script>
+</body>
+</html>

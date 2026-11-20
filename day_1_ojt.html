@@ -415,7 +415,7 @@
     <div class="tts-group">
       <button id="selectionReadBtn" class="tts-btn" onclick="toggleSelectionRead()">🖱️ 畫詞發音：關</button>
     </div>
-    <span class="tts-status" id="ttsStatus">優先語音：Nanami (JP) / HsiaoChen (TW)</span>
+    <span class="tts-status" id="ttsStatus">微軟真人語音：Nanami (JP) / HsiaoChen (TW)</span>
   </div>
 </header>
 
@@ -1613,50 +1613,88 @@
     document.getElementById(outId).textContent = document.getElementById(id).value.trim().length;
   }
 
-  // ==================== TTS ENGINE ====================
+  // ============ TTS ENGINE：微軟真人語音（Nanami / HsiaoChen） ============
   let selectionReadEnabled = false;
-  let availableVoices = [];
+  const MS_TTS_SUBDIR = "tts-day1";
+  const MS_TTS_MAP = {"ja-JP:発進立坑": "7e159befd56ad3.mp3", "ja-JP:発進立坑。 例：発進立坑の外にも観測点があります。": "28ba25d2b3c112.mp3", "ja-JP:揚水": "a62f11662ced9c.mp3", "ja-JP:揚水。 例：昨日から深部の砂層で揚水しています。": "86fdc26eed51c1.mp3", "ja-JP:揚水量": "5b22e23fdd45ea.mp3", "ja-JP:揚水量。 例：一時間ごとの揚水量を示してください。": "0588a8f43bcf5d.mp3", "ja-JP:観測井": "9f040478e8cede.mp3", "ja-JP:観測井。 例：観測井は立坑の東側にあります。": "911f653697a3aa.mp3", "ja-JP:スクリーン": "88636c750a759d.mp3", "ja-JP:スクリーン。 例：スクリーンはどの砂層に入っていますか。": "573075b008fcb7.mp3", "ja-JP:帯水層": "9d13dc248e7d8f.mp3", "ja-JP:帯水層。 例：二本の井戸は別々の帯水層を観測しています。": "274d91e9ff8d0f.mp3", "ja-JP:被圧地下水": "cd6443913213ac.mp3", "ja-JP:被圧地下水。 例：深い井戸では被圧地下水を観測しています。": "72b7cacf00b74b.mp3", "ja-JP:水頭": "d3c878e81a3c7a.mp3", "ja-JP:水頭。 例：この水位は深部砂層の水頭を示します。": "414b78c84f625b.mp3", "ja-JP:管頭標高": "33d70b3a1bfdf4.mp3", "ja-JP:管頭標高。 例：管頭標高は再測量済みです。": "3b98037377f04a.mp3", "ja-JP:水位標高": "c513c0521ab8f8.mp3", "ja-JP:水位標高。 例：水位標高に換算して比較します。": "f888da8494012b.mp3", "ja-JP:地質柱状図": "a0a006b764b6c2.mp3", "ja-JP:地質柱状図。 例：柱状図にスクリーンの区間を書き込みました。": "14647c50935e82.mp3", "ja-JP:遮水": "6eefd8ef7a3c08.mp3", "ja-JP:遮水。 例：観測対象外の層をどう遮水したか確認します。": "bcc5adb6d947da.mp3", "ja-JP:地下連続壁": "c8b26735d2e7c8.mp3", "ja-JP:地下連続壁。 例：地下連続壁の継手を目視で確認しました。": "30141cd5cf0200.mp3", "ja-JP:吊り込み": "76e5dedde1b53c.mp3", "ja-JP:吊り込み。 例：機体の吊り込みは保留です。": "ed1f8232bd1836.mp3", "ja-JP:搬入口": "00a7a6f62df7f7.mp3", "ja-JP:搬入口。 例：搬入口の断面を示してください。": "6b9a9592792300.mp3", "ja-JP:開口詳細図": "57c1ced8a6efb8.mp3", "ja-JP:開口詳細図。 例：開口詳細図に寸法線を追記します。": "368e3f8e126589.mp3", "ja-JP:改訂番号": "eadf4f6ea559c0.mp3", "ja-JP:改訂番号。 例：図番と改訂番号を読み上げてください。": "830f2cd542de14.mp3", "ja-JP:寸法線": "93a11093326164.mp3", "ja-JP:寸法線。 例：寸法線の端は金物の内側です。": "a36cf4866522fc.mp3", "ja-JP:有効幅": "953b74ed16f192.mp3", "ja-JP:有効幅。 例：最も狭い位置で有効幅を測ります。": "1cf700e0e3ef11.mp3", "ja-JP:実測値": "b60010d96ff94d.mp3", "ja-JP:実測値。 例：実測値には測定位置を添えてください。": "c23eb1e805370a.mp3", "ja-JP:吊り具": "10e01390a9ebd8.mp3", "ja-JP:吊り具。 例：吊り具の張り出しを図に入れました。": "5f423ee028457a.mp3", "ja-JP:吊り姿勢": "42fe81c4aecbb3.mp3", "ja-JP:吊り姿勢。 例：計画した吊り姿勢で外形を確認します。": "58a9a4bcc970cf.mp3", "ja-JP:離隔": "8c6516921741a3.mp3", "ja-JP:離隔。 例：壁との離隔をどこで確保しますか。": "22039ae64951ad.mp3", "ja-JP:干渉": "b545c28c8749e7.mp3", "ja-JP:干渉。 例：途中のブラケットと干渉するおそれがあります。": "2907d2fa64e1e8.mp3", "ja-JP:仮設材": "002eb050a92145.mp3", "ja-JP:仮設材。 例：この仮設材は配管を支持しています。": "4539c741becea4.mp3", "ja-JP:着手の可否": "f3b3a44e03b70a.mp3", "ja-JP:着手の可否。 例：着手の可否は誰が判断しますか。": "21a484b89b9673.mp3", "ja-JP:～一方で": "5a45ed09bf29b2.mp3", "ja-JP:深い井戸では水位が下がった一方で、浅い井戸ではほぼ横ばいです。": "4bc9a860e0e63a.mp3", "ja-JP:～に換算して": "18c4f9aa76c844.mp3", "ja-JP:管頭からの深さを水位標高に換算して比較します。": "f11d5a20c49226.mp3", "ja-JP:～と照合する": "00305a25a83539.mp3", "ja-JP:水位が下がり始めた時刻をポンプの運転記録と照合します。": "29d73eb76bd5ec.mp3", "ja-JP:～だけでは、～とは言い切れない": "3ba4a1ee186fbc.mp3", "ja-JP:この記録だけでは、壁の継手から漏れているとは言い切れません。": "6c6ebb5635d3db.mp3", "ja-JP:～に照らして": "1de06ae1e121c4.mp3", "ja-JP:承認済みの管理基準に照らして、次の掘削に移れるか判断します。": "21144cc03d3d54.mp3", "ja-JP:～を含めた": "5c5c9ad81a6340.mp3", "ja-JP:吊り具を含めた最大幅を教えてください。": "6f159ca655c92d.mp3", "ja-JP:～に応じて": "5f5f9aac9e7150.mp3", "ja-JP:吊り姿勢に応じて、必要な幅が変わります。": "019b78b401fb11.mp3", "ja-JP:～に先立ち": "17b1987f1b6dcf.mp3", "ja-JP:吊り込みに先立ち、搬入経路の最狭部を実測します。": "b605619a54831e.mp3", "ja-JP:～を条件に": "0a063f3f9f441a.mp3", "ja-JP:作業区画を分けることを条件に、別区画での資材整理を進めます。": "0d7f16b6a7220d.mp3", "ja-JP:～をもって": "1e10d03253a700.mp3", "ja-JP:本件では、責任者による書面での確認をもって、保留を解除します。": "87b12ddb16ec8b.mp3", "ja-JP:昨夜、揚水を始めてから、立坑の外でどんな変化が出ましたか。": "fcb655eb48d36e.mp3", "ja-JP:東側の深い観測井で水位が下がりました。同じ側の浅い井戸はほぼ横ばいです。": "ad4a2dbf96dac8.mp3", "zh-TW:東側深層觀測井的水位下降了，同側淺井則大致持平。": "4bb94dd68876ea.mp3", "ja-JP:このグラフは管頭からの深さですか、水位の標高ですか。": "06e75f3ec1faf3.mp3", "ja-JP:すみません、縦軸の表記が抜けています。これは管頭から水面までの深さです。": "ac2cd22cc541af.mp3", "zh-TW:抱歉，漏標了縱軸。這是管頂到水面的深度。": "a9fdd023930f1b.mp3", "ja-JP:では、深い井戸の線が上がっているのは、どう読めばいいですか。": "ee31bf299487ae.mp3", "ja-JP:水面までの距離が長くなったので、水位は下がったという意味です。標高に換算した図も用意します。": "17a18e09204cea.mp3", "zh-TW:量到水面的距離變長，代表水位下降。我會再準備換算成標高的圖。": "73bd42d525e083.mp3", "ja-JP:深い方は、揚水している砂層と同じ層を見ているんですか。": "fffb4e55012fbc.mp3", "ja-JP:柱状図と設置記録では同じ砂層です。スクリーンの上下をどう遮水したかも確認します。": "dd6698a12531bf.mp3", "zh-TW:依柱狀圖及設置紀錄，是同一砂層。我也會確認濾管上下如何封隔。": "8dcb9bf20c4da5.mp3", "ja-JP:連続壁の継手から水が入っている可能性はどうですか。": "23f32eb887b525.mp3", "ja-JP:可能性はあります。ただ、この井戸の記録だけでは、水の通り道までは特定できません。": "8db778507c1c82.mp3", "zh-TW:有這個可能，但單憑這口井的紀錄，還無法確定滲流路徑。": "148bd2a94d1153.mp3", "ja-JP:何を追加で見れば、原因を絞れますか。": "4c140b98655759.mp3", "ja-JP:ポンプの運転時刻と照合し、別の観測点でも同じ時間帯に変化が出たかを調べます。": "73cb94d18923a9.mp3", "zh-TW:我們會比對抽水機運轉時間，再查其他測點同一時段是否也有變化。": "3ae1184f3d487d.mp3", "ja-JP:浅い井戸が動いていない点は、周辺への説明に使えますか。": "ea3f8c1c4de8b9.mp3", "ja-JP:はい。「この地点の浅い層では、今朝まで目立った変化は確認されていません」と、場所と期間を添えて伝えます。": "74549b5d459bc7.mp3", "zh-TW:可以。我會把地點與期間交代清楚：「截至今晨，這個測點的淺層尚未觀察到明顯變化。」": "efd9d4a48c98dd.mp3", "ja-JP:次の掘削に入る前に、誰が何を取りまとめますか。": "614fd2bf011aa4.mp3", "ja-JP:私が井内外の水位、揚水量、周辺の沈下記録をまとめます。現場責任者には、着手条件との照合結果も報告します。": "c1a2717b5642cc.mp3", "zh-TW:由我彙整井內外水位、抽水量及周邊沉陷紀錄，並向現場負責人報告比對開挖條件的結果。": "b5d4a0cac01981.mp3", "ja-JP:明日の吊り込みですが、開口の寸法が合わないというのは、どこの話ですか。": "f93de6d52c6497.mp3", "ja-JP:立坑上部の東側です。土木図ではコンクリートの面まで、設備図では配管受けの先端までを見ています。": "311794a1ce9463.mp3", "zh-TW:在工作井上部東側。土建圖量到混凝土面，設備圖則把管線支架前端當成界線。": "ef765a24902b9b.mp3", "ja-JP:つまり、開口自体が図面より小さくできているんですか。": "f17de06afee892.mp3", "ja-JP:そこはまだ判断できません。まず同じ位置で、コンクリートの内面間と、金物を含めた有効幅を別々に測ります。": "1a5fe6bf81630c.mp3", "zh-TW:這點還不能判定。我們會先在同一位置分別量測混凝土內緣間距，以及計入金屬構件後的有效淨寬。": "9d134e90dafdf3.mp3", "ja-JP:図面の版が違っている可能性はありませんか。": "ee8a70e2269ac3.mp3", "ja-JP:両方とも図面台帳上の最新版です。ただ、土木図には配管受けの張り出し寸法が入っていません。": "e73413395343c9.mp3", "zh-TW:兩份都是圖說台帳上的最新版，不過土建圖沒有標出管線支架的突出尺寸。": "1c883eed952071.mp3", "ja-JP:機体の幅なら、メーカーの外形図で分かりますよね。": "0af958b7baf365.mp3", "ja-JP:はい。吊り込みに必要な幅については、吊り姿勢と吊り具の張り出しも設備側に図示してもらいます。": "113801aa02bd7b.mp3", "zh-TW:是的。至於吊入所需的寬度，會請設備組一併標出吊運姿態與吊具突出範圍。": "26410b3261d1ab.mp3", "ja-JP:東側の配管受けを一時的に外す案はどうですか。": "fd2a1014993039.mp3", "ja-JP:その受けは既設配管を支えています。移設案を出すなら、先に配管担当と代わりの支持方法を検討します。": "1fd87959004036.mp3", "zh-TW:該支架支撐既有管線。如要提出移設方案，會先和管線負責人研議替代支撐方式。": "315a8f2bbefefa.mp3", "ja-JP:クレーンはもう手配しています。今日中にどこまで判断できますか。": "90fd1a6766199e.mp3", "ja-JP:午後の打合せまでに実測断面と設備側の図を重ねます。その時点で、計画どおりの経路が使えるか報告します。": "152c4b2c427818.mp3", "zh-TW:下午開會前會把實測剖面與設備圖套合，屆時報告原定吊運路徑是否可用。": "ec9783b2e1dffd.mp3", "ja-JP:それまでは、何を保留にしますか。": "9beaf7aa4ff456.mp3", "ja-JP:機体の吊り込みと、配管受けの取り外しです。別区画で予定している資材整理は、作業区画を確認して進めます。": "3999f44ca7a8c0.mp3", "zh-TW:暫緩機體吊入及拆除管線支架。另一區原定的材料整理，在確認作業區隔後進行。": "d54f33414d3d2e.mp3", "ja-JP:最後に、図面をまとめる人と、着手を判断する人を確認しましょう。": "4e2aa22a8fc7b0.mp3", "ja-JP:図面は私が取りまとめます。必要な審査を終えたうえで、本件の施工計画で定めた責任者が着手の可否を判断します。期限と保留範囲は議事録に残します。": "8f7990901de6e6.mp3", "zh-TW:由我彙整圖面。完成必要審查後，由本案施工計畫指定的負責人決定能否開始；期限及暫緩範圍會記入會議紀錄。": "8d2aa325cd6e62.mp3", "ja-JP:計測担当へ確認します。昨日の水位グラフは管頭標高で補正済みですか。": "460a6d377bf44e.mp3", "zh-TW:向計測人員確認一下，昨天的水位圖表已經用管頂標高修正過了嗎？": "f2b11866c917a9.mp3", "ja-JP:いいえ、生データのまま出力していました。本日正午までに水位標高に換算し直し、周辺の沈下計と同じ時間軸で再提出します。": "d8a589bc771c85.mp3", "zh-TW:還沒，目前是直接輸出原始讀數。今天中午以前會重新換算成水位標高，並與周邊沉陷計對齊時間軸後重新提交。": "9e0f89bf23bb5e.mp3", "ja-JP:当社もポンプの運転時刻と揚水量を渡しますので、三者で時系列を照合しましょう。": "f718f6e57e2d07.mp3", "zh-TW:我們也會把抽水機運轉時刻與抽水量交給你們，三方一起做時序比對。": "90219b7d3a303f.mp3", "ja-JP:浅い井戸が横ばいなら、次の掘削段階へ入っても問題ないと判断してよいですか。": "5f070f2bcbfc02.mp3", "zh-TW:如果淺井水位持平，可以判定進入下一階段開挖沒問題嗎？": "9c4a63e8da0d79.mp3", "ja-JP:現時点では、影響がないとは言い切れません。設計で想定した水頭条件と施工管理値に照らした照合表がまだ未完です。": "28b1f6e996c6c6.mp3", "zh-TW:現階段還不能斷定沒有影響。對照設計水頭條件與施工管理值的比對表尚未完成。": "387d95a0d7bc9d.mp3", "ja-JP:承知しました。夕方までに照合結果を提出し、監督員の承認をもって掘削に着手します。": "1197f1e585f2c4.mp3", "zh-TW:了解。傍晚前會提送比對結果，待監造／業主核可後再行開挖。": "2957da37277d45.mp3", "ja-JP:前胴の分割体を吊り込む際、吊り具を含めた最大幅は片側150ミリ張り出します。": "40546970623391.mp3", "zh-TW:吊入前盾分塊時，包含吊具在內的最大寬度單側會突出 150 mm。": "1ad1e9c79345c1.mp3", "ja-JP:開口詳細図はコンクリート内面間のみでした。配管受けを含めた最狭部の有効幅を今すぐ実測します。": "e1ce07bc66a9c8.mp3", "zh-TW:開口詳圖原本只標了混凝土內緣間距。我們馬上實測計入管線支架後最窄處的有效淨寬。": "0a888b369b231e.mp3", "ja-JP:午後2時までに吊り姿勢と計画上必要な離隔を同じ断面図に重ねて干渉を確認します。": "a5997b4b960163.mp3", "zh-TW:下午兩點前會把吊運姿態與計畫所需淨距套合在同一剖面圖上，確認是否碰撞。": "b1fbc6f3144a30.mp3", "ja-JP:東側の仮設材が邪魔なため、一時的に取り外して吊り込みを進めたいです。": "f7b2ac3eefa354.mp3", "zh-TW:東側臨時構件會擋到，希望能暫時拆掉並進行吊入作業。": "15b4aa120d11b8.mp3", "ja-JP:あの配管受けは稼働中の排水管を支持しています。代替支持の検討なしに外すことはできません。": "83a44882063da8.mp3", "zh-TW:那個管線支架正支撐著運轉中的排水管，沒有替代支撐方案前不能拆除。": "5c4fb5e6966b92.mp3", "ja-JP:変更案の審査が済むまで吊り込みと撤去は保留とし、別区画での資材整理のみ区画分離を条件に許可します。": "086b21ba13d85d.mp3", "zh-TW:變更案審查完成前，吊入與拆除作業一律暫緩；僅准許在完成區隔的另一區域整理材料。": "0eb3b0943a44e0.mp3", "ja-JP:今夜の夜勤では、シールド機の吊り込みと配管受けの撤去は保留です。工程表に予定があっても着手しないでください。": "eb65cff0a238cf.mp3", "zh-TW:今晚夜班暫緩潛盾機吊入與拆除管線支架，即使進度表上有列也請勿開工。": "629032350ef838.mp3", "ja-JP:了解しました。立坑外の観測井について、夜間に異常値が出た場合の対応は？": "9a83d869ba57ea.mp3", "zh-TW:了解。那關於工作井外的觀測井，若夜間出現異常值該如何處置？": "085b8b71353ae1.mp3", "ja-JP:急変した値は元記録に残し、現地と計器の両方を確認して警戒値連絡網へ通報してください。": "dc87129322713d.mp3", "zh-TW:請保留跳動原始紀錄，同時檢查現場與儀器並依警戒值通報網聯絡。": "65c30668688cfb.mp3", "ja-JP:台湾の地下鉄工事で、発進立坑の内側に設けた井戸から、深部の砂層を対象に揚水を始めた。翌朝、立坑の外では、深い観測井の水位が下がった一方、浅い観測井には目立った変化がなかった。朝の打合せで日本側から「この二本の記録は、同じ地下水を見ているのですか」と質問が出た。": "b71efc7dc7db30.mp3", "ja-JP:確認すべきなのは、井戸の底の深さよりも、地下水を取り込むスクリーンの位置である。深い井戸が被圧帯水層だけに通じていれば、管内の水位はその層の水頭を示す。観測井の設置記録を地質柱状図と重ね、対象層と、その上下の遮水処理を確認する。また、管頭から水面までの距離は、管頭の標高が違うとそのまま比較できない。": "01ccb6872c2e61.mp3", "ja-JP:そこで担当者は、両井の記録を同じ基準の水位標高に換算し、揚水の開始時刻、揚水量、周辺の沈下記録と時系列で照合することにした。浅い井戸の反応が小さい段階では、周辺への影響がないとは言い切れない。一方、深い井戸の低下だけで地下連続壁の漏水箇所まで特定することも難しい。次の掘削に移る条件は、設計で想定した水頭と現場の管理基準に照らして確認する。": "0a96c42df2d2e2.mp3", "ja-JP:台湾の地下鉄工事で、シールド機を分割して発進立坑に吊り込む準備を進めていた。前日の調整会議で、土木側の開口詳細図と設備側の搬入計画図に記載された幅が一致しないことが分かった。土木側はコンクリートの内面間を示し、設備側は仮設材を取り付けた状態で使える幅を想定していた。図面には、寸法の起点と終点が明記されていなかった。": "6421a549990a8c.mp3", "ja-JP:まず双方が使用した図面の改訂番号を確認し、同じ断面に寸法線を入れ直す。土木側は、張り出した金物を含め、搬入経路が最も狭くなる位置と、その位置での有効幅を実測する。設備側は、吊り姿勢に応じた機体の外形に、吊り具の張り出しと計画上必要な離隔を加え、必要な幅の根拠を示す。入口で幅が足りていても、途中で部材と干渉するおそれがある。": "55d73a37599433.mp3", "ja-JP:会議では、照合が済むまで機体の吊り込みを保留とした。仮設材の移設が必要になれば、その部材の役割を確認し、所定の手続で変更案を審査する。議事録には、図面を直す担当者、回答期限、着手の可否を判断する責任者を記載する。工程表に予定日が残っていても、それだけで着手できるわけではない。": "d2925d0b9b5e55.mp3", "ja-JP:${p.jp}": "5ef32e5ac00a15.mp3", "ja-JP:${t.jp}": "d7e7d416cd8bee.mp3", "ja-JP:${d.a_jp}": "92882bb4d60349.mp3", "ja-JP:${d.b_jp}": "acc99bbaf245c2.mp3", "ja-JP:この掘削段階で満たすべき水頭条件を確認します。 🔊": "5e376d41e80bef.mp3", "ja-JP:この管理値は、どの観測井の、どの段階に適用しますか。 🔊": "4d9c5233dd8f94.mp3", "ja-JP:警戒値に達した場合の連絡先と対応を確認します。 🔊": "6739fa3bea02ac.mp3", "ja-JP:急変した値を記録に残し、現地の状況と計器の両方を確認します。 🔊": "ef01ae37845a2e.mp3"};
+  let __msTtsAudio = null;
 
-  function loadVoices() {
-    if ("speechSynthesis" in window) availableVoices = window.speechSynthesis.getVoices();
-  }
-  if ("speechSynthesis" in window) {
-    loadVoices();
-    window.speechSynthesis.onvoiceschanged = loadVoices;
+  function ttsRate() {
+    const el = document.getElementById("ttsRate");
+    return el ? (parseFloat(el.value) || 1.0) : 1.0;
   }
 
-  function pickVoice(lang) {
-    if (!availableVoices.length) loadVoices();
-    if (lang === "ja-JP") {
-      return availableVoices.find(v => v.name.includes("Nanami") && v.name.includes("Natural"))
-          || availableVoices.find(v => v.name.includes("Nanami"))
-          || availableVoices.find(v => v.lang.startsWith("ja")) || null;
-    } else {
-      return availableVoices.find(v => v.name.includes("HsiaoChen") && v.name.includes("Natural"))
-          || availableVoices.find(v => v.name.includes("HsiaoChen"))
-          || availableVoices.find(v => v.lang === "zh-TW" || v.lang.startsWith("zh")) || null;
+  function pickMicrosoftVoice(lang) {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const isJa = (lang || "ja-JP").toLowerCase().startsWith("ja");
+    const prefix = isJa ? "ja" : "zh";
+    // 嚴格排除任何 Google 語音
+    const nonGoogle = voices.filter(v => !/google/i.test(v.name || "") && !/google/i.test(v.voiceURI || ""));
+    const langVoices = nonGoogle.filter(v => (v.lang || "").toLowerCase().startsWith(prefix));
+    if (isJa) {
+      return langVoices.find(v => /Microsoft.*Nanami/i.test(v.name))
+          || langVoices.find(v => /Microsoft.*(Natural|Online)/i.test(v.name))
+          || langVoices.find(v => /Microsoft.*Keita/i.test(v.name))
+          || langVoices.find(v => /Microsoft/i.test(v.name))
+          || null;
     }
+    const tw = langVoices.filter(v => /tw|hant/i.test(v.lang || "") || /HsiaoChen|YunJhe|HsiaoYu|Taiwan/i.test(v.name || ""));
+    return tw.find(v => /Microsoft.*HsiaoChen/i.test(v.name))
+        || tw.find(v => /Microsoft.*(Natural|Online)/i.test(v.name))
+        || tw.find(v => /Microsoft.*YunJhe/i.test(v.name))
+        || tw.find(v => /Microsoft/i.test(v.name))
+        || null;
+  }
+
+  function speakWithMicrosoftSynthesis(clean, lang) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = lang;
+    u.rate = ttsRate();
+    const v = pickMicrosoftVoice(lang);
+    if (v) u.voice = v;
+    document.getElementById("ttsStatus").textContent = "朗讀中 (" + lang + "): " + (v ? v.name : "系統預設");
+    u.onend = () => { document.getElementById("ttsStatus").textContent = "待命中｜微軟真人語音 Nanami / HsiaoChen"; };
+    window.speechSynthesis.speak(u);
   }
 
   function speakText(text, forceLang) {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const clean = text.replace(/\s+/g, " ").trim();
-    if (!clean) return;
-    const lang = forceLang || (/[ぁ-んァ-ン]/.test(clean) ? "ja-JP" : "zh-TW");
-    const utter = new SpeechSynthesisUtterance(clean);
-    utter.lang = lang;
-    utter.rate = parseFloat(document.getElementById("ttsRate").value) || 1.0;
-    const v = pickVoice(lang);
-    if (v) utter.voice = v;
-    document.getElementById("ttsStatus").textContent = `朗讀中 (${lang}): ${v ? v.name : "系統預設"}`;
-    utter.onend = () => { document.getElementById("ttsStatus").textContent = "待命中｜優先 Nanami / HsiaoChen"; };
-    window.speechSynthesis.speak(utter);
+    const raw = String(text || "").replace(/\s+/g, " ").trim();
+    if (!raw) return;
+    const lang = forceLang || (/[ぁ-んァ-ン]/.test(raw) ? "ja-JP" : "zh-TW");
+    if (__msTtsAudio) {
+      try { __msTtsAudio.pause(); __msTtsAudio.currentTime = 0; } catch (e) {}
+      __msTtsAudio = null;
+    }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    const fname = MS_TTS_MAP[lang + ":" + raw];
+    if (fname) {
+      const audio = new Audio("./assets/" + MS_TTS_SUBDIR + "/" + fname);
+      __msTtsAudio = audio;
+      audio.playbackRate = ttsRate();
+      document.getElementById("ttsStatus").textContent = "朗讀中 (" + lang + ")：微軟真人語音 " + (lang === "ja-JP" ? "Nanami" : "HsiaoChen");
+      audio.onended = () => { document.getElementById("ttsStatus").textContent = "待命中｜微軟真人語音 Nanami / HsiaoChen"; };
+      audio.play().catch(() => {
+        const backup = new Audio("https://fobee.netlify.app/assets/" + MS_TTS_SUBDIR + "/" + fname);
+        __msTtsAudio = backup;
+        backup.playbackRate = ttsRate();
+        backup.play().catch(() => speakWithMicrosoftSynthesis(raw, lang));
+      });
+      return;
+    }
+    speakWithMicrosoftSynthesis(raw, lang);
   }
 
-  function pauseTTS() { if ("speechSynthesis" in window) window.speechSynthesis.pause(); }
-  function resumeTTS() { if ("speechSynthesis" in window) window.speechSynthesis.resume(); }
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.onvoiceschanged = () => { pickMicrosoftVoice("ja-JP"); };
+  }
+
+  function pauseTTS() { if (__msTtsAudio && !__msTtsAudio.paused) { __msTtsAudio.pause(); return; } if ("speechSynthesis" in window) window.speechSynthesis.pause(); }
+  function resumeTTS() { if (__msTtsAudio && __msTtsAudio.paused) { __msTtsAudio.play().catch(() => {}); return; } if ("speechSynthesis" in window) window.speechSynthesis.resume(); }
   function stopTTS() {
+    if (__msTtsAudio) { try { __msTtsAudio.pause(); __msTtsAudio.currentTime = 0; } catch (e) {} __msTtsAudio = null; }
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     document.getElementById("ttsStatus").textContent = "已停止";
   }

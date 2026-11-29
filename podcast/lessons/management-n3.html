@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FOBEE｜生活日語 Podcast Lab V4.0</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    .jp-text {
+      font-family: 'Hiragino Sans', 'Meiryo', 'Noto Sans JP', sans-serif;
+      line-height: 2.1;
+    }
+    ruby rt {
+      font-size: 0.58em;
+      color: #0284c7;
+      font-weight: 500;
+      user-select: none;
+    }
+    .hide-furigana ruby rt {
+      display: none;
+    }
+    .hide-furigana ruby {
+      cursor: pointer;
+      border-bottom: 1px dotted #94a3b8;
+    }
+    .hide-furigana ruby.peek-rt rt {
+      display: ruby-text;
+    }
+    .hide-meaning .meaning-cell {
+      filter: blur(5px);
+      cursor: pointer;
+      transition: filter 0.2s ease;
+      user-select: none;
+    }
+    .hide-meaning .meaning-cell.revealed {
+      filter: none;
+      user-select: text;
+    }
+    .zh-masked {
+      filter: blur(6px);
+      cursor: pointer;
+      transition: filter 0.2s ease;
+      user-select: none;
+    }
+    .zh-masked.zh-revealed {
+      filter: none;
+      user-select: text;
+    }
+    .speaker-misaki { border-left: 4px solid #e11d48; background-color: #fff1f2; }
+    .speaker-ikun { border-left: 4px solid #0d9488; background-color: #f0fdfa; }
+    .speaker-shunketsu { border-left: 4px solid #2563eb; background-color: #eff6ff; }
+    .dimmed-line { opacity: 0.32; transition: opacity 0.2s ease; }
+    .speaking-active {
+      outline: 2px solid #0284c7;
+      background-color: #e0f2fe !important;
+      border-radius: 0.5rem;
+    }
+  
+    .block{display:block}.hidden{display:none!important}button{cursor:pointer} ruby{ruby-position:over} ruby rt{font-size:.58em} .hide-furigana ruby rt{display:none}.hide-furigana ruby.peek-rt rt{display:ruby-text} .hide-meaning .meaning-cell:not(.revealed){filter:blur(5px)}
+    </style>
+<style>header{background:#0f172a;color:white;position:sticky;top:0;z-index:30;padding:8px}main{max-width:1000px;margin:auto;padding:16px;width:100%;box-sizing:border-box}main>section{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:20px;margin-bottom:20px}button,select{border:1px solid #cbd5e1;border-radius:6px;padding:5px 9px}textarea{width:100%;box-sizing:border-box}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #e2e8f0}#dialogue-container>div{padding:12px;margin:8px 0;border-radius:8px}#audio-control-bar{position:fixed;right:12px;bottom:12px;background:#0f172a;color:white;padding:12px;z-index:40;border-radius:10px}#lesson-flow-bar{display:flex;gap:8px;flex-wrap:wrap}#lesson-flow-bar button{flex:1;min-width:110px}.speaking-active{outline:2px solid #0284c7}.jp-text{line-height:2.1}section{scroll-margin-top:150px}</style></head>
+<body class="min-h-screen flex flex-col hide-furigana hide-meaning">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-sky-500 p-2 rounded-lg text-white">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight">FOBEE｜生活日語 Podcast Lab</h1>
+          <p class="text-xs text-slate-300">V4.0 ｜ 50分鐘互動講義 × Microsoft 日語朗讀 × 假名遮蔽</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <select id="ms-voice" aria-label="Microsoft 日語語音" class="bg-slate-800 text-white rounded px-2 py-1 text-xs"><option>偵測語音</option></select><select id="ms-rate" aria-label="語速" class="bg-slate-800 text-white rounded px-2 py-1 text-xs"><option>0.75</option><option>0.85</option><option selected>1.0</option><option>1.15</option></select><span id="voice-badge" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 border border-slate-700 text-sky-300">
+          語音偵測中...
+        </span>
+        <button id="toggle-furigana-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-600 transition">
+          <i data-lucide="eye" class="w-3.5 h-3.5 text-sky-400"></i>
+          <span id="furigana-label">假名：隱藏中（點擊單字可偷看）</span>
+        </button>
+        <div class="inline-flex rounded-lg bg-slate-800 border border-slate-600 p-0.5">
+          <button type="button" data-size="text-sm" class="font-size-btn px-2 py-1 text-xs rounded-md text-slate-300 hover:text-white">小</button>
+          <button type="button" data-size="text-base" class="font-size-btn px-2 py-1 text-xs rounded-md bg-sky-600 text-white font-semibold">中</button>
+          <button type="button" data-size="text-lg" class="font-size-btn px-2 py-1 text-xs rounded-md text-slate-300 hover:text-white">大</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Topic Tabs: 入門–N5, N4, N3, N2 -->
+    <div class="bg-slate-800 border-t border-slate-700">
+      <div class="max-w-5xl mx-auto px-4 flex overflow-x-auto gap-1 py-2" id="topic-tabs"></div>
+    </div>
+  </header>
+
+  <!-- Floating Audio Control Bar (appears during single-sentence playback) -->
+  <div id="audio-control-bar" class="hidden fixed bottom-4 right-4 z-40 bg-slate-900 text-white shadow-xl border border-slate-700 rounded-2xl px-4 py-2.5 flex items-center gap-3">
+    <div class="flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+      <span id="audio-status-text" class="text-xs font-semibold text-slate-200 max-w-[180px] truncate">正在朗讀單句...</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <button id="audio-pause-btn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs font-bold transition">暫停</button>
+      <button id="audio-stop-btn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">停止</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+      <h2 class="font-bold text-lg">EP01｜管理職の疲弊とキャリアの選択</h2>
+      <p class="text-sm text-slate-600">N3 核心・職場日語｜教材已完整生成，開啟即可學習，不需匯入 JSON。</p>
+      <p class="text-xs text-slate-500">來源：教師提供的文章摘要（日本経営協会「日本のミドルマネジャー白書2025」及坂爪洋美教授觀點）；數字依提供原文保留，未另行查證。短文為 N3 教學改寫。對談為虛構教學情境，非真人發言。</p>
+      <details class="border rounded-xl p-3"><summary class="font-semibold text-sm cursor-pointer">教師備註：對談角色參考框架</summary><p class="text-sm mt-2">主持人：深度知識訪談的追問方式；專家：職場心理與認知負荷視角；作家：工作流程與習慣改善視角。並非引用特定名人的實際言論。</p></details>
+    </section>
+    <!-- 50-Minute Lesson Pacing Bar -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+          <i data-lucide="clock" class="w-4 h-4 text-sky-600"></i>
+          <span>50分鐘標準講義節奏表（點擊步驟可跳轉並設定課堂計時器）</span>
+        </h2>
+        <span class="text-xs font-medium text-slate-500">總計：50 分鐘</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="lesson-flow-bar">
+        <button type="button" data-target="sec-summary" data-mins="8" class="flow-step-btn text-left p-2.5 rounded-xl border border-slate-200 bg-amber-50/50 hover:border-amber-400 transition">
+          <div class="text-xs font-bold text-amber-700">01｜8 分鐘</div>
+          <div class="text-xs font-semibold text-slate-800 mt-0.5">短文速讀</div>
+        </button>
+        <button type="button" data-target="sec-dialogue" data-mins="12" class="flow-step-btn text-left p-2.5 rounded-xl border border-slate-200 bg-rose-50/50 hover:border-rose-400 transition">
+          <div class="text-xs font-bold text-rose-700">02｜12 分鐘</div>
+          <div class="text-xs font-semibold text-slate-800 mt-0.5">三人對談演練</div>
+        </button>
+        <button type="button" data-target="sec-vocab" data-mins="10" class="flow-step-btn text-left p-2.5 rounded-xl border border-slate-200 bg-emerald-50/50 hover:border-emerald-400 transition">
+          <div class="text-xs font-bold text-emerald-700">03｜10 分鐘</div>
+          <div class="text-xs font-semibold text-slate-800 mt-0.5">語彙文型精講</div>
+        </button>
+        <button type="button" data-target="sec-translation" data-mins="10" class="flow-step-btn text-left p-2.5 rounded-xl border border-slate-200 bg-indigo-50/50 hover:border-indigo-400 transition">
+          <div class="text-xs font-bold text-indigo-700">04｜10 分鐘</div>
+          <div class="text-xs font-semibold text-slate-800 mt-0.5">中日・日中翻譯</div>
+        </button>
+        <button type="button" data-target="sec-discussion" data-mins="10" class="flow-step-btn text-left p-2.5 rounded-xl border border-slate-200 bg-violet-50/50 hover:border-violet-400 transition">
+          <div class="text-xs font-bold text-violet-700">05｜10 分鐘</div>
+          <div class="text-xs font-semibold text-slate-800 mt-0.5">五層次思辨討論</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 1: Topic Title & Sentence-by-Sentence Pure Japanese Short Article -->
+    <section id="sec-summary" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+      <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span id="topic-level-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold text-white bg-emerald-600"></span>
+            <span id="topic-category-badge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600"></span>
+            <span id="summary-char-count" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800"></span>
+          </div>
+          <h2 id="topic-title" class="text-xl sm:text-2xl font-bold text-slate-900 jp-text"></h2>
+        </div>
+        <span class="text-xs text-slate-500 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-lg">
+          點擊每句左側 🔊 可單句朗讀與暫停
+        </span>
+      </div>
+
+      <div class="bg-amber-50/60 border border-amber-200 rounded-xl p-4 sm:p-5">
+        <div class="text-xs font-bold text-amber-800 flex items-center gap-1.5 mb-3">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          <span>【Step 1｜短文速讀（8分鐘）】純日文・無中文（支援單句發音；參考中譯置於頁面最底部）</span>
+        </div>
+        <div id="topic-summary-sentences" class="space-y-1.5"></div>
+      </div>
+    </section>
+
+    <!-- Step 2: 3-Person Dialogue (Single-Sentence Playback per Turn) -->
+    <section id="sec-dialogue" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="messages-square" class="w-5 h-5 text-sky-600"></i>
+            <span>【Step 2｜三人對談會話文（12分鐘）】</span>
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">教學用虛構角色對談，並非真人發言｜每句皆可單獨朗讀與暫停</p>
+        </div>
+        <div id="role-controls" class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg text-xs">
+          <span class="px-2 text-slate-500 font-medium">角色聚焦：</span>
+          <button type="button" data-role="all" class="role-filter-btn px-2 py-1 rounded bg-slate-800 text-white font-semibold">全員</button>
+          <button type="button" data-role="美咲" class="role-filter-btn px-2 py-1 rounded text-rose-700 hover:bg-rose-100">美咲</button>
+          <button type="button" data-role="怡君" class="role-filter-btn px-2 py-1 rounded text-teal-700 hover:bg-teal-100">怡君</button>
+          <button type="button" data-role="俊傑" class="role-filter-btn px-2 py-1 rounded text-blue-700 hover:bg-blue-100">俊傑</button>
+        </div>
+      </div>
+
+      <div id="dialogue-container" class="space-y-3"></div>
+    </section>
+
+    <!-- Step 3: Key Vocabulary & Grammar -->
+    <section id="sec-vocab" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="list-checks" class="w-5 h-5 text-emerald-600"></i>
+            <span>【Step 3｜重要語彙與核心文型清單（10分鐘）】</span>
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">20 項語彙＋6 項文型（級別僅為教學參考），支援即時搜尋、自測遮蔽與星號收藏</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5"></i>
+            <input id="vocab-search" type="text" placeholder="搜尋單字或中文..." class="pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 w-44">
+          </div>
+          <button id="toggle-quiz-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
+            <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+            <span id="quiz-btn-label">自測模式：開啟</span>
+          </button>
+          <button id="filter-starred-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition">
+            <i data-lucide="star" class="w-3.5 h-3.5"></i>
+            <span>只看收藏</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b-2 border-slate-200 bg-slate-50 text-xs text-slate-600 uppercase">
+              <th class="py-2.5 px-3 w-10 text-center">收藏</th>
+              <th class="py-2.5 px-3">語彙／文型</th>
+              <th class="py-2.5 px-3">讀音（平假名）</th>
+              <th class="py-2.5 px-3">詞性</th>
+              <th class="py-2.5 px-3 text-center">級別</th>
+              <th class="py-2.5 px-3">簡明中文意與用法</th>
+            </tr>
+          </thead>
+          <tbody id="vocab-tbody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Step 4: Bidirectional Translation Practice -->
+    <section id="sec-translation" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="arrow-left-right" class="w-5 h-5 text-indigo-600"></i>
+            <span>【Step 4｜中日・日中雙向翻譯練習（10分鐘）】</span>
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">參考譯文與口譯避雷點評預設隱藏，作答後可自行展開核對</p>
+        </div>
+        <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg text-xs">
+          <button type="button" data-trans-tab="ja2zh" class="trans-tab-btn px-3 py-1 rounded-md text-xs font-semibold bg-white text-indigo-700 shadow-sm">日中翻譯（日→中）</button>
+          <button type="button" data-trans-tab="zh2ja" class="trans-tab-btn px-3 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900">中日翻譯（中→日）</button>
+        </div>
+      </div>
+
+      <div id="translation-container" class="space-y-4"></div>
+    </section>
+
+    <!-- Step 5: 5-Tier Discussion Questions & Classroom Timer -->
+    <section id="sec-discussion" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="message-circle-question" class="w-5 h-5 text-violet-600"></i>
+            <span>【Step 5｜五層次討論提問與課堂計時器（10分鐘）】</span>
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">由事實確認、個人經驗漸進至文化比較與觀點論述，點擊「提示」可展開回答句型</p>
+        </div>
+        <div class="flex items-center gap-2 bg-slate-900 text-white px-3 py-1.5 rounded-xl">
+          <i data-lucide="timer" class="w-4 h-4 text-violet-300"></i>
+          <span id="timer-display" class="font-mono text-sm font-bold">02:00</span>
+          <button id="timer-start-btn" type="button" class="px-2 py-0.5 rounded bg-violet-600 hover:bg-violet-500 text-xs font-semibold">開始</button>
+          <button id="timer-reset-btn" type="button" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-xs">重設</button>
+        </div>
+      </div>
+
+      <div id="questions-container" class="space-y-3 mb-5"></div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <div class="flex items-center justify-between mb-2">
+          <label for="student-notes" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+            <i data-lucide="pen-line" class="w-3.5 h-3.5 text-slate-500"></i>
+            <span>課堂討論筆記區（自動儲存於瀏覽器）</span>
+          </label>
+          <span id="save-status" class="text-xs text-emerald-600 font-medium opacity-0 transition-opacity">已儲存</span>
+        </div>
+        <textarea id="student-notes" rows="3" placeholder="可在此記錄學生的日文造句、討論重點或補充單字..." class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-500"></textarea>
+      </div>
+    </section>
+
+    <!-- Bottom Section: Masked Traditional Chinese Translations -->
+    <section id="sec-zh-reference" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="languages" class="w-5 h-5 text-slate-600"></i>
+            <span>【附錄｜繁體中文對照翻譯（預設遮蔽）】</span>
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">點擊模糊遮蔽文字即可單段偷看，或點選右側按鈕一次顯示／遮蔽全部中譯</p>
+        </div>
+        <button id="toggle-bottom-zh-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
+          <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+          <span id="bottom-zh-btn-label">顯示全部中譯</span>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-4">
+          <div class="text-xs font-bold text-amber-800 mb-1.5">Step 1｜短文全文中譯（點擊文字可顯示／遮蔽）</div>
+          <p id="bottom-summary-zh" class="zh-masked text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-4">
+          <div class="text-xs font-bold text-slate-700 mb-3">Step 2｜三人對談逐句中譯（點擊各句可顯示／遮蔽）</div>
+          <div id="bottom-dialogue-zh" class="space-y-2"></div>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4"><div class="font-bold text-sm">Step 5｜討論題完整中譯</div><p class="zh-masked" onclick="this.classList.toggle('zh-revealed')">1. 實務型主管兼任什麼工作？白皮書中的比例是多少？<br>2. 在你的職場，主管從事哪些工作？<br>3. 你認為主管疲憊的原因是什麼？<br>4. 你認為台灣與日本職場提醒部屬的方式有差異嗎？<br>5. 高薪管理職與能發揮專業的專業職，你會選哪一個？請說明理由。</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const TOPICS = [{"id": "n3-manager-fatigue-ep01", "levelBadge": "N3", "tabLabel": "N3｜管理職の疲弊", "category": "職場・キャリア", "title": "管理職の負担が増えるのはなぜか", "summary": "<ruby>管理職<rt>かんりしょく</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>え、<ruby>疲<rt>つか</rt></ruby>れを<ruby>感<rt>かん</rt></ruby>じる<ruby>人<rt>ひと</rt></ruby>がいる。<ruby>自分<rt>じぶん</rt></ruby>の<ruby>担当業務<rt>たんとうぎょうむ</rt></ruby>に<ruby>加<rt>くわ</rt></ruby>え、<ruby>部下<rt>ぶか</rt></ruby>の<ruby>育成<rt>いくせい</rt></ruby>やハラスメントへの<ruby>対応<rt>たいおう</rt></ruby>、<ruby>急速<rt>きゅうそく</rt></ruby>なAI<ruby>化<rt>か</rt></ruby>も<ruby>求<rt>もと</rt></ruby>められている。ある<ruby>建設関連会社<rt>けんせつかんれんがいしゃ</rt></ruby>では、<ruby>以前<rt>いぜん</rt></ruby>は20〜30<ruby>代<rt>だい</rt></ruby>が<ruby>中心<rt>ちゅうしん</rt></ruby>だった<ruby>期末<rt>きまつ</rt></ruby>の<ruby>異動希望<rt>いどうきぼう</rt></ruby>を、<ruby>管理職<rt>かんりしょく</rt></ruby>も<ruby>出<rt>だ</rt></ruby>すケースが<ruby>増<rt>ふ</rt></ruby>えている。<ruby>専門業務<rt>せんもんぎょうむ</rt></ruby>に<ruby>集中<rt>しゅうちゅう</rt></ruby>できず、<ruby>管理職<rt>かんりしょく</rt></ruby>を<ruby>降<rt>お</rt></ruby>りたいという<ruby>声<rt>こえ</rt></ruby>もある。<ruby>日本経営協会<rt>にほんけいえいきょうかい</rt></ruby>の「<ruby>日本<rt>にほん</rt></ruby>のミドルマネジャー<ruby>白書<rt>はくしょ</rt></ruby>2025」によると、<ruby>管理<rt>かんり</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>だけに<ruby>専念<rt>せんねん</rt></ruby>できる<ruby>人<rt>ひと</rt></ruby>は13.2％で、<ruby>担当業務<rt>たんとうぎょうむ</rt></ruby>も<ruby>行<rt>おこな</rt></ruby>うプレイングマネジャーは86.8％だった。2016<ruby>年<rt>ねん</rt></ruby>の85.9％とほぼ<ruby>変<rt>か</rt></ruby>わらない。<ruby>一方<rt>いっぽう</rt></ruby>、3<ruby>年前<rt>ねんまえ</rt></ruby>より<ruby>管理業務<rt>かんりぎょうむ</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えたと<ruby>答<rt>こた</rt></ruby>えた<ruby>人<rt>ひと</rt></ruby>は37.7％だった。<ruby>負担<rt>ふたん</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えた<ruby>業務<rt>ぎょうむ</rt></ruby>は、コンプライアンスの<ruby>徹底<rt>てってい</rt></ruby>（54.4％）、ハラスメント<ruby>対処<rt>たいしょ</rt></ruby>（47.1％）、<ruby>部下<rt>ぶか</rt></ruby>のやる<ruby>気<rt>き</rt></ruby>を<ruby>保<rt>たも</rt></ruby>ち、<ruby>高<rt>たか</rt></ruby>めること（44.9％）、<ruby>部下<rt>ぶか</rt></ruby>の<ruby>育成<rt>いくせい</rt></ruby>（40.1％）の<ruby>順<rt>じゅん</rt></ruby>だった。<ruby>法政大学<rt>ほうせいだいがく</rt></ruby>の<ruby>坂爪洋美<rt>さかづめひろみ</rt></ruby><ruby>教授<rt>きょうじゅ</rt></ruby>は、<ruby>転職市場<rt>てんしょくしじょう</rt></ruby>が<ruby>活発<rt>かっぱつ</rt></ruby>になる<ruby>中<rt>なか</rt></ruby>、<ruby>個別面談<rt>こべつめんだん</rt></ruby>でキャリアを<ruby>支援<rt>しえん</rt></ruby>し、<ruby>仕事<rt>しごと</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>を<ruby>説明<rt>せつめい</rt></ruby>する<ruby>必要<rt>ひつよう</rt></ruby>があると<ruby>指摘<rt>してき</rt></ruby>している。その<ruby>一方<rt>いっぽう</rt></ruby>で、<ruby>対話<rt>たいわ</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えるほど、ハラスメントにならない<ruby>伝<rt>つた</rt></ruby>え<ruby>方<rt>かた</rt></ruby>に<ruby>気<rt>き</rt></ruby>を<ruby>配<rt>くば</rt></ruby>るため、<ruby>精神的<rt>せいしんてき</rt></ruby>・<ruby>時間的<rt>じかんてき</rt></ruby>な<ruby>負担<rt>ふたん</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えているという。", "summaryZh": "管理職的工作增加，有些人感到疲憊。除了自己負責的業務，還必須培育部屬、處理職場騷擾，以及因應快速的AI化。某家營建相關公司過去在期末提出調職意願的主要是二、三十歲員工，如今管理職提出申請的案例也在增加。有人表示無法專注於專業工作，因此想卸下管理職。根據日本經營協會《日本中階主管白皮書2025》，能專心從事管理工作的只有13.2%，同時兼做承辦業務的實務型主管占86.8%，與2016年的85.9%幾乎相同。另一方面，37.7%的人回答管理業務占比比三年前增加。負擔增加的工作依序為徹底落實法令與規範（54.4%）、處理職場騷擾（47.1%）、維持及提升部屬工作動機（44.9%）、培育部屬（40.1%）。法政大學坂爪洋美教授指出，隨著轉職市場活絡，主管必須在一對一面談中提供職涯支持、說明工作的意義；另一方面，對話愈多，就愈需要留意不構成騷擾的表達方式，因此心理與時間負擔也隨之增加。", "dialogue": [{"round": 1, "speaker": "司会者", "role": "深度訪談・問いかけ", "cls": "speaker-misaki", "text": "<ruby>管理職<rt>かんりしょく</rt></ruby>を<ruby>降<rt>お</rt></ruby>りたいという<ruby>声<rt>こえ</rt></ruby>があるそうですが、なぜでしょうか。", "zh": "據說有人想卸下管理職，為什麼呢？"}, {"round": 1, "speaker": "専門家", "role": "職場心理・行動科学の視点", "cls": "speaker-ikun", "text": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>に<ruby>加<rt>くわ</rt></ruby>え、<ruby>部下<rt>ぶか</rt></ruby>の<ruby>相談<rt>そうだん</rt></ruby>や<ruby>育成<rt>いくせい</rt></ruby>も<ruby>担当<rt>たんとう</rt></ruby>するからです。<ruby>仕事<rt>しごと</rt></ruby>の<ruby>切<rt>き</rt></ruby>り<ruby>替<rt>か</rt></ruby>えが<ruby>多<rt>おお</rt></ruby>いと、<ruby>疲<rt>つか</rt></ruby>れやすくなることもあります。", "zh": "因為除了自己的工作，還要負責部屬的諮詢與培育。工作切換頻繁，有時也容易疲憊。"}, {"round": 1, "speaker": "作家", "role": "仕事術・実践の視点", "cls": "speaker-shunketsu", "text": "<ruby>私<rt>わたし</rt></ruby>なら、まず<ruby>一日<rt>いちにち</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>を<ruby>書<rt>か</rt></ruby>き<ruby>出<rt>だ</rt></ruby>します。<ruby>何<rt>なに</rt></ruby>に<ruby>時間<rt>じかん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>っているかが<ruby>見<rt>み</rt></ruby>えてきますよ。", "zh": "我的話會先列出一天的工作，就能看出時間花在哪裡。"}, {"round": 1, "speaker": "司会者", "role": "深度訪談・問いかけ", "cls": "speaker-misaki", "text": "<ruby>白書<rt>はくしょ</rt></ruby>では86.8％がプレイングマネジャーだそうです。<ruby>専門<rt>せんもん</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>も<ruby>続<rt>つづ</rt></ruby>けるということですね。", "zh": "白皮書指出86.8%是實務型主管，也就是仍持續做專業工作對吧？"}, {"round": 1, "speaker": "専門家", "role": "職場心理・行動科学の視点", "cls": "speaker-ikun", "text": "そうですね。<ruby>管理<rt>かんり</rt></ruby>と<ruby>実務<rt>じつむ</rt></ruby>を<ruby>両方<rt>りょうほう</rt></ruby><ruby>行<rt>おこな</rt></ruby>うこと<ruby>自体<rt>じたい</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いわけではありません。ただ、<ruby>仕事量<rt>しごとりょう</rt></ruby>が<ruby>問題<rt>もんだい</rt></ruby>です。", "zh": "是的。同時從事管理與實務本身並非不好，但工作量是問題。"}, {"round": 1, "speaker": "作家", "role": "仕事術・実践の視点", "cls": "speaker-shunketsu", "text": "<ruby>例<rt>たと</rt></ruby>えば、<ruby>会議<rt>かいぎ</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えても、<ruby>以前<rt>いぜん</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じ<ruby>量<rt>りょう</rt></ruby>の<ruby>実務<rt>じつむ</rt></ruby>を<ruby>求<rt>もと</rt></ruby>められたら、<ruby>時間<rt>じかん</rt></ruby>が<ruby>足<rt>た</rt></ruby>りませんよね。", "zh": "例如即使會議增加，若仍被要求完成與以前相同的實務量，時間就不夠了。"}, {"round": 1, "speaker": "司会者", "role": "深度訪談・問いかけ", "cls": "speaker-misaki", "text": "では、<ruby>部下<rt>ぶか</rt></ruby>との<ruby>面談<rt>めんだん</rt></ruby>を<ruby>減<rt>へ</rt></ruby>らせばいいのでしょうか。", "zh": "那麼減少與部屬的面談就好了嗎？"}, {"round": 1, "speaker": "専門家", "role": "職場心理・行動科学の視点", "cls": "speaker-ikun", "text": "<ruby>必<rt>かなら</rt></ruby>ずしもそうとは<ruby>限<rt>かぎ</rt></ruby>りません。<ruby>部下<rt>ぶか</rt></ruby>の<ruby>悩<rt>なや</rt></ruby>みを<ruby>早<rt>はや</rt></ruby>めに<ruby>知<rt>し</rt></ruby>るためにも、<ruby>対話<rt>たいわ</rt></ruby>は<ruby>大切<rt>たいせつ</rt></ruby>です。", "zh": "未必如此。為了及早了解部屬的煩惱，對話也很重要。"}, {"round": 1, "speaker": "作家", "role": "仕事術・実践の視点", "cls": "speaker-shunketsu", "text": "<ruby>面談<rt>めんだん</rt></ruby>の<ruby>目的<rt>もくてき</rt></ruby>を<ruby>決<rt>き</rt></ruby>めて、<ruby>必要<rt>ひつよう</rt></ruby>なことに<ruby>集中<rt>しゅうちゅう</rt></ruby>する<ruby>方法<rt>ほうほう</rt></ruby>もありますね。", "zh": "也可以先確定面談目的，再專注於必要事項。"}, {"round": 2, "speaker": "司会者", "role": "深度訪談・問いかけ", "cls": "speaker-misaki", "text": "でも、<ruby>注意<rt>ちゅうい</rt></ruby>するたびにハラスメントだと<ruby>言<rt>い</rt></ruby>われるのではないかと<ruby>心配<rt>しんぱい</rt></ruby>する<ruby>上司<rt>じょうし</rt></ruby>もいます。どうすればいいですか。", "zh": "不過有些主管擔心每次提醒都會被說是騷擾，該怎麼辦？"}, {"round": 2, "speaker": "専門家", "role": "職場心理・行動科学の視点", "cls": "speaker-ikun", "text": "<ruby>注意<rt>ちゅうい</rt></ruby>することと、<ruby>相手<rt>あいて</rt></ruby>の<ruby>人格<rt>じんかく</rt></ruby>を<ruby>否定<rt>ひてい</rt></ruby>することは<ruby>違<rt>ちが</rt></ruby>います。<ruby>事実<rt>じじつ</rt></ruby>と<ruby>改善点<rt>かいぜんてん</rt></ruby>を<ruby>具体的<rt>ぐたいてき</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えることが<ruby>大切<rt>たいせつ</rt></ruby>です。", "zh": "提醒與否定對方人格不同。具體傳達事實及改善事項很重要。"}, {"round": 2, "speaker": "作家", "role": "仕事術・実践の視点", "cls": "speaker-shunketsu", "text": "「なぜできないんだ」ではなく、「どこで<ruby>困<rt>こま</rt></ruby>りましたか。<ruby>次<rt>つぎ</rt></ruby>はどうしましょうか」と<ruby>聞<rt>き</rt></ruby>くと、<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>いやすくなります。", "zh": "與其說「為什麼做不到」，不如問「在哪裡遇到困難？下次怎麼做？」會比較容易溝通。"}, {"round": 2, "speaker": "司会者", "role": "深度訪談・問いかけ", "cls": "speaker-misaki", "text": "しかし、<ruby>話<rt>はな</rt></ruby>し<ruby>方<rt>かた</rt></ruby>を<ruby>工夫<rt>くふう</rt></ruby>するだけで、<ruby>管理職<rt>かんりしょく</rt></ruby>の<ruby>負担<rt>ふたん</rt></ruby>は<ruby>減<rt>へ</rt></ruby>るのでしょうか。", "zh": "但是光是改善說話方式，就能減輕管理職的負擔嗎？"}, {"round": 2, "speaker": "専門家", "role": "職場心理・行動科学の視点", "cls": "speaker-ikun", "text": "それだけでは<ruby>十分<rt>じゅうぶん</rt></ruby>ではありません。<ruby>会社<rt>かいしゃ</rt></ruby>が<ruby>相談<rt>そうだん</rt></ruby>できる<ruby>窓口<rt>まどぐち</rt></ruby>を<ruby>用意<rt>ようい</rt></ruby>し、<ruby>仕事<rt>しごと</rt></ruby>の<ruby>分担<rt>ぶんたん</rt></ruby>も<ruby>見直<rt>みなお</rt></ruby>す<ruby>必要<rt>ひつよう</rt></ruby>があります。", "zh": "光靠這樣還不夠。公司也要設置諮詢窗口，重新檢討工作分配。"}, {"round": 2, "speaker": "作家", "role": "仕事術・実践の視点", "cls": "speaker-shunketsu", "text": "AIで<ruby>議事録<rt>ぎじろく</rt></ruby>の<ruby>下書<rt>したが</rt></ruby>きを<ruby>作<rt>つく</rt></ruby>るなど、<ruby>仕事<rt>しごと</rt></ruby>を<ruby>減<rt>へ</rt></ruby>らす<ruby>工夫<rt>くふう</rt></ruby>もできます。ただし、<ruby>個人情報<rt>こじんじょうほう</rt></ruby>の<ruby>扱<rt>あつか</rt></ruby>いには<ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。", "zh": "也可以透過AI製作會議紀錄初稿等方式減少工作，但必須注意個資處理。"}, {"round": 2, "speaker": "司会者", "role": "深度訪談・問いかけ", "cls": "speaker-misaki", "text": "もし<ruby>専門職<rt>せんもんしょく</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>りたい<ruby>人<rt>ひと</rt></ruby>がいたら、<ruby>会社<rt>かいしゃ</rt></ruby>はどう<ruby>対応<rt>たいおう</rt></ruby>すべきでしょうか。", "zh": "如果有人想回到專業職，公司應該如何因應？"}, {"round": 2, "speaker": "専門家", "role": "職場心理・行動科学の視点", "cls": "speaker-ikun", "text": "<ruby>管理職<rt>かんりしょく</rt></ruby>を<ruby>降<rt>お</rt></ruby>りることを<ruby>失敗<rt>しっぱい</rt></ruby>と<ruby>考<rt>かんが</rt></ruby>える<ruby>必要<rt>ひつよう</rt></ruby>はないと<ruby>思<rt>おも</rt></ruby>います。<ruby>本人<rt>ほんにん</rt></ruby>の<ruby>希望<rt>きぼう</rt></ruby>と<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>事情<rt>じじょう</rt></ruby>を<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>うことが<ruby>重要<rt>じゅうよう</rt></ruby>です。", "zh": "我認為不必把卸下管理職視為失敗。重要的是討論本人的意願與公司的情況。"}, {"round": 2, "speaker": "作家", "role": "仕事術・実践の視点", "cls": "speaker-shunketsu", "text": "<ruby>専門性<rt>せんもんせい</rt></ruby>を<ruby>生<rt>い</rt></ruby>かせる<ruby>道<rt>みち</rt></ruby>もあれば、<ruby>管理職<rt>かんりしょく</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>ける<ruby>人<rt>ひと</rt></ruby>も<ruby>安心<rt>あんしん</rt></ruby>して<ruby>働<rt>はたら</rt></ruby>けると<ruby>思<rt>おも</rt></ruby>います。<ruby>皆<rt>みな</rt></ruby>さんなら、どんな<ruby>働<rt>はたら</rt></ruby>き<ruby>方<rt>かた</rt></ruby>を<ruby>選<rt>えら</rt></ruby>びますか。", "zh": "如果也有發揮專業的職涯道路，我想繼續擔任主管的人也能更安心工作。各位會選擇怎樣的工作方式呢？"}], "vocab": [{"word": "管理職", "reading": "かんりしょく", "pos": "名詞", "level": "N3", "meaning": "管理職、主管"}, {"word": "疲弊", "reading": "ひへい", "pos": "名詞・する", "level": "進階", "meaning": "疲憊不堪（原文用語）"}, {"word": "降格", "reading": "こうかく", "pos": "名詞・する", "level": "進階", "meaning": "降級；不一定等於自願卸任"}, {"word": "異動希望", "reading": "いどうきぼう", "pos": "名詞", "level": "N3+", "meaning": "調職意願"}, {"word": "担当業務", "reading": "たんとうぎょうむ", "pos": "名詞", "level": "N3+", "meaning": "承辦業務"}, {"word": "兼務", "reading": "けんむ", "pos": "名詞・する", "level": "進階", "meaning": "兼任"}, {"word": "専念する", "reading": "せんねんする", "pos": "動詞", "level": "N3+", "meaning": "專心致力於"}, {"word": "育成", "reading": "いくせい", "pos": "名詞・する", "level": "N3+", "meaning": "培育"}, {"word": "負担", "reading": "ふたん", "pos": "名詞", "level": "N3", "meaning": "負擔"}, {"word": "意欲", "reading": "いよく", "pos": "名詞", "level": "N3+", "meaning": "意願、積極性"}, {"word": "徹底", "reading": "てってい", "pos": "名詞・する", "level": "N3+", "meaning": "徹底落實"}, {"word": "対処", "reading": "たいしょ", "pos": "名詞・する", "level": "N3+", "meaning": "處理、應對"}, {"word": "配慮", "reading": "はいりょ", "pos": "名詞・する", "level": "N3+", "meaning": "顧及、考量"}, {"word": "割合", "reading": "わりあい", "pos": "名詞", "level": "N3", "meaning": "比例"}, {"word": "面談", "reading": "めんだん", "pos": "名詞・する", "level": "N3+", "meaning": "面談"}, {"word": "見直す", "reading": "みなおす", "pos": "五段動詞", "level": "N3", "meaning": "重新檢討"}, {"word": "専門性", "reading": "せんもんせい", "pos": "名詞", "level": "N3+", "meaning": "專業性"}, {"word": "プレイングマネジャー", "reading": "ぷれいんぐまねじゃー", "pos": "名詞", "level": "職場語", "meaning": "兼做實務的主管"}, {"word": "コンプライアンス", "reading": "こんぷらいあんす", "pos": "名詞", "level": "職場語", "meaning": "遵法及規範遵循"}, {"word": "ハラスメント", "reading": "はらすめんと", "pos": "名詞", "level": "職場語", "meaning": "騷擾、不當對待"}, {"word": "〜に加えて", "reading": "〜にくわえて", "pos": "文型", "level": "N3+", "meaning": "除了…之外又…；接名詞"}, {"word": "〜によると", "reading": "〜によると", "pos": "文型", "level": "N3", "meaning": "根據…；引述資訊來源"}, {"word": "〜一方で", "reading": "〜いっぽうで", "pos": "文型", "level": "N3+", "meaning": "另一方面；對比兩面"}, {"word": "〜わけではない", "reading": "〜わけではない", "pos": "文型", "level": "N3", "meaning": "並非…；部分否定"}, {"word": "〜とは限らない", "reading": "〜とはかぎらない", "pos": "文型", "level": "N3+", "meaning": "未必…；不必然成立"}, {"word": "〜ほど", "reading": "〜ほど", "pos": "文型", "level": "N3", "meaning": "愈…愈…；例：増えるほど"}], "translations": {"ja2zh": [{"source": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>担当業務<rt>たんとうぎょうむ</rt></ruby>に<ruby>加<rt>くわ</rt></ruby>え、<ruby>部下<rt>ぶか</rt></ruby>の<ruby>育成<rt>いくせい</rt></ruby>も<ruby>求<rt>もと</rt></ruby>められている。", "ref": "除了自身承辦業務，也被要求培育部屬。", "note": "に加えて 表示追加；求められている 表示外部要求。"}, {"source": "<ruby>管理業務<rt>かんりぎょうむ</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えたと<ruby>答<rt>こた</rt></ruby>えた<ruby>人<rt>ひと</rt></ruby>は37.7％だった。", "ref": "回答管理業務占比增加的人占37.7%。", "note": "注意是回答者比例，不是業務增加37.7%。"}, {"source": "<ruby>管理職<rt>かんりしょく</rt></ruby>を<ruby>降<rt>お</rt></ruby>りることが<ruby>失敗<rt>しっぱい</rt></ruby>だとは<ruby>限<rt>かぎ</rt></ruby>らない。", "ref": "卸下管理職未必就是失敗。", "note": "とは限らない：未必，不是完全否定。"}], "zh2ja": [{"source": "我想專注於專業工作。", "ref": "<ruby>専門業務<rt>せんもんぎょうむ</rt></ruby>に<ruby>専念<rt>せんねん</rt></ruby>したいです。", "tip": "専念する 搭配助詞 に。"}, {"source": "工作增加，但人員並沒有增加。", "ref": "<ruby>仕事<rt>しごと</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えた<ruby>一方<rt>いっぽう</rt></ruby>で、<ruby>人員<rt>じんいん</rt></ruby>は<ruby>増<rt>ふ</rt></ruby>えていません。", "tip": "一方で 連接對比。"}, {"source": "公司有必要重新檢討工作分配。", "ref": "<ruby>会社<rt>かいしゃ</rt></ruby>は<ruby>仕事<rt>しごと</rt></ruby>の<ruby>分担<rt>ぶんたん</rt></ruby>を<ruby>見直<rt>みなお</rt></ruby>す<ruby>必要<rt>ひつよう</rt></ruby>があります。", "tip": "見直す 是重新檢討，不是單純再看一次。"}]}, "questions": [{"tier": "L1 事實確認", "level": "N3", "text": "プレイングマネジャーは<ruby>何<rt>なに</rt></ruby>を<ruby>兼務<rt>けんむ</rt></ruby>していますか。<ruby>白書<rt>はくしょ</rt></ruby>では<ruby>何<rt>なん</rt></ruby>％でしたか。", "hint": "<ruby>管理業務<rt>かんりぎょうむ</rt></ruby>に<ruby>加<rt>くわ</rt></ruby>えて〜。<ruby>割合<rt>わりあい</rt></ruby>は〜です。"}, {"tier": "L2 經驗分享", "level": "N3", "text": "あなたの<ruby>職場<rt>しょくば</rt></ruby>では、<ruby>上司<rt>じょうし</rt></ruby>はどんな<ruby>仕事<rt>しごと</rt></ruby>をしていますか。", "hint": "<ruby>私<rt>わたし</rt></ruby>の<ruby>職場<rt>しょくば</rt></ruby>では、<ruby>上司<rt>じょうし</rt></ruby>は〜だけでなく、〜もしています。"}, {"tier": "L3 原因分析", "level": "N3", "text": "<ruby>管理職<rt>かんりしょく</rt></ruby>が<ruby>疲<rt>つか</rt></ruby>れる<ruby>原因<rt>げんいん</rt></ruby>は<ruby>何<rt>なん</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>いますか。", "hint": "〜に<ruby>加<rt>くわ</rt></ruby>えて、〜が<ruby>負担<rt>ふたん</rt></ruby>になっていると<ruby>思<rt>おも</rt></ruby>います。"}, {"tier": "L4 台日比較", "level": "N3", "text": "<ruby>台湾<rt>たいわん</rt></ruby>と<ruby>日本<rt>にほん</rt></ruby>の<ruby>職場<rt>しょくば</rt></ruby>では、<ruby>部下<rt>ぶか</rt></ruby>への<ruby>注意<rt>ちゅうい</rt></ruby>の<ruby>仕方<rt>しかた</rt></ruby>に<ruby>違<rt>ちが</rt></ruby>いがあると<ruby>思<rt>おも</rt></ruby>いますか。", "hint": "<ruby>私<rt>わたし</rt></ruby>の<ruby>経験<rt>けいけん</rt></ruby>では〜。ただし、<ruby>会社<rt>かいしゃ</rt></ruby>によって<ruby>違<rt>ちが</rt></ruby>います。"}, {"tier": "L5 價值判斷", "level": "N3", "text": "<ruby>給料<rt>きゅうりょう</rt></ruby>が<ruby>高<rt>たか</rt></ruby>い<ruby>管理職<rt>かんりしょく</rt></ruby>と、<ruby>専門性<rt>せんもんせい</rt></ruby>を<ruby>生<rt>い</rt></ruby>かせる<ruby>専門職<rt>せんもんしょく</rt></ruby>なら、どちらを<ruby>選<rt>えら</rt></ruby>びますか。<ruby>理由<rt>りゆう</rt></ruby>も<ruby>話<rt>はな</rt></ruby>してください。", "hint": "<ruby>私<rt>わたし</rt></ruby>なら〜を<ruby>選<rt>えら</rt></ruby>びます。なぜなら〜からです。<ruby>一方<rt>いっぽう</rt></ruby>で〜。"}]}];
+
+    let activeIndex = 0;
+    let showFurigana = false;
+    let showAllBottomZh = false;
+    let fontSizeClass = "text-base";
+    let activeRole = "all";
+    let activeTransTab = "ja2zh";
+    let quizMode = true;
+    let filterStarred = false;
+    let timerSeconds = 120;
+    let timerInterval = null;
+    let preferredVoice = null;
+    let isPaused = false;
+    let activeSpeakingEl = null;
+
+    let starredWords = new Set();
+    try {
+      const savedStars = JSON.parse(localStorage.getItem("jp_news_starred_20261128_v3") || "[]");
+      starredWords = new Set(savedStars);
+    } catch (e) {}
+
+    const tabsEl = document.getElementById("topic-tabs");
+    const levelBadgeEl = document.getElementById("topic-level-badge");
+    const categoryBadgeEl = document.getElementById("topic-category-badge");
+    const summaryCharCountEl = document.getElementById("summary-char-count");
+    const titleEl = document.getElementById("topic-title");
+    const summarySentencesEl = document.getElementById("topic-summary-sentences");
+    const dialogueEl = document.getElementById("dialogue-container");
+    const vocabTbodyEl = document.getElementById("vocab-tbody");
+    const translationEl = document.getElementById("translation-container");
+    const questionsEl = document.getElementById("questions-container");
+    const bottomSummaryZhEl = document.getElementById("bottom-summary-zh");
+    const bottomDialogueZhEl = document.getElementById("bottom-dialogue-zh");
+    const searchInput = document.getElementById("vocab-search");
+    const notesTextarea = document.getElementById("student-notes");
+    const saveStatus = document.getElementById("save-status");
+    const voiceBadgeEl = document.getElementById("voice-badge");
+    const audioBarEl = document.getElementById("audio-control-bar");
+    const audioStatusEl = document.getElementById("audio-status-text");
+    const audioPauseBtn = document.getElementById("audio-pause-btn");
+    const audioStopBtn = document.getElementById("audio-stop-btn");
+
+    function selectJapaneseVoice() {
+      preferredVoice = null;
+      const select = document.getElementById('ms-voice');
+      const prior=select.value;
+      const voices = window.speechSynthesis?.getVoices().filter(v=>/^ja/i.test(v.lang)&&/microsoft/i.test(v.name)) || [];
+      select.replaceChildren();
+      voices.forEach(v=>select.add(new Option(v.name,v.voiceURI)));
+      if (!voices.length) {select.add(new Option('未偵測到 Microsoft 日語語音','')); voiceBadgeEl.textContent='請使用 Edge 並確認語音支援'; return;}
+      preferredVoice=voices.find(v=>v.voiceURI===prior)||voices.find(v=>/nanami/i.test(v.name))||voices[0];
+      select.value=preferredVoice.voiceURI; voiceBadgeEl.textContent='Microsoft 語音已選擇';
+      select.onchange=()=>{stopSpeech();preferredVoice=voices.find(v=>v.voiceURI===select.value)||null;};
+    }
+
+    if ("speechSynthesis" in window) {
+      selectJapaneseVoice();
+      window.speechSynthesis.onvoiceschanged = selectJapaneseVoice;
+    }
+
+    function stripRuby(htmlStr) {
+      const div = document.createElement("div");
+      div.innerHTML = htmlStr;
+      div.querySelectorAll("rt").forEach(rt => rt.remove());
+      return div.textContent || "";
+    }
+
+    function splitHtmlSentences(htmlStr) {
+      // Split by Japanese period 。 while keeping punctuation attached
+      return htmlStr.split(/(?<=。)/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function clearActiveSpeakingHighlight() {
+      if (activeSpeakingEl) {
+        activeSpeakingEl.classList.remove("speaking-active");
+        activeSpeakingEl = null;
+      }
+    }
+
+    function speakSingleSentence(text, highlightEl, labelText) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      clearActiveSpeakingHighlight();
+      isPaused = false;
+      audioPauseBtn.textContent = "暫停";
+
+      if (!preferredVoice) selectJapaneseVoice();
+      if (!preferredVoice) { voiceBadgeEl.textContent="沒有 Microsoft 日語語音，已停止朗讀"; return; }
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ja-JP";
+      if (preferredVoice) utter.voice = preferredVoice;
+      utter.rate = Number(document.getElementById("ms-rate").value);
+
+      if (highlightEl) {
+        activeSpeakingEl = highlightEl;
+        highlightEl.classList.add("speaking-active");
+      }
+      audioStatusEl.textContent = labelText || text;
+      audioBarEl.classList.remove("hidden");
+
+      utter.onend = () => {
+        clearActiveSpeakingHighlight();
+        audioBarEl.classList.add("hidden");
+        isPaused = false;
+      };
+      utter.onerror = () => {
+        clearActiveSpeakingHighlight();
+        audioBarEl.classList.add("hidden");
+        isPaused = false;
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      clearActiveSpeakingHighlight();
+      audioBarEl.classList.add("hidden");
+      isPaused = false;
+      audioPauseBtn.textContent = "暫停";
+    }
+
+    audioPauseBtn.addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return;
+      if (!isPaused) {
+        window.speechSynthesis.pause();
+        isPaused = true;
+        audioPauseBtn.textContent = "繼續";
+      } else {
+        window.speechSynthesis.resume();
+        isPaused = false;
+        audioPauseBtn.textContent = "暫停";
+      }
+    });
+
+    audioStopBtn.addEventListener("click", stopSpeech);
+
+    function renderTabs() {
+      tabsEl.innerHTML = TOPICS.map((t, idx) => {
+        const isActive = idx === activeIndex;
+        return `
+          <button type="button" data-idx="${idx}" class="topic-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+            isActive ? "bg-white text-slate-900 shadow-sm" : "text-slate-300 hover:text-white hover:bg-slate-700/60"
+          }">
+            ${t.tabLabel}
+          </button>
+        `;
+      }).join("");
+
+      tabsEl.querySelectorAll(".topic-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeIndex = parseInt(btn.dataset.idx, 10);
+          stopSpeech();
+          renderAll();
+        });
+      });
+    }
+
+    function renderTopicContent() {
+      const topic = TOPICS[activeIndex];
+      let badgeBg = "bg-sky-600";
+      if (topic.levelBadge.includes("N5")) badgeBg = "bg-emerald-600";
+      else if (topic.levelBadge === "N3") badgeBg = "bg-teal-600";
+      else if (topic.levelBadge === "N2") badgeBg = "bg-violet-600";
+
+      levelBadgeEl.className = `px-2.5 py-0.5 rounded-full text-xs font-bold text-white ${badgeBg}`;
+      levelBadgeEl.textContent = topic.levelBadge;
+      categoryBadgeEl.textContent = topic.category;
+      summaryCharCountEl.textContent = `短文 ${stripRuby(topic.summary).length} 字`;
+      titleEl.innerHTML = "<ruby>管理職<rt>かんりしょく</rt></ruby>の<ruby>負担<rt>ふたん</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えるのはなぜか";
+
+      // Render Summary sentence-by-sentence
+      const sentences = splitHtmlSentences(topic.summary);
+      summarySentencesEl.innerHTML = sentences.map((sentHtml, idx) => `
+        <div class="summary-sent-row flex items-start gap-2.5 p-1.5 rounded-lg hover:bg-amber-100/60 transition">
+          <button type="button" data-sent-idx="${idx}" title="朗讀第 ${idx + 1} 句" class="speak-sum-sent shrink-0 mt-1 p-1.5 rounded-lg bg-white hover:bg-amber-200 text-amber-700 border border-amber-200 shadow-sm transition">
+            <span aria-hidden="true">🔊</span>
+          </button>
+          <p class="jp-text text-slate-800 leading-relaxed ${fontSizeClass} flex-1">${sentHtml}</p>
+        </div>
+      `).join("");
+
+      summarySentencesEl.querySelectorAll(".speak-sum-sent").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.dataset.sentIdx, 10);
+          const row = btn.closest(".summary-sent-row");
+          const plain = stripRuby(sentences[idx]);
+          speakSingleSentence(plain, row, `短文第 ${idx + 1} 句`);
+        });
+      });
+
+      const roles=[...new Set(topic.dialogue.map(l=>l.speaker))];
+      if(activeRole!=="all"&&!roles.includes(activeRole))activeRole="all";
+      const controls=document.getElementById('role-controls');controls.replaceChildren();
+      ['all',...roles].forEach(role=>{const b=document.createElement('button');b.textContent=role==='all'?'全員':role;b.dataset.role=role;b.className='role-filter-btn px-2 py-1 rounded';b.onclick=()=>{activeRole=role;renderTopicContent();};controls.append(b);});
+      // Render Dialogue with per-turn single-sentence play button
+      dialogueEl.innerHTML = topic.dialogue.map((line, idx) => {
+        const isDimmed = activeRole !== "all" && line.speaker !== activeRole;
+        return `${line.round && (idx===0 || topic.dialogue[idx-1].round!==line.round) ? `<h4 class="font-bold text-sky-800 pt-3">ROUND ${line.round}｜${line.round===1?"内容理解・意見交換":"深掘り・反論・応用"}</h4>` : ""}
+          <div class="dialogue-row rounded-xl p-3.5 sm:p-4 ${line.cls} ${isDimmed ? 'dimmed-line' : ''} transition">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sm text-slate-900">${line.speaker}</span>
+                <span class="text-xs text-slate-500">${line.role}</span>
+              </div>
+              <button type="button" data-dlg-idx="${idx}" class="speak-dlg-sent inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/85 hover:bg-white text-sky-700 border border-slate-200 shadow-sm transition">
+                <span aria-hidden="true">🔊</span>
+                <span>朗讀此句</span>
+              </button>
+            </div>
+            <p class="jp-text text-slate-800 ${fontSizeClass}">${splitHtmlSentences(line.text).map((part,j)=>`<span class="block"><button type="button" class="speak-part text-sky-700 mr-2" data-line="${idx}" data-part="${j}" aria-label="單句朗讀">🔊</button>${part}</span>`).join("")}</p>
+          </div>
+        `;
+      }).join("");
+
+      dialogueEl.querySelectorAll(".speak-dlg-sent").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.dataset.dlgIdx, 10);
+          const row = btn.closest(".dialogue-row");
+          const line = topic.dialogue[idx];
+          speakSingleSentence(stripRuby(line.text), row, `${line.speaker}（第 ${idx + 1} 句）`);
+        });
+      });
+
+      dialogueEl.querySelectorAll(".speak-part").forEach(b=>b.onclick=()=>speakSingleSentence(stripRuby(splitHtmlSentences(topic.dialogue[Number(b.dataset.line)].text)[Number(b.dataset.part)]),b.parentElement,"對談單句"));
+      document.querySelectorAll(".role-filter-btn").forEach(btn => {
+        const active = btn.dataset.role === activeRole;
+        btn.classList.toggle("bg-slate-800", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("font-semibold", active);
+      });
+
+      renderVocab();
+      renderTranslation();
+      renderQuestions();
+      renderBottomZh();
+      loadNotes();
+      if(window.lucide) lucide.createIcons();
+    }
+
+    function renderBottomZh() {
+      const topic = TOPICS[activeIndex];
+      bottomSummaryZhEl.textContent = topic.summaryZh;
+      bottomSummaryZhEl.classList.toggle("zh-revealed", showAllBottomZh);
+
+      bottomDialogueZhEl.innerHTML = topic.dialogue.map((line, idx) => `
+        <div class="flex items-start gap-2.5 text-sm bg-white rounded-lg p-2.5 border border-slate-200">
+          <span class="font-bold text-xs text-slate-700 shrink-0 mt-0.5 w-12">${idx + 1}. ${line.speaker}</span>
+          <p class="zh-masked ${showAllBottomZh ? 'zh-revealed' : ''} text-slate-700 leading-relaxed flex-1">${line.zh}</p>
+        </div>
+      `).join("");
+
+      bottomSummaryZhEl.onclick = () => bottomSummaryZhEl.classList.toggle("zh-revealed");
+      bottomDialogueZhEl.querySelectorAll(".zh-masked").forEach(el => {
+        el.addEventListener("click", () => el.classList.toggle("zh-revealed"));
+      });
+    }
+
+    function renderVocab() {
+      const topic = TOPICS[activeIndex];
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = topic.vocab.filter(v => {
+        const key = `${topic.id}::${v.word}`;
+        if (filterStarred && !starredWords.has(key)) return false;
+        if (!q) return true;
+        return v.word.toLowerCase().includes(q) || v.reading.toLowerCase().includes(q) || v.meaning.toLowerCase().includes(q);
+      });
+
+      if (filtered.length === 0) {
+        vocabTbodyEl.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400 text-sm">沒有符合條件的語彙項目</td></tr>`;
+        return;
+      }
+
+      vocabTbodyEl.innerHTML = filtered.map(v => {
+        const key = `${topic.id}::${v.word}`;
+        const isStarred = starredWords.has(key);
+        let lvlCls = "bg-sky-600";
+        if (v.level === "N5") lvlCls = "bg-emerald-600";
+        else if (v.level === "N3") lvlCls = "bg-teal-600";
+        else if (v.level === "N2") lvlCls = "bg-violet-600";
+        else if (v.level === "N1") lvlCls = "bg-rose-600";
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-2.5 px-3 text-center">
+              <button type="button" data-key="${key}" class="star-btn p-1 rounded hover:bg-amber-50 ${isStarred ? 'text-amber-500' : 'text-slate-300'}">
+                <i data-lucide="star" class="w-4 h-4 ${isStarred ? 'fill-amber-400' : ''}"></i>
+              </button>
+            </td>
+            <td class="py-2.5 px-3 font-bold text-slate-900 jp-text"><button class="word-audio mr-2 text-sky-700" data-word="${v.word}" aria-label="朗讀單字">🔊</button>${v.word}</td>
+            <td class="py-2.5 px-3 text-slate-600 jp-text meaning-cell">${v.reading}</td>
+            <td class="py-2.5 px-3 text-xs text-slate-500">${v.pos}</td>
+            <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded text-xs font-bold text-white ${lvlCls}">${v.level}</span></td>
+            <td class="py-2.5 px-3 text-slate-700 meaning-cell" title="在自測模式下點擊可顯示中文">${v.meaning}</td>
+          </tr>
+        `;
+      }).join("");
+
+      vocabTbodyEl.querySelectorAll(".word-audio").forEach(b=>b.onclick=()=>speakSingleSentence(b.dataset.word,b.closest("tr"),b.dataset.word));
+      vocabTbodyEl.querySelectorAll(".star-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.key;
+          if (starredWords.has(key)) starredWords.delete(key);
+          else starredWords.add(key);
+          try {
+            localStorage.setItem("jp_news_starred_20261128_v3", JSON.stringify([...starredWords]));
+          } catch (e) {}
+          renderVocab();
+        });
+      });
+
+      vocabTbodyEl.querySelectorAll(".meaning-cell").forEach(cell => {
+        cell.addEventListener("click", () => {
+          if (quizMode) cell.classList.toggle("revealed");
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderTranslation() {
+      const topic = TOPICS[activeIndex];
+      const list = topic.translations[activeTransTab];
+      const isJa2Zh = activeTransTab === "ja2zh";
+
+      document.querySelectorAll(".trans-tab-btn").forEach(btn => {
+        const active = btn.dataset.transTab === activeTransTab;
+        btn.className = active
+          ? "trans-tab-btn px-3 py-1 rounded-md text-xs font-semibold bg-white text-indigo-700 shadow-sm"
+          : "trans-tab-btn px-3 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900";
+      });
+
+      translationEl.innerHTML = list.map((item, idx) => {
+        const savedKey = `jp_trans_20261128_v3_${topic.id}_${activeTransTab}_${idx}`;
+        let savedVal = "";
+        try { savedVal = localStorage.getItem(savedKey) || ""; } catch (e) {}
+
+        return `
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded text-xs font-bold text-white ${isJa2Zh ? 'bg-indigo-600' : 'bg-emerald-600'}">
+                ${isJa2Zh ? '日翻中' : '中翻日'} Q${idx + 1}
+              </span>
+              <button type="button" data-ans-id="trans-ans-${idx}" class="toggle-trans-ans text-xs font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                <span>顯示參考譯文與點評</span>
+              </button>
+            </div>
+            <p class="${isJa2Zh ? 'jp-text' : ''} text-slate-900 font-medium text-sm sm:text-base mb-2.5">${item.source}</p>
+            <textarea data-save-key="${savedKey}" rows="2" placeholder="${isJa2Zh ? '請輸入自然流暢的繁體中文翻譯...' : '請輸入日文翻譯（試著使用本課文型與自然日語表現）...'}" class="trans-input w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">${savedVal.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</textarea>
+            <div id="trans-ans-${idx}" class="hidden mt-3 p-3 rounded-lg bg-indigo-50 border border-indigo-200 text-sm space-y-1.5">
+              <div><strong class="text-indigo-900">參考譯文：</strong><span class="${isJa2Zh ? '' : 'jp-text'} text-slate-800">${item.ref}</span></div>
+              <div class="text-xs text-indigo-800"><strong class="text-indigo-900">${isJa2Zh ? '翻譯要點：' : '口譯避雷：'}</strong>${isJa2Zh ? item.note : item.tip}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      translationEl.querySelectorAll(".toggle-trans-ans").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.dataset.ansId);
+          target.classList.toggle("hidden");
+        });
+      });
+
+      translationEl.querySelectorAll(".trans-input").forEach(ta => {
+        ta.addEventListener("input", () => {
+          try { localStorage.setItem(ta.dataset.saveKey, ta.value); } catch (e) {}
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderQuestions() {
+      const topic = TOPICS[activeIndex];
+      questionsEl.innerHTML = topic.questions.map((q, idx) => {
+        let badgeCls = "bg-sky-600";
+        if (q.level === "N5") badgeCls = "bg-emerald-600";
+        if (q.level.includes("N3") && !q.level.includes("N2")) badgeCls = "bg-teal-600";
+        if (q.level.includes("N2")) badgeCls = "bg-violet-600";
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <span class="px-2 py-0.5 rounded text-xs font-bold text-white shrink-0 mt-0.5 ${badgeCls}">${q.tier} (${q.level})</span>
+                <p class="jp-text text-slate-800 text-sm sm:text-base leading-relaxed">${q.text}</p>
+              </div>
+              <button type="button" data-hint-id="q-hint-${idx}" class="toggle-hint-btn shrink-0 text-xs font-medium text-violet-600 hover:text-violet-800 px-2 py-1 rounded bg-violet-50 border border-violet-200">
+                提示
+              </button>
+            </div>
+            <div id="q-hint-${idx}" class="hidden text-xs text-violet-800 bg-violet-50/70 px-3 py-2 rounded-lg border border-violet-100 jp-text">
+              ${q.hint}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      questionsEl.querySelectorAll(".toggle-hint-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const el = document.getElementById(btn.dataset.hintId);
+          el.classList.toggle("hidden");
+        });
+      });
+    }
+
+    function loadNotes() {
+      const topic = TOPICS[activeIndex];
+      try {
+        notesTextarea.value = localStorage.getItem(`jp_news_note_20261128_v3_${topic.id}`) || "";
+      } catch (e) {
+        notesTextarea.value = "";
+      }
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderTopicContent();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById("toggle-furigana-btn").addEventListener("click", () => {
+      showFurigana = !showFurigana;
+      document.getElementById("furigana-label").textContent = showFurigana ? "假名：顯示中" : "假名：隱藏中（點擊單字可偷看）";
+      document.body.classList.toggle("hide-furigana", !showFurigana);
+    });
+
+    document.getElementById("toggle-bottom-zh-btn").addEventListener("click", () => {
+      showAllBottomZh = !showAllBottomZh;
+      document.getElementById("bottom-zh-btn-label").textContent = showAllBottomZh ? "遮蔽全部中譯" : "顯示全部中譯";
+      renderBottomZh();
+    });
+
+    document.querySelectorAll(".font-size-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        fontSizeClass = btn.dataset.size;
+        document.querySelectorAll(".font-size-btn").forEach(b => {
+          b.classList.remove("bg-sky-600", "text-white", "font-semibold");
+          b.classList.add("text-slate-300");
+        });
+        btn.classList.add("bg-sky-600", "text-white", "font-semibold");
+        btn.classList.remove("text-slate-300");
+        renderTopicContent();
+      });
+    });
+
+    document.querySelectorAll(".role-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeRole = btn.dataset.role;
+        renderTopicContent();
+      });
+    });
+
+    document.querySelectorAll(".trans-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTransTab = btn.dataset.transTab;
+        renderTranslation();
+      });
+    });
+
+    document.querySelectorAll(".flow-step-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetEl = document.getElementById(btn.dataset.target);
+        if (targetEl) targetEl.scrollIntoView({ behavior: "smooth" });
+        const mins = parseInt(btn.dataset.mins, 10);
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        timerSeconds = mins * 60;
+        updateTimerDisplay();
+        document.getElementById("timer-start-btn").textContent = "開始";
+      });
+    });
+
+    searchInput.addEventListener("input", renderVocab);
+
+    document.getElementById("toggle-quiz-btn").addEventListener("click", () => {
+      quizMode = !quizMode;
+      document.getElementById("quiz-btn-label").textContent = quizMode ? "自測模式：開啟" : "自測模式：關閉";
+      document.body.classList.toggle("hide-meaning", quizMode);
+      renderVocab();
+    });
+
+    document.getElementById("filter-starred-btn").addEventListener("click", () => {
+      filterStarred = !filterStarred;
+      const btn = document.getElementById("filter-starred-btn");
+      btn.classList.toggle("bg-amber-100", filterStarred);
+      btn.classList.toggle("border-amber-300", filterStarred);
+      renderVocab();
+    });
+
+    notesTextarea.addEventListener("input", () => {
+      const topic = TOPICS[activeIndex];
+      try {
+        localStorage.setItem(`jp_news_note_20261128_v3_${topic.id}`, notesTextarea.value);
+        saveStatus.classList.remove("opacity-0");
+        setTimeout(() => saveStatus.classList.add("opacity-0"), 1500);
+      } catch (e) {}
+    });
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const secs = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timer-display").textContent = `${mins}:${secs}`;
+    }
+
+    document.getElementById("timer-start-btn").addEventListener("click", () => {
+      const btn = document.getElementById("timer-start-btn");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "繼續";
+      } else {
+        btn.textContent = "暫停";
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = "完成";
+          }
+        }, 1000);
+      }
+    });
+
+    document.getElementById("timer-reset-btn").addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 120;
+      updateTimerDisplay();
+      document.getElementById("timer-start-btn").textContent = "開始";
+    });
+
+    document.addEventListener("click", (e) => {
+      const ruby = e.target.closest("ruby");
+      if (ruby && document.body.classList.contains("hide-furigana")) {
+        ruby.classList.toggle("peek-rt");
+      }
+    });
+
+
+    window.addEventListener("DOMContentLoaded", renderAll);
+  </script>
+</body>
+</html>

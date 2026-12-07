@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>預約 25 分鐘一對一職場日語試上課｜FOBEE 日商・台日合作・工程口說教練</title>
+<meta name="description" content="考過日檢卻在日商會議、客戶商談與工程現場說不出口？由 20 年中日技術與商務口譯員、名古屋大學教育碩士 FOBEE 親自帶領，結合 AI 客製互動教材。立即線上預約 25 分鐘一對一試上體驗課（NT$250）。" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --ink: #0d1b2a;
+    --ink-soft: #2c3e50;
+    --paper: #faf6ee;
+    --paper-warm: #f3ead9;
+    --paper-card: #fffdf8;
+    --crimson: #b8323d;
+    --crimson-deep: #8e1f2a;
+    --moss: #2d4a3a;
+    --moss-soft: #eef4f0;
+    --gold: #b08644;
+    --line: #d6c9b0;
+    --muted: #6e6356;
+    --shadow-sm: 0 2px 8px rgba(13, 27, 42, 0.06);
+    --shadow-md: 0 10px 28px rgba(13, 27, 42, 0.09);
+    --shadow-lg: 0 24px 56px rgba(13, 27, 42, 0.14);
+    --radius: 4px;
+    --radius-lg: 10px;
+    --font-display: "Noto Serif TC", "Noto Serif JP", "Shippori Mincho", serif;
+    --font-jp: "Shippori Mincho", "Noto Serif JP", serif;
+    --font-body: "Noto Sans TC", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font-family: inherit; }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 15% 12%, rgba(176, 134, 68, 0.05), transparent 42%),
+      radial-gradient(circle at 85% 82%, rgba(184, 50, 61, 0.04), transparent 48%);
+    z-index: 0;
+  }
+
+  /* ======================================================
+     TOPBAR (Focused Conversion Header)
+     ====================================================== */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250, 246, 238, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1180px; margin: 0 auto;
+    padding: 13px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+  }
+  .brand-cluster {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--ink);
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .brand .seal {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px;
+    background: var(--crimson);
+    color: var(--paper);
+    font-family: var(--font-jp);
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: 2px;
+    transform: rotate(-3deg);
+  }
+  .brand .name { font-size: 19px; letter-spacing: 0.08em; }
+  .brand-divider { width: 1px; height: 18px; background: var(--line); }
+  .brand-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .top-actions {
+    display: flex; align-items: center; gap: 10px;
+    flex-shrink: 0;
+  }
+  .back-link {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 6px 8px;
+    white-space: nowrap;
+    transition: color .2s;
+  }
+  .back-link:hover { color: var(--crimson); }
+  .top-cta {
+    background: var(--crimson);
+    color: var(--paper);
+    padding: 8px 14px;
+    border-radius: 2px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    transition: background .25s, transform .2s;
+  }
+  .top-cta:hover {
+    background: var(--crimson-deep);
+    transform: translateY(-1px);
+  }
+
+  /* ======================================================
+     HERO
+     ====================================================== */
+  .hero {
+    max-width: 1180px; margin: 0 auto;
+    padding: 52px 24px 72px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 48px;
+    align-items: start;
+    position: relative; z-index: 1;
+  }
+  .eyebrow {
+    font-family: var(--font-jp);
+    font-size: 12px;
+    color: var(--crimson);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+    font-weight: 700;
+  }
+  .eyebrow::before {
+    content: ''; width: 32px; height: 1.5px; background: var(--crimson);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, 3.6vw, 44px);
+    line-height: 1.28;
+    color: var(--ink);
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 .em {
+    color: var(--crimson);
+  }
+  .hero-lead {
+    font-size: 16.5px;
+    color: var(--ink-soft);
+    line-height: 1.85;
+    margin-bottom: 28px;
+  }
+  .hero-lead strong {
+    color: var(--ink);
+    font-weight: 600;
+    background: linear-gradient(transparent 68%, rgba(184, 50, 61, 0.18) 68%);
+    padding: 0 2px;
+  }
+
+  .cred-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 18px 0;
+    margin-bottom: 28px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .cred-item .num {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .cred-item .num span { color: var(--crimson); }
+  .cred-item .txt {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.45;
+  }
+
+  .hero-ctas {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    align-items: center;
+  }
+  .btn-primary {
+    background: var(--crimson);
+    color: var(--paper);
+    padding: 16px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    border-radius: 2px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 8px 22px rgba(184, 50, 61, 0.24);
+    transition: background .25s, transform .2s, box-shadow .25s;
+  }
+  .btn-primary:hover {
+    background: var(--crimson-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(184, 50, 61, 0.32);
+  }
+  .btn-secondary {
+    background: var(--paper-card);
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    padding: 14.5px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border-radius: 2px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    transition: all .25s;
+  }
+  .btn-secondary:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .hero-micro {
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* Right panel: What happens in 25 mins */
+  .trial-preview-card {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: var(--radius-lg);
+    padding: 34px 30px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+  }
+  .trial-preview-card::after {
+    content: '試';
+    position: absolute;
+    right: -12px; bottom: -28px;
+    font-family: var(--font-jp);
+    font-size: 170px;
+    font-weight: 700;
+    color: rgba(250, 246, 238, 0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .tp-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid rgba(250, 246, 238, 0.14);
+  }
+  .tp-title {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .tp-title span { color: #e8b87a; }
+  .tp-price-tag {
+    background: rgba(232, 184, 122, 0.16);
+    border: 1px solid #e8b87a;
+    color: #e8b87a;
+    padding: 6px 12px;
+    border-radius: 2px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .tp-price-tag .amt {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    display: block;
+    line-height: 1.1;
+  }
+  .tp-price-tag .dur {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    opacity: 0.9;
+  }
+
+  .tp-steps {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 18px;
+    margin-bottom: 24px;
+    position: relative; z-index: 1;
+  }
+  .tp-step {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .tp-num {
+    width: 34px; height: 34px;
+    border: 1px solid #e8b87a;
+    color: #e8b87a;
+    font-family: var(--font-jp);
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .tp-step h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 3px;
+  }
+  .tp-step p {
+    font-size: 13px;
+    color: rgba(250, 246, 238, 0.76);
+    line-height: 1.65;
+  }
+  .tp-promise {
+    background: rgba(250, 246, 238, 0.07);
+    border-left: 3px solid #e8b87a;
+    padding: 12px 15px;
+    font-size: 12.5px;
+    color: rgba(250, 246, 238, 0.88);
+    line-height: 1.65;
+    position: relative; z-index: 1;
+  }
+
+  /* ======================================================
+     SECTIONS COMMON
+     ====================================================== */
+  .section-band {
+    padding: 76px 24px;
+    position: relative; z-index: 1;
+  }
+  .band-warm {
+    background: var(--paper-warm);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .container {
+    max-width: 1140px; margin: 0 auto;
+  }
+  .sec-head {
+    max-width: 720px;
+    margin-bottom: 44px;
+  }
+  .sec-head.center {
+    text-align: center;
+    margin-left: auto; margin-right: auto;
+  }
+  .sec-head.center .eyebrow { justify-content: center; }
+  .sec-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 700;
+    line-height: 1.28;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .sec-h2 .em { color: var(--crimson); }
+  .sec-desc {
+    font-size: 15.5px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+
+  /* ======================================================
+     3 TARGET TRACKS
+     ====================================================== */
+  .tracks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .track-card {
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px 26px;
+    display: flex; flex-direction: column;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+  }
+  .track-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--crimson);
+  }
+  .track-tag {
+    font-family: var(--font-jp);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--crimson);
+    letter-spacing: 0.14em;
+    margin-bottom: 10px;
+  }
+  .track-card h3 {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.35;
+  }
+  .track-who {
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--paper-warm);
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+  .track-who strong { color: var(--ink); }
+  .track-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 10px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .track-list li {
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .track-list li::before {
+    content: '✓';
+    position: absolute; left: 0; top: 0;
+    color: var(--crimson);
+    font-weight: 700;
+  }
+
+  /* ======================================================
+     INTERACTIVE TEACHING DEMO (Why Interpreter Coaching Works)
+     ====================================================== */
+  .demo-box {
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .demo-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-warm);
+    overflow-x: auto;
+  }
+  .demo-tab {
+    flex: 1;
+    min-width: 210px;
+    padding: 16px 20px;
+    background: none;
+    border: none;
+    border-right: 1px solid var(--line);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    text-align: left;
+    transition: background .2s, color .2s;
+  }
+  .demo-tab:last-child { border-right: none; }
+  .demo-tab.active {
+    background: var(--paper-card);
+    color: var(--ink);
+    box-shadow: inset 0 3px 0 var(--crimson);
+  }
+  .demo-tab .t-cat {
+    display: block;
+    font-size: 11px;
+    color: var(--crimson);
+    letter-spacing: 0.08em;
+    margin-bottom: 2px;
+  }
+  .demo-panel {
+    display: none;
+    padding: 32px 30px;
+  }
+  .demo-panel.active { display: block; }
+  .demo-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 20px;
+  }
+  .cmp-card {
+    padding: 22px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+  }
+  .cmp-card.ng {
+    background: #fdf6f6;
+    border-color: #e8c5c8;
+  }
+  .cmp-card.ok {
+    background: var(--moss-soft);
+    border-color: #bcd3c4;
+  }
+  .cmp-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+  .cmp-card.ng .cmp-badge { background: #f3d6d8; color: var(--crimson-deep); }
+  .cmp-card.ok .cmp-badge { background: var(--moss); color: #fff; }
+  .cmp-jp {
+    font-family: var(--font-jp);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.6;
+  }
+  .cmp-why {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .demo-takeaway {
+    background: var(--paper-warm);
+    padding: 15px 20px;
+    border-left: 3px solid var(--gold);
+    font-size: 13.5px;
+    color: var(--ink);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px;
+  }
+  .demo-takeaway a {
+    color: var(--crimson);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* ======================================================
+     TRANSPARENT PRICING & PREREQUISITE
+     ====================================================== */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 26px;
+  }
+  .price-card {
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px 26px;
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .price-card.featured {
+    border: 2px solid var(--crimson);
+    box-shadow: var(--shadow-md);
+  }
+  .price-ribbon {
+    position: absolute;
+    top: -12px; left: 24px;
+    background: var(--crimson);
+    color: var(--paper);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+  }
+  .price-name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .price-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .price-amount {
+    padding: 16px 0;
+    margin-bottom: 18px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: baseline; gap: 6px;
+  }
+  .price-amount .nt {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .price-card.featured .price-amount .nt { color: var(--crimson); }
+  .price-amount .unit {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .price-points {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 9px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin-bottom: 22px;
+    flex: 1;
+  }
+  .price-points li {
+    padding-left: 18px;
+    position: relative;
+  }
+  .price-points li::before {
+    content: '・';
+    position: absolute; left: 0;
+    color: var(--crimson);
+    font-weight: 700;
+  }
+
+  .prereq-bar {
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--moss);
+    padding: 18px 22px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    color: var(--ink-soft);
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .prereq-bar strong { color: var(--ink); }
+
+  /* ======================================================
+     REVIEWS MINI STRIP
+     ====================================================== */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .rev-card {
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    padding: 24px;
+    border-radius: var(--radius);
+  }
+  .rev-stars { color: var(--gold); font-size: 14px; margin-bottom: 10px; letter-spacing: 2px; }
+  .rev-text { font-size: 14px; color: var(--ink-soft); line-height: 1.75; margin-bottom: 14px; }
+  .rev-who { font-size: 12.5px; color: var(--muted); font-weight: 600; border-top: 1px solid var(--line); padding-top: 10px; }
+
+  /* ======================================================
+     ONLINE BOOKING FORM (Zero-Friction Netlify Form)
+     ====================================================== */
+  .booking-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .form-card {
+    background: var(--paper-card);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-lg);
+    padding: 36px 34px;
+    box-shadow: var(--shadow-md);
+  }
+  .privacy-banner {
+    background: var(--moss-soft);
+    border: 1px solid #c5d9cc;
+    color: var(--moss);
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+  .field-group { margin-bottom: 20px; }
+  .field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 7px;
+  }
+  .field-label .req {
+    color: var(--crimson);
+    font-size: 12px;
+    margin-left: 4px;
+  }
+  .field-hint {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+  .input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .text-input, .select-input, .textarea-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14.5px;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+  }
+  .text-input:focus, .select-input:focus, .textarea-input:focus {
+    outline: none;
+    border-color: var(--crimson);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(184, 50, 61, 0.1);
+  }
+  .textarea-input { min-height: 92px; resize: vertical; line-height: 1.6; }
+
+  .radio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .radio-option {
+    position: relative;
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .radio-option:hover { border-color: var(--ink); }
+  .radio-option input { margin-top: 3px; accent-color: var(--crimson); flex-shrink: 0; }
+  .radio-option:has(input:checked) {
+    border-color: var(--crimson);
+    background: #fdf6f6;
+    font-weight: 600;
+  }
+
+  .time-checks {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .time-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 13px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--paper);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .time-chip input { accent-color: var(--crimson); }
+  .time-chip:has(input:checked) {
+    border-color: var(--crimson);
+    background: #fdf6f6;
+    color: var(--crimson-deep);
+    font-weight: 600;
+  }
+
+  .form-error {
+    display: none;
+    background: #fdf2f2;
+    border: 1px solid #e6b8bc;
+    color: var(--crimson-deep);
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .submit-btn {
+    width: 100%;
+    padding: 17px 24px;
+    font-size: 16px;
+  }
+
+  /* Success Confirmation View */
+  .booking-success {
+    display: none;
+    text-align: center;
+    padding: 28px 12px;
+  }
+  .success-seal {
+    width: 64px; height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--moss);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+  }
+  .booking-success h3 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  .booking-success p {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+    line-height: 1.75;
+  }
+  .summary-box {
+    text-align: left;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    font-size: 13.5px;
+    margin-bottom: 18px;
+    white-space: pre-line;
+  }
+
+  /* Side Alternative Channels */
+  .side-cards {
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .side-box {
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 22px;
+  }
+  .side-box h3 {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .side-box p {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .side-link-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 2px;
+    font-size: 13.5px;
+    font-weight: 600;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    transition: all .2s;
+  }
+  .side-link-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .side-link-btn.line-openchat {
+    border-color: #06C755;
+    color: #059941;
+  }
+  .side-link-btn.line-openchat:hover {
+    background: #06C755;
+    color: #fff;
+  }
+
+  /* FAQ */
+  .faq-list {
+    max-width: 860px; margin: 0 auto;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  details.faq-item {
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+  }
+  details.faq-item summary {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px;
+  }
+  details.faq-item summary::-webkit-details-marker { display: none; }
+  details.faq-item summary::after {
+    content: '+';
+    font-size: 20px;
+    color: var(--crimson);
+    font-weight: 400;
+  }
+  details.faq-item[open] summary::after { content: '−'; }
+  details.faq-item p {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+
+  footer {
+    background: var(--ink);
+    color: rgba(250, 246, 238, 0.72);
+    padding: 36px 24px;
+    text-align: center;
+    font-size: 13px;
+  }
+  footer a { color: #e8b87a; }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; gap: 36px; padding: 36px 20px 56px; }
+    .tracks-grid, .pricing-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .demo-compare { grid-template-columns: 1fr; }
+    .booking-layout { grid-template-columns: 1fr; }
+    .brand-sub, .brand-divider { display: none; }
+  }
+  @media (max-width: 640px) {
+    .topbar-inner { padding: 11px 16px; }
+    .back-link { font-size: 12px; padding: 4px 6px; }
+    .cred-bar { grid-template-columns: 1fr; gap: 10px; }
+    .hero-ctas > * { width: 100%; }
+    .input-row, .radio-grid { grid-template-columns: 1fr; }
+    .form-card { padding: 26px 20px; }
+    .trial-preview-card { padding: 26px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== HEADER ============== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-cluster">
+      <a href="/" class="brand">
+        <span class="seal">通</span>
+        <span class="name">FOBEE</span>
+      </a>
+      <span class="brand-divider"></span>
+      <span class="brand-sub">日商・台日合作職場口說一對一教練</span>
+    </div>
+    <div class="top-actions">
+      <a href="/" class="back-link">← 返回主站</a>
+      <a href="#booking-form" id="nav-book-btn" class="top-cta">預約試上課 NT$250</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============== HERO ============== -->
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">1-ON-1 WORKPLACE JAPANESE</div>
+      <h1>
+        考過日檢、背過單字，<br/>
+        遇到<span class="em">日本客戶與職場會議</span>還是說不出口？
+      </h1>
+      <p class="hero-lead">
+        我是 <strong>FOBEE</strong>，具 <strong>20 年以上中日商務與技術口譯經驗</strong>、名古屋大學教育碩士。我不帶你死背課本，而是運用 AI 把你真實面對的<strong>日商會議回報、跨國專案協調、工程現場溝通</strong>，立即轉化成量身訂做的互動教材與開口實戰。
+      </p>
+
+      <div class="cred-bar">
+        <div class="cred-item">
+          <div class="num">20<span>+</span> 年</div>
+          <div class="txt">大林組・鹿島建設・大金等一線日商口譯實戰</div>
+        </div>
+        <div class="cred-item">
+          <div class="num">名大<span>修士</span></div>
+          <div class="txt">日本名古屋大學教育碩士・診斷成人學習卡點</div>
+        </div>
+        <div class="cred-item">
+          <div class="num">AI <span>客製</span></div>
+          <div class="txt">依你的產業、職位與會議場景即時生成專屬教材</div>
+        </div>
+      </div>
+
+      <div class="hero-ctas">
+        <a href="#booking-form" id="hero-book-btn" class="btn-primary">
+          <span>預約 25 分鐘一對一試上課（NT$250）</span>
+          <span>↓</span>
+        </a>
+        <a href="#demo-section" id="hero-demo-btn" class="btn-secondary">
+          看口譯員怎麼改寫職場日語
+        </a>
+      </div>
+      <p class="hero-micro">✓ 線上直接填表預約，不需跳轉信箱手寫 Email，亦不需加入公開群組暴露隱私</p>
+    </div>
+
+    <aside class="trial-preview-card" aria-label="25分鐘試上體驗課內容">
+      <div class="tp-header">
+        <h2 class="tp-title">25 分鐘<span>一對一試上體驗</span><br/>你會獲得什麼？</h2>
+        <div class="tp-price-tag">
+          <span class="amt">NT$ 250</span>
+          <span class="dur">25 分鐘 / 線上</span>
+        </div>
+      </div>
+
+      <ol class="tp-steps">
+        <li class="tp-step">
+          <span class="tp-num">01</span>
+          <div>
+            <h3>精準診斷「聽得懂卻說不出來」的卡點</h3>
+            <p>找出你開口卡住的真正原因：是中式直譯踩到日方雷點、敬語包袱太重，還是抓不到日方委婉語氣？</p>
+          </div>
+        </li>
+        <li class="tp-step">
+          <span class="tp-num">02</span>
+          <div>
+            <h3>實戰演練 1 個你的真實職場／生活場景</h3>
+            <p>直接拿你下週要開的會、要回報的進度或常遇到的現場狀況來練，現場示範口譯員的自然換句話說。</p>
+          </div>
+        </li>
+        <li class="tp-step">
+          <span class="tp-num">03</span>
+          <div>
+            <h3>體驗 AI 客製互動教材＋個人化學習建議</h3>
+            <p>課堂展示如何把你的工作問題做成有真人語音、文法拆解與跟讀練習的專屬網頁教材，帶走明確練習方向。</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="tp-promise">
+        💡 <strong>為什麼收費 NT$250？</strong> 象徵性低門檻能過濾無意願爽約客，讓我能事先依您填寫的工作場景準備專屬試上教材。<strong>全程不推銷大額課包</strong>，合適再約正式課。
+      </div>
+    </aside>
+  </section>
+
+  <!-- ============== 3 CORE TRACKS ============== -->
+  <section class="section-band band-warm">
+    <div class="container">
+      <div class="sec-head center">
+        <div class="eyebrow">TAILORED FOR YOUR SCENE</div>
+        <h2 class="sec-h2">專為<span class="em">台日職場人與實務溝通</span>設計的三大主軸</h2>
+        <p class="sec-desc">不論你是在日商辦公室開視訊會議，還是在工廠與工地現場協調，都能用你每天真實會講到的題材來上課。</p>
+      </div>
+
+      <div class="tracks-grid">
+        <article class="track-card">
+          <div class="track-tag">TRACK 01 · 主力推薦</div>
+          <h3>💼 日商與台日合作・商務職場口說</h3>
+          <div class="track-who"><strong>適合：</strong>日商員工、台日專案 PM、業務採購、跨國團隊主管</div>
+          <ul class="track-list">
+            <li>向日本主管回報進度與壞消息的「結論先行」結構</li>
+            <li>聽懂「検討します・確認します」背後的潛台詞與追問技巧</li>
+            <li>商務會議發言、委婉拒絕、催促日方回覆而不傷和氣</li>
+            <li>Email／Teams 訊息轉口頭確認的自然職場語感</li>
+          </ul>
+        </article>
+
+        <article class="track-card">
+          <div class="track-tag">TRACK 02 · 稀缺專長</div>
+          <h3>🏗️ 技術工程・現場協調與 OJT 日語</h3>
+          <div class="track-who"><strong>適合：</strong>建築營造、捷運土木、機電空調、半導體設備與製造業工程師</div>
+          <ul class="track-list">
+            <li>看圖面、談工法、品質檢驗（自主検査／立会／是正）精準表達</li>
+            <li>把異常原因、責任界線與改善期限講清楚，避免誤譯風險</li>
+            <li>日本技師駐廠陪同、工廠驗收與工程例會雙向溝通實戰</li>
+            <li>搭配 FOBEE 自製工程 OJT 雙語互動系統強化反射速度</li>
+          </ul>
+        </article>
+
+        <article class="track-card">
+          <div class="track-tag">TRACK 03 · 紮實開口</div>
+          <h3>☕ 出差派駐・日常會話與職場雜談</h3>
+          <div class="track-who"><strong>適合：</strong>準備赴日出差／派駐、或已有 N5～N3 基礎想流利開口的成人學員</div>
+          <ul class="track-list">
+            <li>破冰「雜談力（雑談）」：接待日本客戶餐敘、茶水間自然閒聊</li>
+            <li>生活實境應對：預約變更、交通住宿、突發狀況處理</li>
+            <li>擺脫「單字拼湊句」，訓練 3 秒內組織出完整禮貌句型</li>
+            <li>結合每日台日新聞互動教材，累積聽說讀全方位語感</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== INTERACTIVE DEMO ============== -->
+  <section class="section-band" id="demo-section">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">INTERPRETER'S PERSPECTIVE</div>
+        <h2 class="sec-h2">為什麼文法沒錯，日本人聽了卻皺眉頭？<span class="em">點選看實戰改寫</span></h2>
+        <p class="sec-desc">站在台方與日方之間口譯 20 年，我最清楚台灣職場人最常踩到的語氣陷阱。課堂上我們練的就是這種「現場立刻救命」的轉換：</p>
+      </div>
+
+      <div class="demo-box">
+        <div class="demo-tabs" role="tablist" aria-label="職場情境範例切換">
+          <button type="button" class="demo-tab active" id="tab-btn-1" data-target="demo-1">
+            <span class="t-cat">商務會議回報</span>
+            情境 ①：進度延誤，向日本主管報告壞消息
+          </button>
+          <button type="button" class="demo-tab" id="tab-btn-2" data-target="demo-2">
+            <span class="t-cat">客戶商談追問</span>
+            情境 ②：日方說「検討します」，怎麼確認期限？
+          </button>
+          <button type="button" class="demo-tab" id="tab-btn-3" data-target="demo-3">
+            <span class="t-cat">工程與技術協調</span>
+            情境 ③：現場尺寸與圖面不合，請求日方確認
+          </button>
+        </div>
+
+        <div class="demo-panel active" id="demo-1">
+          <div class="demo-compare">
+            <div class="cmp-card ng">
+              <span class="cmp-badge">❌ 台式直譯（先講藉口，日方最忌諱）</span>
+              <p class="cmp-jp">「メーカーの部品が遅れましたから、今週の納品はちょっと難しいかもしれません…」</p>
+              <p class="cmp-why">先推給廠商又用「ちょっと難しい」，日本主管聽起來會覺得你在找藉口且不負責任，立刻追問責難。</p>
+            </div>
+            <div class="cmp-card ok">
+              <span class="cmp-badge">⭕ FOBEE 口譯實戰帶練（結論＋影響＋對策先行）</span>
+              <p class="cmp-jp">「結論から申し上げますと、納品を来週水曜日に調整させていただきたく存じます。原因は部品遅延ですが、代替手配を進めております。」</p>
+              <p class="cmp-why">第一句先給明確新時程（結論先行），接著簡述原因並立刻附上已在執行的對策，展現高度專業掌控力。</p>
+            </div>
+          </div>
+          <div class="demo-takeaway">
+            <span>🎯 <strong>試上課實戰：</strong>我們會針對你工作中最常卡住的 1～2 個場景，直接幫你建立這套「3 秒開口模板」。</span>
+            <a href="#booking-form">用我的工作情境試上看看 →</a>
+          </div>
+        </div>
+
+        <div class="demo-panel" id="demo-2">
+          <div class="demo-compare">
+            <div class="cmp-card ng">
+              <span class="cmp-badge">❌ 台式直譯（像在逼問，氣氛瞬間僵掉）</span>
+              <p class="cmp-jp">「いつ結果が出ますか？金曜日までに返事をください。」</p>
+              <p class="cmp-why">文法完全正確，但在商務場合直接問「いつ結果が出ますか」帶有催促施壓感，容易讓日方防衛心變重。</p>
+            </div>
+            <div class="cmp-card ok">
+              <span class="cmp-badge">⭕ FOBEE 口譯實戰帶練（給理由＋軟墊緩衝）</span>
+              <p class="cmp-jp">「社内スケジュール調整のため、目安として金曜日頃までにご感触を伺えますと大変助かります。」</p>
+              <p class="cmp-why">加上「為了內部排程」、「作為參考（目安として）」與「若能先聽取初步想法會幫大忙（ご感触を伺えますと助かります）」，禮貌又拿得到期限！</p>
+            </div>
+          </div>
+          <div class="demo-takeaway">
+            <span>🎯 <strong>試上課實戰：</strong>不只教你句型，更讓你聽懂日方每句委婉語背後的「真實溫度」。</span>
+            <a href="#booking-form">預約 25 分鐘口說診斷 →</a>
+          </div>
+        </div>
+
+        <div class="demo-panel" id="demo-3">
+          <div class="demo-compare">
+            <div class="cmp-card ng">
+              <span class="cmp-badge">❌ 台式直譯（像在指責對方圖畫錯）</span>
+              <p class="cmp-jp">「図面が間違っています。現場のサイズと違いますから、直してください。」</p>
+              <p class="cmp-why">直接講「図面が間違っています（圖錯了）」在台日工程協調會引發責任歸屬衝突。</p>
+            </div>
+            <div class="cmp-card ok">
+              <span class="cmp-badge">⭕ FOBEE 口譯實戰帶練（客觀陳述納まり介面差異）</span>
+              <p class="cmp-jp">「現場の実測値と図面の寸法に15ミリの相違があり、納まりに干渉しております。是正方法をご協議いただけますでしょうか。」</p>
+              <p class="cmp-why">用「相違（落差）」、「納まりに干渉（介面干涉）」客觀描述事實並邀請共同協議對策，展現資深工程溝通水準。</p>
+            </div>
+          </div>
+          <div class="demo-takeaway">
+            <span>🎯 <strong>試上課實戰：</strong>無論建築、潛盾、機電或製造業，都能用你公司的專業詞彙量身打造互動練習網頁。</span>
+            <a href="#booking-form">預約工程／職場日語試上 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== TRANSPARENT PRICING ============== -->
+  <section class="section-band band-warm" id="pricing">
+    <div class="container">
+      <div class="sec-head center">
+        <div class="eyebrow">TRANSPARENT TUITION</div>
+        <h2 class="sec-h2">公開透明的<span class="em">課程費用與學習門檻</span></h2>
+        <p class="sec-desc">不用加群組猜價錢、不綁大額推銷合約。先透過 25 分鐘試上課確認教學節奏適合自己，再決定後續上課頻率。</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-name">首堂試上體驗＆口說診斷</div>
+          <div class="price-sub">新學員專屬（每人限約一次）</div>
+          <div class="price-amount">
+            <span class="nt">NT$ 250</span>
+            <span class="unit">/ 25 分鐘（1 對 1）</span>
+          </div>
+          <ul class="price-points">
+            <li>線上視訊一對一（Google Meet / Zoom）</li>
+            <li>日語口說卡點精準分析與語氣修正</li>
+            <li>1 個真實職場／生活場景實戰試練</li>
+            <li>體驗 FOBEE 專屬 AI 客製化互動教材</li>
+          </ul>
+          <a href="#booking-form" class="btn-secondary" data-select-track="商務職場口說">立即填表預約試上</a>
+        </div>
+
+        <div class="price-card featured">
+          <span class="price-ribbon">最多職場學員選擇</span>
+          <div class="price-name">日商商務／技術工程實戰</div>
+          <div class="price-sub">會議・商談・專案管理・工程現場</div>
+          <div class="price-amount">
+            <span class="nt">NT$ 750 起</span>
+            <span class="unit">/ 50 分鐘（1 對 1）</span>
+          </div>
+          <ul class="price-points">
+            <li>依產業專業度與客製教材深度彈性報價</li>
+            <li>可直接帶入你的工作簡報、規格書或會議情境（去識別化）</li>
+            <li>每堂課配發專屬 AI 互動複習教材與發音跟讀工具</li>
+            <li>建議頻率：每週 1～2 堂穩定累積反射語感</li>
+          </ul>
+          <a href="#booking-form" class="btn-primary" data-select-track="商務職場口說">預約此方向試上（NT$250）</a>
+        </div>
+
+        <div class="price-card">
+          <div class="price-name">日常會話／出差生活口說</div>
+          <div class="price-sub">生活溝通・日本出差旅遊・台日新聞討論</div>
+          <div class="price-amount">
+            <span class="nt">NT$ 700</span>
+            <span class="unit">/ 50 分鐘（1 對 1）</span>
+          </div>
+          <ul class="price-points">
+            <li>適合 N5～N3 想突破「不敢開口」的成人學員</li>
+            <li>結合情境對話、台日新聞選讀與 941 文法檢索庫</li>
+            <li>矯正台式發音與不自然句尾，建立道地語感</li>
+            <li>亦提供小班制（2～4 人）或企業包班，歡迎洽詢</li>
+          </ul>
+          <a href="#booking-form" class="btn-secondary" data-select-track="日常會話與出差生活">預約此方向試上（NT$250）</a>
+        </div>
+      </div>
+
+      <div class="prereq-bar">
+        <span>📌</span>
+        <div>
+          <strong>學習程度貼心提醒：</strong>為讓每堂課都能聚焦在「真正開口對話與情境輸出」，學員需具備基本<strong>五十音（平假名・片假名）識讀能力（約 N5 基礎以上至 N1 皆適合）</strong>。目前暫不開設零基礎五十音字母發音班；另亦提供日籍駐台人員之「商務／生活華語教學（HSK 3 以上）」。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== STUDENT VOICES ============== -->
+  <section class="section-band">
+    <div class="container">
+      <div class="sec-head center">
+        <div class="eyebrow">STUDENT FEEDBACK</div>
+        <h2 class="sec-h2">學員課後真實回饋：<span class="em">「學了下週開會就能用」</span></h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="rev-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">「我在工作上需要用日文跟日本客戶開會，老師幫我練習實際會用到的對話與回報方式，比以前在補習班照課本念有用太多了！」</p>
+          <div class="rev-who">學員 W.｜日商商務日語・中級</div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">「FOBEE 老師很會引導開口，不會讓人覺得有壓力。20 年的口譯經驗讓老師對『日本人聽起來是什麼感覺』解釋得特別精準。」</p>
+          <div class="rev-who">學員 L.｜職場與日常會話・初中級</div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">「老師會講解單字背後的台日職場文化差異，不只是死背意思。去日本出差時直接派上用場，日方同事也說我的日文變自然了！」</p>
+          <div class="rev-who">學員 C.｜跨國職場日語・中高級（節錄自 AmazingTalker 評價）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== BOOKING FORM SECTION ============== -->
+  <section class="section-band band-warm" id="booking-form">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">BOOK YOUR TRIAL LESSON</div>
+        <h2 class="sec-h2">30 秒線上預約：<span class="em">25 分鐘一對一試上課（NT$250）</span></h2>
+        <p class="sec-desc">填寫下方表單直接送出（免跳轉郵件軟體）。收到預約後，我會在 24 小時內親自透過您留下的 LINE 或 Email 與您確認上課時段及試上費用（NT$250）匯款／付款方式。</p>
+      </div>
+
+      <div class="booking-layout">
+        <div class="form-card">
+          <div class="privacy-banner">
+            🔒 <strong>一對一私密預約保障：</strong>本表單資料僅 FOBEE 老師本人可見，不會公開於任何群組。請放心填寫您目前的口說困擾！
+          </div>
+
+          <div id="form-error-box" class="form-error" role="alert"></div>
+
+          <form
+            id="trial-booking-form"
+            name="trial-booking"
+            method="POST"
+            action="/trial/?submitted=1"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+          >
+            <input type="hidden" name="form-name" value="trial-booking" />
+            <p hidden>
+              <label>請勿填寫此欄：<input name="bot-field" /></label>
+            </p>
+
+            <div class="field-group">
+              <label class="field-label" for="student-name">
+                1. 您的稱呼 <span class="req">*必填</span>
+              </label>
+              <input
+                type="text"
+                id="student-name"
+                name="student_name"
+                class="text-input"
+                placeholder="例：王先生 / 陳工程師 / Amy"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">
+                2. 一對一聯繫方式（LINE ID 或 Email 擇一填寫即可，兩者皆填更佳） <span class="req">*必填其一</span>
+                <span class="field-hint">若留 LINE ID，請確認 LINE 設定已開啟「允許利用 ID 加入好友」，方便老師主動私訊您確認時段。</span>
+              </span>
+              <div class="input-row">
+                <div>
+                  <input
+                    type="text"
+                    id="student-line"
+                    name="line_id"
+                    class="text-input"
+                    placeholder="LINE ID（例：fobee123）"
+                  />
+                </div>
+                <div>
+                  <input
+                    type="email"
+                    id="student-email"
+                    name="email"
+                    class="text-input"
+                    placeholder="Email（例：you@example.com）"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">3. 想優先體驗的課程方向 <span class="req">*必選</span></span>
+              <div class="radio-grid">
+                <label class="radio-option">
+                  <input type="radio" name="course_track" value="商務職場口說（NT$750起/50分）" checked />
+                  <span>💼 日商／台日合作商務職場口說<br/><small style="color:var(--muted)">正式課 NT$750 起 / 50分</small></span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="course_track" value="技術工程與現場協調日語（NT$750起/50分）" />
+                  <span>🏗️ 技術工程／現場協調專業日語<br/><small style="color:var(--muted)">正式課 NT$750 起 / 50分</small></span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="course_track" value="日常會話與出差生活（NT$700/50分）" />
+                  <span>☕ 日常會話／出差生活口說<br/><small style="color:var(--muted)">正式課 NT$700 / 50分</small></span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="course_track" value="日籍人士商務與生活華語" />
+                  <span>🌏 日籍／外籍人士華語教學<br/><small style="color:var(--muted)">中国語レッスン（HSK 3+）</small></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="jp-level">4. 目前的語言程度（概略即可）</label>
+              <select id="jp-level" name="jp_level" class="select-input">
+                <option value="N3～N2（有文法與閱讀基礎，但開會或現場口說卡關）">N3～N2（有閱讀基礎，但開會或現場口說卡關）</option>
+                <option value="N4～N5（已會五十音與簡單句，對話反應較慢、怕講錯）">N4～N5（已會五十音與簡單句，對話反應較慢、怕講錯）</option>
+                <option value="N1 以上（考過高階日檢，想精進商務敬語、談判與技術表達）">N1 以上（想精進商務委婉語感、談判或專業技術表達）</option>
+                <option value="沒考過日檢／不確定程度（具備五十音基礎，請老師試上評估）">沒考過日檢／不確定程度（已會五十音，請老師試上評估）</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">5. 您方便試上的時段（可複選）</span>
+              <div class="time-checks">
+                <label class="time-chip"><input type="checkbox" name="preferred_time" value="平日晚上 (19:00-22:00)" checked /> 平日晚上 (19:00–22:00)</label>
+                <label class="time-chip"><input type="checkbox" name="preferred_time" value="平日白天 (09:00-18:00)" /> 平日白天</label>
+                <label class="time-chip"><input type="checkbox" name="preferred_time" value="週末上午/下午" /> 週末白天</label>
+                <label class="time-chip"><input type="checkbox" name="preferred_time" value="週末晚上" /> 週末晚上</label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="learning-goal">
+                6. 目前最常卡住的情境或想達成的目標（選填，越具體我越能為您準備專屬試上教材！）
+              </label>
+              <textarea
+                id="learning-goal"
+                name="learning_goal"
+                class="textarea-input"
+                placeholder="例如：我是日商設備工程師／PM，每週要跟日本技師開進度協調會，常常聽得懂單字卻來不及接話，希望先練會議回報與異常說明…"
+              ></textarea>
+            </div>
+
+            <button type="submit" id="submit-booking-btn" class="btn-primary submit-btn">
+              立即送出 25 分鐘試上課預約（NT$250）→
+            </button>
+          </form>
+
+          <div id="booking-success-view" class="booking-success" aria-live="polite">
+            <div class="success-seal">✓</div>
+            <h3>已收到您的試上課預約申請！</h3>
+            <p>
+              謝謝您的預約！FOBEE 老師將於 <strong>24 小時內</strong>透過您留下的 LINE ID 或 Email 與您一對一確認上課時間與試上課費（NT$250）繳費方式。
+            </p>
+            <div id="booking-summary-text" class="summary-box"></div>
+            <button type="button" id="copy-summary-btn" class="btn-secondary" style="width:100%;">
+              複製預約摘要留存
+            </button>
+          </div>
+        </div>
+
+        <aside class="side-cards">
+          <div class="side-box">
+            <h3>⚡ 想直接看空檔時段、線上刷卡排課？</h3>
+            <p>如果您習慣使用線上家教平台查看即時行事曆並直接刷卡預約體驗課，也可以前往我的 AmazingTalker 教師頁面排課：</p>
+            <a
+              href="https://tw.amazingtalker.com/teachers-and-tutors/tsai-chihlan?language=japanese"
+              target="_blank"
+              rel="noopener"
+              id="at-direct-link"
+              class="side-link-btn"
+            >
+              前往 AmazingTalker 查看時段與評價 ↗
+            </a>
+          </div>
+
+          <div class="side-box">
+            <h3>🎮 先試玩 FOBEE 自製互動教材</h3>
+            <p>好奇上課用的 AI 互動教材長什麼樣子？歡迎先免費點開體驗中日雙向翻譯練習與工程 OJT 教材：</p>
+            <a href="/#portfolio" id="portfolio-preview-link" class="side-link-btn">
+              瀏覽互動教學作品集 ↗
+            </a>
+          </div>
+
+          <div class="side-box">
+            <h3>🎁 免費領取《會議必備 15 句日語對照》</h3>
+            <p>還沒準備好預約一對一試上也沒關係！歡迎加入免費 LINE 學習交流社群，到記事本領取職場與工程會議實用句型講義：</p>
+            <a
+              href="https://openchat.line.me/tw/cover/ZjQDlO8ZM2pNj_RLuBBBFk_kKgJFcW3PZy_xGPBKTYq59aOB6HbQnczgiWg"
+              target="_blank"
+              rel="noopener"
+              id="openchat-gift-link"
+              class="side-link-btn line-openchat"
+            >
+              免費加入 LINE 學習社群領講義 ↗
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FAQ ============== -->
+  <section class="section-band">
+    <div class="container">
+      <div class="sec-head center">
+        <div class="eyebrow">FREQUENTLY ASKED QUESTIONS</div>
+        <h2 class="sec-h2">試上課常見問題</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Q1. 我不是土木或潛盾工程師，只是一般日商上班族或跨國合作人員，適合上課嗎？</summary>
+          <p>非常適合！我的教學核心是「日商與台日合作職場實戰口說」，涵蓋一般商務會議、專案進度回報、採購業務商談、書信轉口語與職場雜談；工程技術則是針對有現場需求的學員提供的進階專長。試上時我們會 100% 依照您的產業與職位設計對話。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q2. 我考過 N3 / N2，但從來沒跟日本人講過幾句話、開口會腦袋空白，會不會跟不上？</summary>
+          <p>這正是我最常協助的學員類型！「讀得懂卻說不出來」通常不是單字量不夠，而是缺乏把中文思維轉換成日語職場句構的鷹架。只要您認得五十音（N5 以上），我會從您現有的程度出發，一步步帶您開口，完全不必擔心講錯出糗。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q3. 送出預約表單後，如何繳交 NT$250 試上費與取得視訊連結？</summary>
+          <p>送出表單後，我會在 24 小時內透過您填寫的 LINE ID 或 Email 與您聯繫，提供近期的可約時段；雙方確認時段後，會提供台灣銀行轉帳資訊（若人在海外亦可討論其他付款方式或透過平台排課），完成後即發送 Google Meet / Zoom 專屬教室連結。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q4. 試上完之後，正式課需要一次買幾十堂嗎？</summary>
+          <p>不需要被大額合約綁住！試上結束後若覺得教學風格與客製教材對您有幫助，可依您的時間彈性安排單堂或小堂數週期（如 4 堂／8 堂）穩定練習。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>FOBEE｜日商・台日合作職場口說 × 日中技術口譯</strong>（名古屋大學教育碩士）</p>
+  <p style="margin-top:6px;">
+    <a href="/">返回主站首頁</a> · <a href="/#portfolio">互動教材作品集</a> · <a href="https://www.youtube.com/@tsaichinlan" target="_blank" rel="noopener">YouTube @tsaichinlan</a> · 直接來信：<a href="mailto:fobee2@gmail.com">fobee2@gmail.com</a>
+  </p>
+  <p style="margin-top:12px; font-size:11.5px; opacity:0.6;">© 2026 FOBEE. All rights reserved.</p>
+</footer>
+
+<script>
+  // Interactive Before/After Tabs
+  document.querySelectorAll('.demo-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const targetId = tab.getAttribute('data-target');
+      document.querySelectorAll('.demo-tab').forEach(t => t.classList.toggle('active', t === tab));
+      document.querySelectorAll('.demo-panel').forEach(p => p.classList.toggle('active', p.id === targetId));
+    });
+  });
+
+  // Pricing button track pre-selection
+  document.querySelectorAll('[data-select-track]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const keyword = btn.getAttribute('data-select-track');
+      document.querySelectorAll('input[name="course_track"]').forEach(radio => {
+        if (radio.value.includes(keyword)) radio.checked = true;
+      });
+    });
+  });
+
+  // Form validation & Netlify AJAX submission
+  const bookingForm = document.getElementById('trial-booking-form');
+  const errorBox = document.getElementById('form-error-box');
+  const successView = document.getElementById('booking-success-view');
+  const summaryBox = document.getElementById('booking-summary-text');
+  const submitBtn = document.getElementById('submit-booking-btn');
+  const copyBtn = document.getElementById('copy-summary-btn');
+
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.style.display = 'block';
+    errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  bookingForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBox.style.display = 'none';
+
+    const nameVal = document.getElementById('student-name').value.trim();
+    const lineVal = document.getElementById('student-line').value.trim();
+    const emailVal = document.getElementById('student-email').value.trim();
+
+    if (!nameVal) {
+      showError('請填寫您的稱呼，方便老師稱呼您。');
+      return;
+    }
+    if (!lineVal && !emailVal) {
+      showError('請至少填寫「LINE ID」或「Email」其中一項，老師才能主動聯繫您確認試上時段喔！');
+      return;
+    }
+
+    const formData = new FormData(bookingForm);
+    const times = formData.getAll('preferred_time').join('、') || '未指定（皆可協調）';
+    const track = formData.get('course_track') || '';
+    const level = formData.get('jp_level') || '';
+    const goal = (formData.get('learning_goal') || '').trim() || '（未填寫，試上時直接聊聊）';
+
+    // Encode for Netlify Forms (combine multiple preferred_time checkboxes cleanly)
+    const params = new URLSearchParams();
+    params.append('form-name', 'trial-booking');
+    params.append('bot-field', formData.get('bot-field') || '');
+    params.append('student_name', nameVal);
+    params.append('line_id', lineVal || '（未填）');
+    params.append('email', emailVal || '（未填）');
+    params.append('course_track', track);
+    params.append('jp_level', level);
+    params.append('preferred_time', times);
+    params.append('learning_goal', goal);
+
+    submitBtn.disabled = true;
+    const origText = submitBtn.textContent;
+    submitBtn.textContent = '正在送出預約資料…';
+
+    const summaryText =
+      `【FOBEE 25 分鐘試上課預約摘要（NT$250）】\n` +
+      `・稱呼：${nameVal}\n` +
+      `・LINE ID：${lineVal || '未填'} ／ Email：${emailVal || '未填'}\n` +
+      `・預約方向：${track}\n` +
+      `・目前程度：${level}\n` +
+      `・方便時段：${times}\n` +
+      `・學習目標／卡點：${goal}`;
+
+    try {
+      const isLocalPreview =
+        location.hostname === 'localhost' ||
+        location.hostname === '127.0.0.1' ||
+        location.protocol === 'file:';
+
+      if (!isLocalPreview) {
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        });
+        if (!res.ok) {
+          throw new Error('HTTP ' + res.status);
+        }
+      }
+
+      summaryBox.textContent = summaryText;
+      bookingForm.style.display = 'none';
+      successView.style.display = 'block';
+      successView.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (err) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = origText;
+      showError('網路連線異常，未能自動送出。請再試一次，或直接來信 fobee2@gmail.com 聯繫老師。');
+    }
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(summaryBox.textContent);
+      copyBtn.textContent = '✓ 已複製到剪貼簿！';
+      setTimeout(() => { copyBtn.textContent = '複製預約摘要留存'; }, 2500);
+    } catch (e) {
+      copyBtn.textContent = '請手動選取上方文字複製';
+    }
+  });
+</script>
+</body>
+</html>

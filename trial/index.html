@@ -209,14 +209,14 @@
   .btn-primary {
     background: var(--crimson);
     color: var(--paper);
-    padding: 16px 28px;
-    font-size: 15px;
+    padding: 15px 24px;
+    font-size: 14.5px;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
     border-radius: 2px;
     border: none;
     cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     box-shadow: 0 8px 22px rgba(184, 50, 61, 0.24);
     transition: background .25s, transform .2s, box-shadow .25s;
   }
@@ -229,10 +229,10 @@
     background: var(--paper-card);
     border: 1.5px solid var(--ink);
     color: var(--ink);
-    padding: 14.5px 22px;
-    font-size: 14px;
+    padding: 13.5px 18px;
+    font-size: 13.5px;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     border-radius: 2px;
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     transition: all .25s;
@@ -557,6 +557,141 @@
   }
 
   /* ======================================================
+     AI INTERACTIVE MATERIALS SHOWCASE
+     ====================================================== */
+  .materials-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .mat-card {
+    grid-column: span 2;
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+    position: relative;
+  }
+  .mat-card.featured {
+    grid-column: span 3;
+    border: 1.5px solid var(--crimson);
+    box-shadow: var(--shadow-sm);
+  }
+  .mat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--crimson);
+  }
+  .mat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .mat-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--crimson);
+    background: #fdf2f2;
+    border: 1px solid #f0cfd2;
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+  .mat-tag.eng {
+    color: var(--moss);
+    background: var(--moss-soft);
+    border-color: #c5d9cc;
+  }
+  .mat-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+  }
+  .mat-card h3 {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.38;
+    margin-bottom: 10px;
+  }
+  .mat-desc {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.72;
+    margin-bottom: 16px;
+    flex: 1;
+  }
+  .mat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .mat-pill {
+    font-size: 11.5px;
+    color: var(--muted);
+    background: var(--paper-warm);
+    padding: 3px 9px;
+    border-radius: 2px;
+  }
+  .mat-launch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border-radius: 2px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper-card);
+    color: var(--ink);
+    transition: all .2s;
+  }
+  .mat-card.featured .mat-launch {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: var(--paper);
+  }
+  .mat-launch:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .mat-card.featured .mat-launch:hover {
+    background: var(--crimson-deep);
+    border-color: var(--crimson-deep);
+  }
+  .materials-callout {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: var(--radius-lg);
+    padding: 22px 26px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .materials-callout p {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: rgba(250, 246, 238, 0.92);
+    max-width: 720px;
+  }
+  .materials-callout strong { color: #e8b87a; }
+
+  /* ======================================================
      TRANSPARENT PRICING & PREREQUISITE
      ====================================================== */
   .pricing-grid {
@@ -865,6 +1000,7 @@
     border-radius: 2px;
     font-size: 13.5px;
     font-weight: 600;
+    background: var(--paper-card);
     border: 1.5px solid var(--ink);
     color: var(--ink);
     transition: all .2s;
@@ -932,6 +1068,8 @@
   @media (max-width: 960px) {
     .hero { grid-template-columns: 1fr; gap: 36px; padding: 36px 20px 56px; }
     .tracks-grid, .pricing-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .materials-grid { grid-template-columns: 1fr; }
+    .mat-card, .mat-card.featured { grid-column: span 1; }
     .demo-compare { grid-template-columns: 1fr; }
     .booking-layout { grid-template-columns: 1fr; }
     .brand-sub, .brand-divider { display: none; }
@@ -1000,8 +1138,8 @@
           <span>預約 25 分鐘一對一試上課（NT$250）</span>
           <span>↓</span>
         </a>
-        <a href="#demo-section" id="hero-demo-btn" class="btn-secondary">
-          看口譯員怎麼改寫職場日語
+        <a href="#materials-showcase" id="hero-demo-btn" class="btn-secondary">
+          免費試玩 AI 互動教材 ↓
         </a>
       </div>
       <p class="hero-micro">✓ 線上直接填表預約，不需跳轉信箱手寫 Email，亦不需加入公開群組暴露隱私</p>
@@ -1180,6 +1318,135 @@
     </div>
   </section>
 
+  <!-- ============== AI INTERACTIVE MATERIALS SHOWCASE ============== -->
+  <section class="section-band band-warm" id="materials-showcase">
+    <div class="container">
+      <div class="sec-head center">
+        <div class="eyebrow">AI INTERACTIVE MATERIALS · FREE PREVIEW</div>
+        <h2 class="sec-h2">不只是口頭講解：<span class="em">立即免費試玩</span> FOBEE 自製互動教材</h2>
+        <p class="sec-desc">上課不只靠 PDF 或課本！以下 5 款皆為 FOBEE 親自開發的互動學習網頁，手機與電腦免安裝即可點開聽發音、練跟讀、查文法——正式課更可依你的真實工作文件量身客製。</p>
+      </div>
+
+      <div class="materials-grid">
+        <article class="mat-card featured">
+          <div class="mat-top">
+            <span class="mat-tag">商務與成人綜合 · 入門–N2</span>
+            <span class="mat-badge">★ 課堂旗艦 App</span>
+          </div>
+          <h3>台日雙地・聽說讀 × 941 條文法助手</h3>
+          <p class="mat-desc">專為 50 分鐘成人日語討論課打造！結合台灣與日本雙地新聞、多人實境對話與中翻日遮蔽開口練習，內建 941 條文法即時展開解析，還能匯入你的文章、PDF 或 YouTube 影片客製上課。</p>
+          <div class="mat-pills">
+            <span class="mat-pill">逐句語音跟讀</span>
+            <span class="mat-pill">941 條文法拆解</span>
+            <span class="mat-pill">中翻日盲測</span>
+            <span class="mat-pill">可匯入自訂教材</span>
+          </div>
+          <a href="https://share.gemini.google/GeavHoWqsfPb" target="_blank" rel="noopener" class="mat-launch">
+            立即免費試玩 Gemini 互動課 App ↗
+          </a>
+        </article>
+
+        <article class="mat-card featured">
+          <div class="mat-top">
+            <span class="mat-tag">職場雜談與時事 · 入門–N2</span>
+            <span class="mat-badge">★ 熱門公開版</span>
+          </div>
+          <h3>每日台灣新聞日語｜聽・說・讀 × 文法助手</h3>
+          <p class="mat-desc">不知道怎麼跟日本主管、客戶自然「雜談（雑談）」？用你最熟悉的台灣生活與時事切入，涵蓋入門–N5 到 N2 四個等級，練出既有深度又自然的台日溝通語感。</p>
+          <div class="mat-pills">
+            <span class="mat-pill">四級分級教材</span>
+            <span class="mat-pill">假名切換</span>
+            <span class="mat-pill">台日新聞對話</span>
+            <span class="mat-pill">文法即時查</span>
+          </div>
+          <a href="https://fobeetsai.github.io/daily-jp-news-curriculum/" target="_blank" rel="noopener" class="mat-launch">
+            立即免費試玩每日新聞教材 ↗
+          </a>
+        </article>
+
+        <article class="mat-card">
+          <div class="mat-top">
+            <span class="mat-tag">開口打底 · N5 基礎</span>
+          </div>
+          <h3>N5 日本語互動教材｜20 課自學版</h3>
+          <p class="mat-desc">完整 20 課互動式基礎語法與詞彙練習，內建即時批改與微軟真人語音發音，適合已有五十音基礎、想把基礎句型練成反射開口的成人學員。</p>
+          <div class="mat-pills">
+            <span class="mat-pill">20 課完整架構</span>
+            <span class="mat-pill">即時批改</span>
+            <span class="mat-pill">微軟真人發音</span>
+          </div>
+          <a href="https://fobeetsai.github.io/n5-japanese/" target="_blank" rel="noopener" class="mat-launch">
+            免費試玩 N5 互動教材 ↗
+          </a>
+        </article>
+
+        <article class="mat-card">
+          <div class="mat-top">
+            <span class="mat-tag eng">技術工程 OJT · 現場實戰</span>
+          </div>
+          <h3>Day 1 潛盾 OJT：地下水判讀與圖說界面協調</h3>
+          <p class="mat-desc">以真實台日工程現場為藍本，整合朝會判斷用語、安全因果句型、中日雙語情境對話、單字閃卡與隨堂測驗，示範專業技術 OJT 教材實力。</p>
+          <div class="mat-pills">
+            <span class="mat-pill">現場情境對話</span>
+            <span class="mat-pill">閃卡與測驗</span>
+            <span class="mat-pill">中日雙語對照</span>
+          </div>
+          <a href="https://fobee.netlify.app/day_1_ojt.html" target="_blank" rel="noopener" class="mat-launch">
+            免費試玩工程 OJT 教材 ↗
+          </a>
+        </article>
+
+        <article class="mat-card">
+          <div class="mat-top">
+            <span class="mat-tag eng">專業術語記憶 · 工程與機電</span>
+          </div>
+          <h3>CF763 中日工程術語心智圖｜語音朗讀複習器</h3>
+          <p class="mat-desc">分門別類的互動式中日工程術語心智圖，搭配微軟真人語音朗讀與複習模式，幫助工程師、PM 與技術口譯學習者系統化掌握專業詞彙。</p>
+          <div class="mat-pills">
+            <span class="mat-pill">分類心智圖</span>
+            <span class="mat-pill">微軟真人朗讀</span>
+            <span class="mat-pill">術語複習模式</span>
+          </div>
+          <a href="https://fobeetsai.github.io/CF763-Terminology-MindMap/" target="_blank" rel="noopener" class="mat-launch">
+            免費試玩術語心智圖 ↗
+          </a>
+        </article>
+      </div>
+
+      <div class="materials-callout">
+        <p>💡 <strong>試上課就能體驗量身訂做：</strong>以上只是公開示範！預約 25 分鐘試上課後，FOBEE 會直接依你的產業與卡關場景，示範如何把你的真實開會／工作內容做成這類<strong>專屬手機互動練習器</strong>。</p>
+        <a href="#booking-form" class="btn-primary">預約 NT$250 試上課體驗 ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== STUDENT VOICES ============== -->
+  <section class="section-band">
+    <div class="container">
+      <div class="sec-head center">
+        <div class="eyebrow">STUDENT FEEDBACK</div>
+        <h2 class="sec-h2">學員課後真實回饋：<span class="em">「學了下週開會就能用」</span></h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="rev-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">「我在工作上需要用日文跟日本客戶開會，老師幫我練習實際會用到的對話與回報方式，比以前在補習班照課本念有用太多了！」</p>
+          <div class="rev-who">學員 W.｜日商商務日語・中級</div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">「FOBEE 老師很會引導開口，不會讓人覺得有壓力。20 年的口譯經驗讓老師對『日本人聽起來是什麼感覺』解釋得特別精準。」</p>
+          <div class="rev-who">學員 L.｜職場與日常會話・初中級</div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">「老師會講解單字背後的台日職場文化差異，不只是死背意思。去日本出差時直接派上用場，日方同事也說我的日文變自然了！」</p>
+          <div class="rev-who">學員 C.｜跨國職場日語・中高級（節錄自 AmazingTalker 評價）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============== TRANSPARENT PRICING ============== -->
   <section class="section-band band-warm" id="pricing">
     <div class="container">
@@ -1249,35 +1516,8 @@
     </div>
   </section>
 
-  <!-- ============== STUDENT VOICES ============== -->
-  <section class="section-band">
-    <div class="container">
-      <div class="sec-head center">
-        <div class="eyebrow">STUDENT FEEDBACK</div>
-        <h2 class="sec-h2">學員課後真實回饋：<span class="em">「學了下週開會就能用」</span></h2>
-      </div>
-      <div class="reviews-grid">
-        <div class="rev-card">
-          <div class="rev-stars">★★★★★</div>
-          <p class="rev-text">「我在工作上需要用日文跟日本客戶開會，老師幫我練習實際會用到的對話與回報方式，比以前在補習班照課本念有用太多了！」</p>
-          <div class="rev-who">學員 W.｜日商商務日語・中級</div>
-        </div>
-        <div class="rev-card">
-          <div class="rev-stars">★★★★★</div>
-          <p class="rev-text">「FOBEE 老師很會引導開口，不會讓人覺得有壓力。20 年的口譯經驗讓老師對『日本人聽起來是什麼感覺』解釋得特別精準。」</p>
-          <div class="rev-who">學員 L.｜職場與日常會話・初中級</div>
-        </div>
-        <div class="rev-card">
-          <div class="rev-stars">★★★★★</div>
-          <p class="rev-text">「老師會講解單字背後的台日職場文化差異，不只是死背意思。去日本出差時直接派上用場，日方同事也說我的日文變自然了！」</p>
-          <div class="rev-who">學員 C.｜跨國職場日語・中高級（節錄自 AmazingTalker 評價）</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ============== BOOKING FORM SECTION ============== -->
-  <section class="section-band band-warm" id="booking-form">
+  <section class="section-band" id="booking-form">
     <div class="container">
       <div class="sec-head">
         <div class="eyebrow">BOOK YOUR TRIAL LESSON</div>
@@ -1372,10 +1612,10 @@
             <div class="field-group">
               <label class="field-label" for="jp-level">4. 目前的語言程度（概略即可）</label>
               <select id="jp-level" name="jp_level" class="select-input">
-                <option value="N3～N2（有文法與閱讀基礎，但開會或現場口說卡關）">N3～N2（有閱讀基礎，但開會或現場口說卡關）</option>
-                <option value="N4～N5（已會五十音與簡單句，對話反應較慢、怕講錯）">N4～N5（已會五十音與簡單句，對話反應較慢、怕講錯）</option>
-                <option value="N1 以上（考過高階日檢，想精進商務敬語、談判與技術表達）">N1 以上（想精進商務委婉語感、談判或專業技術表達）</option>
-                <option value="沒考過日檢／不確定程度（具備五十音基礎，請老師試上評估）">沒考過日檢／不確定程度（已會五十音，請老師試上評估）</option>
+                <option value="N3～N2（有文法與閱讀基礎，但開會或現場口說卡關）">N3～N2（有閱讀基礎，口說卡關）</option>
+                <option value="N4～N5（已會五十音與簡單句，對話反應較慢、怕講錯）">N4～N5（會五十音，對話反應慢）</option>
+                <option value="N1 以上（考過高階日檢，想精進商務敬語、談判與技術表達）">N1 以上（精進商務敬語與專業表達）</option>
+                <option value="沒考過日檢／不確定程度（具備五十音基礎，請老師試上評估）">沒考過日檢（會五十音，請老師評估）</option>
               </select>
             </div>
 
@@ -1397,7 +1637,7 @@
                 id="learning-goal"
                 name="learning_goal"
                 class="textarea-input"
-                placeholder="例如：我是日商設備工程師／PM，每週要跟日本技師開進度協調會，常常聽得懂單字卻來不及接話，希望先練會議回報與異常說明…"
+                placeholder="例：每週要跟日本客戶開進度會議，想練會議回報與確認期限…"
               ></textarea>
             </div>
 
@@ -1461,7 +1701,7 @@
   </section>
 
   <!-- ============== FAQ ============== -->
-  <section class="section-band">
+  <section class="section-band band-warm">
     <div class="container">
       <div class="sec-head center">
         <div class="eyebrow">FREQUENTLY ASKED QUESTIONS</div>
@@ -1587,7 +1827,7 @@
         location.protocol === 'file:';
 
       if (!isLocalPreview) {
-        const res = await fetch('/', {
+        const res = await fetch(window.location.pathname || '/trial/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: params.toString()

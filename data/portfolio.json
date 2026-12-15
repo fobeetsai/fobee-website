@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "title": "文型手帖 765｜教師完整版",
+      "category": "grammar",
+      "label": "日語文型 · 指定師生專區",
+      "mark": "文型",
+      "badge": "Japanese Grammar",
+      "summary": "依五十音或語言功能查找文型，並讀類義例句、切換假名與繁中翻譯，搭配日語雙聲朗讀。教材持續校訂中，請使用課程密碼開啟。",
+      "link": "/works/bunkei/",
+      "cover": ""
+    },
+    {
       "title": "泥水加壓潛盾工程實務技術研修學院",
       "category": "engineering",
       "label": "FOBEE Engineering Academy · 教材籌備中",

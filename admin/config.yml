@@ -26,6 +26,7 @@ collections:
                 options:
                   - { label: "工程日語", value: "engineering" }
                   - { label: "情境會話", value: "conversation" }
+                  - { label: "日語文型", value: "grammar" }
                   - { label: "文化教材", value: "culture" }
               - { label: "卡片小分類", name: "label", widget: "string", hint: "例如：工程日語 · 互動教材" }
               - { label: "封面大字", name: "mark", widget: "string", required: false }

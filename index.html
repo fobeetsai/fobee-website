@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title data-i18n="meta.title">FOBEE｜日中技術口譯・AI 個人化教學</title>
-<meta name="description" data-i18n-attr="content:meta.desc" content="FOBEE｜20 年以上日中技術口譯經驗，承接小型技術會議、現場協調與實務商談，並提供 AI 個人化語言教學。" />
+<title data-i18n="meta.title">FOBEE｜日中技術・商務口譯與 AI 個人化教學</title>
+<meta name="description" data-i18n-attr="content:meta.desc" content="FOBEE｜20 年以上日中技術與商務口譯經驗，跨足建築土木、製造設備與企業商談，並提供 AI 個人化一對一日語／中文教學與免費實務電子報。" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -234,11 +234,11 @@
   .hero-title {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(36px, 4.6vw, 60px);
-    line-height: 1.15;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.2;
     color: var(--ink);
     letter-spacing: -0.005em;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
   }
   .hero-title .accent { color: var(--crimson); }
   .hero-subtitle {
@@ -411,9 +411,9 @@
   }
   .hi-big-jp {
     font-family: var(--font-jp);
-    font-size: clamp(56px, 7vw, 88px);
+    font-size: clamp(36px, 4.4vw, 56px);
     font-weight: 700;
-    line-height: 1.05;
+    line-height: 1.22;
     letter-spacing: 0.04em;
     color: var(--paper);
     text-shadow: 0 4px 30px rgba(0,0,0,0.45);
@@ -985,6 +985,234 @@
     font-weight: 600;
   }
 
+  /* ======================================================
+     NEWSLETTER SUBSCRIPTION
+     ====================================================== */
+  .subscribe-section {
+    background: var(--paper-warm);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    z-index: 2;
+  }
+  .subscribe-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 64px 28px;
+  }
+  .subscribe-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 40px 44px;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 44px;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .subscribe-copy .h2 {
+    font-size: clamp(24px, 2.8vw, 34px);
+    margin-bottom: 14px;
+  }
+  .subscribe-copy p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+  .subscribe-bonus {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(45, 74, 58, 0.09);
+    border: 1px solid rgba(45, 74, 58, 0.25);
+    color: var(--moss);
+    padding: 9px 14px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .subscribe-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .subscribe-form label.field-lbl {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .subscribe-input {
+    width: 100%;
+    padding: 13px 16px;
+    font-size: 14.5px;
+    font-family: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    transition: border-color .2s;
+  }
+  .subscribe-input:focus {
+    outline: none;
+    border-color: var(--crimson);
+  }
+  .subscribe-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .subscribe-topic {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--paper-warm);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    user-select: none;
+  }
+  .subscribe-topic input {
+    accent-color: var(--crimson);
+  }
+  .subscribe-submit {
+    width: 100%;
+    padding: 15px 24px;
+    background: var(--crimson);
+    color: var(--paper);
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    border-radius: var(--radius);
+    transition: background .25s, transform .2s;
+  }
+  .subscribe-submit:hover {
+    background: var(--crimson-deep);
+    transform: translateY(-1px);
+  }
+  .subscribe-submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+  .subscribe-note {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .subscribe-status {
+    display: none;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    background: rgba(45, 74, 58, 0.09);
+    border: 1px solid rgba(45, 74, 58, 0.3);
+    color: var(--moss);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .subscribe-status.show { display: block; }
+  .subscribe-status.error {
+    background: rgba(184, 50, 61, 0.08);
+    border-color: rgba(184, 50, 61, 0.35);
+    color: var(--crimson-deep);
+  }
+  .subscribe-status a {
+    color: var(--crimson);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Transparent pricing strip inside Teaching */
+  .pricing-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .price-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .price-card.featured {
+    background: #fff;
+    border: 2px solid var(--crimson);
+    box-shadow: var(--shadow-sm);
+  }
+  .price-badge {
+    font-family: var(--font-jp);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--crimson);
+    margin-bottom: 6px;
+  }
+  .price-card h4 {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .price-amount {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .price-amount span {
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+  .price-desc {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .price-cta {
+    display: inline-block;
+    text-align: center;
+    padding: 10px 16px;
+    background: var(--crimson);
+    color: var(--paper);
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 2px;
+    transition: background .25s;
+  }
+  .price-cta:hover { background: var(--crimson-deep); }
+  .price-meta {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Fix secondary button contrast inside dark portfolio section */
+  .portfolio-section .btn-secondary {
+    border-color: rgba(250, 246, 238, 0.55);
+    color: var(--paper);
+  }
+  .portfolio-section .btn-secondary:hover {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+
 
   /* ======================================================
      TEACHING PORTFOLIO
@@ -1490,6 +1718,9 @@
     .service-grid { grid-template-columns: 1fr; gap: 18px; }
     .domain-grid { grid-template-columns: repeat(3, 1fr); }
     .teach-grid { grid-template-columns: 1fr; }
+    .pricing-strip { grid-template-columns: 1fr; }
+    .subscribe-box { grid-template-columns: 1fr; padding: 28px 22px; gap: 28px; }
+    .subscribe-inner { padding: 48px 20px; }
     .portfolio-head { grid-template-columns: 1fr; gap: 18px; }
     .portfolio-grid { grid-template-columns: 1fr; }
     .clients-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1541,13 +1772,14 @@
     <a href="#" class="brand">
       <span class="seal">通</span>
       <span class="name">FOBEE</span>
-      <span class="role" data-i18n="brand.role">日中技術口譯</span>
+      <span class="role" data-i18n="brand.role">日中技術・商務口譯與教學</span>
     </a>
     <nav class="nav">
-      <a href="#about" data-i18n="nav.about">關於</a>
-      <a href="#interpret" data-i18n="nav.interpret">口譯服務</a>
+      <a href="#subscribe" data-i18n="nav.subscribe">免費電子報</a>
       <a href="#teach" data-i18n="nav.teach">教學</a>
       <a href="#portfolio" data-i18n="nav.portfolio">教學作品集</a>
+      <a href="#interpret" data-i18n="nav.interpret">口譯服務</a>
+      <a href="#about" data-i18n="nav.about">關於</a>
       <a href="#clients" data-i18n="nav.clients">服務實績</a>
       <a href="#testimonials" data-i18n="nav.testi">學員評價</a>
       <a href="#contact" data-i18n="nav.contact">聯絡</a>
@@ -1558,9 +1790,9 @@
         <button class="lang-btn" data-lang="ja">日</button>
         <button class="lang-btn" data-lang="en">EN</button>
       </div>
-      <a href="#contact" class="nav-cta">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span data-i18n="nav.cta">詢問口譯</span>
+      <a href="#subscribe" class="nav-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span data-i18n="nav.cta">免費訂閱教材</span>
       </a>
     </div>
   </div>
@@ -1576,9 +1808,9 @@
 <!-- ============== HERO ============== -->
 <section class="hero">
   <div class="hero-info">
-    <div class="hero-eyebrow" data-i18n="hero.eyebrow">JAPANESE INTERPRETATION · TAIPEI</div>
-    <h1 class="hero-title" data-i18n="hero.title" data-i18n-html="true">建築與土木工程中日口譯</h1>
-    <p class="hero-subtitle" data-i18n="hero.subtitle" data-i18n-html="true">設計變更後，現場要依哪一版圖說施工？我協助台日團隊在<strong>集合住宅工地、捷運潛盾工程與技術會議</strong>中釐清這類問題。<br/>我也把 20 多年的口譯經驗帶進一對一課堂，陪你用日語或中文說明進度、確認條件、提出疑問。</p>
+    <div class="hero-eyebrow" data-i18n="hero.eyebrow">JP ↔ ZH INTERPRETING &amp; AI-TAILORED LESSONS</div>
+    <h1 class="hero-title" data-i18n="hero.title" data-i18n-html="true">日中技術・商務口譯<br/>與 <span class="accent">AI 個人化教學</span></h1>
+    <p class="hero-subtitle" data-i18n="hero.subtitle" data-i18n-html="true">協助台日團隊在<strong>技術會議、工程現場與企業商談</strong>中精準對齊，並將 20 多年跨足建築土木、製造設備與汽車產業的口譯實戰，轉化為一對一客製化日語／中文課程，陪你在職場自信溝通。</p>
 
     <div class="hero-icons">
       <div class="hero-icon-item">
@@ -1586,7 +1818,7 @@
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </div>
         <div class="num">20<span style="font-size:0.6em">+</span></div>
-        <div class="lbl" data-i18n="hero.meta1">YEARS · 年資</div>
+        <div class="lbl" data-i18n="hero.meta1">YEARS · 技術與商務</div>
       </div>
       <div class="hero-icon-item">
         <div class="icon-wrap">
@@ -1599,21 +1831,20 @@
         <div class="icon-wrap">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         </div>
-        <div class="num">JP↔ZH</div>
-        <div class="lbl" data-i18n="hero.meta3">技術・商談</div>
+        <div class="num">AI × 1對1</div>
+        <div class="lbl" data-i18n="hero.meta3">個人化實務教學</div>
       </div>
     </div>
 
     <div class="cta-row">
-      <a href="#contact" class="btn-primary">
-        <span data-i18n="hero.cta1">詢問口譯案</span>
+      <a href="#subscribe" class="btn-primary">
+        <span data-i18n="hero.cta_sub">免費訂閱實務日語電子報</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
-      <a href="#teach" class="btn-secondary">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>
-        <span data-i18n="hero.cta2">了解教學服務</span>
-      </a>
       <a href="/trial/" class="btn-secondary" data-i18n="teach.diagnosis">預約 25 分鐘一對一試上課（NT$250）</a>
+      <a href="#contact" class="btn-secondary">
+        <span data-i18n="hero.cta1">詢問口譯案</span>
+      </a>
     </div>
   </div>
 
@@ -1628,7 +1859,7 @@
       <div class="hi-bg-pattern"></div>
 
       <div class="hi-top">
-        <div class="hi-tag">JP × ZH · TECHNICAL INTERPRETING</div>
+        <div class="hi-tag">JP × ZH · INTERPRETING &amp; TEACHING</div>
         <div class="hi-corner-mark">
           <span class="hi-cm-jp">通</span>
           <span class="hi-cm-jp">訳</span>
@@ -1636,87 +1867,269 @@
       </div>
 
       <div class="hi-center">
-        <div class="hi-big-jp">日中<br/>技術通訳</div>
+        <div class="hi-big-jp" data-i18n="hi.big" data-i18n-html="true">日中 技術・商務<br/>通訳 × 教學</div>
         <div class="hi-divider"></div>
         <div class="hi-five-domains">
           <div class="hi-d-item">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="20" height="22" rx="3"/><line x1="6" y1="14" x2="26" y2="14"/><circle cx="11" cy="22" r="1.5" fill="currentColor"/><circle cx="21" cy="22" r="1.5" fill="currentColor"/></svg>
-            <span data-i18n="hi.d1">建築現場</span>
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="14" rx="2"/><line x1="4" y1="12" x2="28" y2="12"/><circle cx="9" cy="16" r="1.5" fill="currentColor"/><circle cx="23" cy="16" r="1.5" fill="currentColor"/></svg>
+            <span data-i18n="hi.d1">技術會議</span>
           </div>
           <div class="hi-d-item">
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28V14l12-8 12 8v14"/><path d="M12 28v-8h8v8"/><line x1="4" y1="28" x2="28" y2="28"/></svg>
-            <span data-i18n="hi.d2">潛盾工程</span>
-          </div>
-          <div class="hi-d-item">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="14" rx="2"/><line x1="4" y1="12" x2="28" y2="12"/><circle cx="9" cy="16" r="1.5" fill="currentColor"/><circle cx="23" cy="16" r="1.5" fill="currentColor"/></svg>
-            <span data-i18n="hi.d3">技術會議</span>
+            <span data-i18n="hi.d2">建築土木</span>
           </div>
           <div class="hi-d-item">
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="3" fill="currentColor"/><line x1="16" y1="5" x2="16" y2="9"/><line x1="16" y1="23" x2="16" y2="27"/><line x1="5" y1="16" x2="9" y2="16"/><line x1="23" y1="16" x2="27" y2="16"/></svg>
-            <span data-i18n="hi.d4">現場協調</span>
+            <span data-i18n="hi.d3">製造設備</span>
           </div>
           <div class="hi-d-item">
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h26v6H3z"/><path d="M5 20l4-8h14l4 8"/><circle cx="9" cy="26" r="2" fill="currentColor"/><circle cx="23" cy="26" r="2" fill="currentColor"/></svg>
-            <span data-i18n="hi.d5">商談</span>
+            <span data-i18n="hi.d4">商務談判</span>
+          </div>
+          <div class="hi-d-item">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="20" height="22" rx="3"/><line x1="6" y1="14" x2="26" y2="14"/><circle cx="11" cy="22" r="1.5" fill="currentColor"/><circle cx="21" cy="22" r="1.5" fill="currentColor"/></svg>
+            <span data-i18n="hi.d5">AI 教材</span>
           </div>
         </div>
       </div>
 
       <div class="hi-bottom">
         <div class="hi-name">FOBEE</div>
-        <div class="hi-meta">Technical Interpreter</div>
+        <div class="hi-meta">Interpreter &amp; Language Coach</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============== ABOUT ============== -->
-<section class="about" id="about">
-  <div class="about-inner">
-    <div>
-      <div class="eyebrow" data-i18n="about.eyebrow">ABOUT FOBEE</div>
-      <h2 class="h2" data-i18n="about.h2" data-i18n-html="true">
-        20 年，<span class="em">站在日方與台方之間</span>。
-      </h2>
-    </div>
-    <div>
-      <p class="about-bio" data-i18n="about.p1" data-i18n-html="true">
-        名古屋大學修士。從事中日技術口譯 20 年以上，曾跨足建築、捷運、土木、空調、設備與汽車等技術領域。近年主要投入建築集合住宅現場，也可承接捷運潛盾工程的現場溝通、技術會議，以及業主與廠商之間的協調；同時也服務一般中小型公司的實務商談。過去亦曾擔任鹿島建設工程例會口譯，以及<strong>「GT-R 之父」水野和敏在台專任口譯</strong>。
-      </p>
-      <p class="about-bio" data-i18n="about.p2">
-        現階段也把更多心力放在教學推廣，協助學習者運用 AI，把個人的程度、職業與當下問題，立即轉化成專屬教材與練習，實現「因材施教、量身訂做、立即呈現」。
-      </p>
-
-      <div class="credentials">
-        <div class="credential">
-          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-          <div>
-            <div class="lbl" data-i18n="about.cred1.lbl">EXPERIENCE</div>
-            <div class="val" data-i18n="about.cred1.val">技術口譯 20+ 年</div>
-          </div>
-        </div>
-        <div class="credential">
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
-          <div>
-            <div class="lbl" data-i18n="about.cred2.lbl">DOMAINS</div>
-            <div class="val" data-i18n="about.cred2.val">多元技術領域</div>
-          </div>
-        </div>
-        <div class="credential">
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
-          <div>
-            <div class="lbl" data-i18n="about.cred3.lbl">EDUCATION</div>
-            <div class="val" data-i18n="about.cred3.val">名古屋大學 修士</div>
-          </div>
-        </div>
-        <div class="credential">
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
-          <div>
-            <div class="lbl" data-i18n="about.cred4.lbl">PHILOSOPHY</div>
-            <div class="val" data-i18n="about.cred4.val">AI 個人化學習</div>
-          </div>
-        </div>
+<!-- ============== NEWSLETTER SUBSCRIPTION ============== -->
+<section class="subscribe-section" id="subscribe">
+  <div class="subscribe-inner">
+    <div class="subscribe-box">
+      <div class="subscribe-copy">
+        <div class="eyebrow" data-i18n="sub.eyebrow">FREE NEWSLETTER · 免費電子報</div>
+        <h2 class="h2" data-i18n="sub.h2" data-i18n-html="true">每週 1 則｜<span class="em">台日職場與技術會議</span>實戰日語</h2>
+        <p data-i18n="sub.desc">從 20 年台日會議與現場提煉：如何禮貌追問進度、委婉確認規格與交期變更、聽懂日方「言外之意」。不限產業，工程、製造與一般日商上班族都適用。</p>
+        <div class="subscribe-bonus" data-i18n="sub.bonus">🎁 訂閱即免費解鎖：精選互動實務教材與最新職場日語筆記通知</div>
       </div>
+
+      <div>
+        <form class="subscribe-form" id="newsletter-form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="newsletter" />
+          <p style="display:none;"><label>Don’t fill this out: <input name="bot-field" /></label></p>
+          <div>
+            <label class="field-lbl" for="sub-email" data-i18n="sub.email_lbl">你的 Email（接收免費教材與每週一則）</label>
+            <input class="subscribe-input" id="sub-email" name="email" type="email" required placeholder="name@example.com" autocomplete="email" />
+          </div>
+          <div>
+            <label class="field-lbl" data-i18n="sub.topic_lbl">最想學的主題（選填，幫你調整內容）</label>
+            <div class="subscribe-topics">
+              <label class="subscribe-topic"><input type="checkbox" name="topics" value="business" checked /> <span data-i18n="sub.t1">商務・職場會話</span></label>
+              <label class="subscribe-topic"><input type="checkbox" name="topics" value="tech" /> <span data-i18n="sub.t2">技術・工程溝通</span></label>
+              <label class="subscribe-topic"><input type="checkbox" name="topics" value="ai" /> <span data-i18n="sub.t3">AI 個人化自學</span></label>
+            </div>
+          </div>
+          <button class="subscribe-submit" type="submit" id="sub-btn" data-i18n="sub.submit">免費訂閱實務日語電子報</button>
+          <div class="subscribe-note" data-i18n="sub.note">不需加入公開群組・絕不發垃圾信・隨時可退訂</div>
+        </form>
+        <div class="subscribe-status" id="sub-status" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== TEACHING ============== -->
+<section class="teach-wrap" id="teach">
+  <div class="teach-inner">
+    <div class="teach-head">
+      <div class="eyebrow" data-i18n="teach.eyebrow">TEACHING · 教學服務</div>
+      <h2 class="h2" data-i18n="teach.h2" data-i18n-html="true">
+        <span class="em">AI × 個人化</span> 量身訂做學習<span class="jp-mark">レッスン</span>
+      </h2>
+      <p class="lede" data-i18n="teach.lede">帶一個下次開會想問的問題來。例如，材料晚到一天，要怎麼向日方確認哪些工序得調整？我們先用你熟悉的說法演練，再用 AI 輔助製作符合你程度的對話，交換角色，練習追問。</p>
+      <p style="margin-top:24px;"><a href="/trial/" class="btn-primary" data-i18n="teach.book">預約 25 分鐘一對一試上課（NT$250）</a></p>
+    </div>
+
+    <div class="pricing-strip">
+      <div class="price-card featured">
+        <div>
+          <div class="price-badge" data-i18n="price.p1.badge">推薦第一步</div>
+          <h4 data-i18n="price.p1.title">25 分鐘一對一試上課</h4>
+          <div class="price-amount">NT$250<span data-i18n="price.p1.unit">/ 體驗一次</span></div>
+          <p class="price-desc" data-i18n="price.p1.desc">帶一個工作或開會卡住的情境來，現場演練並立即用 AI 生成你的專屬練習教材。</p>
+        </div>
+        <a href="/trial/" class="price-cta" data-i18n="price.p1.cta">立即預約試上課</a>
+      </div>
+      <div class="price-card">
+        <div>
+          <div class="price-badge" data-i18n="price.p2.badge">職場・技術日語（N5+）</div>
+          <h4 data-i18n="price.p2.title">商務與技術實務日語</h4>
+          <div class="price-amount">NT$750+<span data-i18n="price.p2.unit">/ 50 分鐘</span></div>
+          <p class="price-desc" data-i18n="price.p2.desc">適合工程師、製造業、專案管理與日商上班族。專攻會議報告、條件確認與專業詞彙。</p>
+        </div>
+        <div class="price-meta" data-i18n="price.p2.meta">線上 1 對 1 或 2–4 人小班</div>
+      </div>
+      <div class="price-card">
+        <div>
+          <div class="price-badge" data-i18n="price.p3.badge">日語會話 / 華語（HSK 3+）</div>
+          <h4 data-i18n="price.p3.title">日常進階會話・繁體中文</h4>
+          <div class="price-amount">NT$700<span data-i18n="price.p3.unit">/ 50 分鐘</span></div>
+          <p class="price-desc" data-i18n="price.p3.desc">擺脫死背教科書，針對生活深度對話，或協助日本／外國學員掌握自然台灣職場中文。</p>
+        </div>
+        <div class="price-meta" data-i18n="price.p3.meta">全球線上授課・彈性排課</div>
+      </div>
+    </div>
+
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-card-head">
+          <div class="lang-icon">日</div>
+          <div>
+            <h3 data-i18n="teach.j.title">日文教學</h3>
+            <div class="lang-mark" data-i18n="teach.j.mark">日本語レッスン</div>
+          </div>
+        </div>
+
+        <div class="audience-tags">
+          <span class="audience-tag" data-i18n="teach.j.tag1">台灣學生</span>
+          <span class="audience-tag" data-i18n="teach.j.tag2">成人學習者</span>
+          <span class="audience-tag" data-i18n="teach.j.tag3">AI 個人化學習</span>
+        </div>
+
+        <div class="gate">
+          <span class="gate-label" data-i18n="teach.gate.label">入學門檻</span>
+          <span data-i18n="teach.j.gate">需具備五十音識讀能力（N5 程度以上）。本課程不教零基礎。</span>
+        </div>
+
+        <ul class="feat-list">
+          <li data-i18n="teach.j.f1">初級會話．日常溝通</li>
+          <li data-i18n="teach.j.f2">觀光會話．旅遊文化用語</li>
+          <li data-i18n="teach.j.f3">中高級．商務／職場與技術日語</li>
+          <li data-i18n="teach.j.f4">AI 生成個人化情境與即時練習</li>
+        </ul>
+      </div>
+
+      <div class="teach-card">
+        <div class="teach-card-head">
+          <div class="lang-icon">中</div>
+          <div>
+            <h3 data-i18n="teach.c.title">中文教學</h3>
+            <div class="lang-mark" data-i18n="teach.c.mark">中国語レッスン</div>
+          </div>
+        </div>
+
+        <div class="audience-tags">
+          <span class="audience-tag" data-i18n="teach.c.tag1">日本人學員</span>
+          <span class="audience-tag" data-i18n="teach.c.tag2">全世界外國人</span>
+          <span class="audience-tag" data-i18n="teach.c.tag3">AI 個人化學習</span>
+        </div>
+
+        <div class="gate">
+          <span class="gate-label" data-i18n="teach.gate.label">入學門檻</span>
+          <span data-i18n="teach.c.gate">需具備基本中文會話能力（HSK 3 程度以上）。對象包含全世界想學中文的外國人。</span>
+        </div>
+
+        <ul class="feat-list">
+          <li data-i18n="teach.c.f1">基本會話強化</li>
+          <li data-i18n="teach.c.f2">中高級．商務／生活中文</li>
+          <li data-i18n="teach.c.f3">繁體中文與台灣文化</li>
+          <li data-i18n="teach.c.f4">AI 生成個人化情境與即時練習</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="teach-format-box">
+      <div class="teach-format-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div class="teach-format-text" data-i18n="teach.format" data-i18n-html="true">
+        <strong>形式：</strong>線上 1 對 1 或小團體（2 〜 4 人）教學。課程依程度、職業與實際需求設計，並可運用 AI 即時產生專屬例句、情境、教材與練習。歡迎直接預約 25 分鐘試上課，或加入 LINE 社群討論。
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:28px;">
+      <a href="https://openchat.line.me/tw/cover/ZjQDlO8ZM2pNj_RLuBBBFk_kKgJFcW3PZy_xGPBKTYq59aOB6HbQnczgiWg" class="btn-openchat" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        <span data-i18n="teach.btn_openchat">加入 LINE 社群 · 諮詢教學與客製課程</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== TEACHING PORTFOLIO ============== -->
+<section class="portfolio-section" id="portfolio">
+  <div class="portfolio-inner">
+    <div class="portfolio-head">
+      <div>
+        <div class="eyebrow" data-i18n="portfolio.eyebrow">TEACHING PORTFOLIO · 教學作品集</div>
+        <h2 class="h2" data-i18n="portfolio.h2" data-i18n-html="true">從現場語言，做成<span class="em">真正用得上的教材</span></h2>
+      </div>
+      <p class="lede" data-i18n="portfolio.lede">選一份教材，練習用日語說明技術與工作步驟、回應同事的提問，或聽懂台日職場裡一句話的言外之意。也可以先到 YouTube 看一段職場日語教學。</p>
+    </div>
+
+    <p style="margin-bottom:24px"><a class="btn-secondary" href="https://youtube.com/@tsaichinlan" target="_blank" rel="noopener" data-i18n="portfolio.youtube">到 YouTube 看職場日語</a></p>
+    <div class="portfolio-filters" role="group" aria-label="Portfolio filters">
+      <button class="portfolio-filter active" type="button" data-filter="all" data-i18n="portfolio.filter.all">全部作品</button>
+      <button class="portfolio-filter" type="button" data-filter="engineering" data-i18n="portfolio.filter.engineering">工程日語</button>
+      <button class="portfolio-filter" type="button" data-filter="conversation" data-i18n="portfolio.filter.conversation">情境會話</button>
+      <button class="portfolio-filter" type="button" data-filter="culture" data-i18n="portfolio.filter.culture">文化教材</button>
+    </div>
+
+    <div class="portfolio-grid">
+<article class="portfolio-card" data-category="engineering">
+<div class="portfolio-cover"><span class="mark">潛盾</span><span class="type">Shield OJT Academy</span></div>
+<div class="portfolio-body"><div class="portfolio-meta">FOBEE Engineering Academy · 教材籌備中</div><h3 class="portfolio-title">泥水加壓潛盾工程實務技術研修學院</h3><p lang="ja" style="color:#005BBB">泥水式シールド工事・実務技術研修アカデミー</p><p class="portfolio-desc">12大技術專編、120章規劃、30週研修計畫。中日雙語工程師OJT教材，陸續更新。</p><a class="portfolio-link" href="/works/shield-ojt/">查看公開研修計畫</a></div></article>
+      <article class="portfolio-card" data-category="engineering">
+        <div class="portfolio-cover"><span class="mark">現場</span><span class="type">Engineering Japanese</span></div>
+        <div class="portfolio-body">
+          <div class="portfolio-meta" data-i18n="portfolio.p1.meta">工程日語 · 互動教材</div>
+          <h3 class="portfolio-title" data-i18n="portfolio.p1.title">工程現場日語實戰教材</h3>
+          <p class="portfolio-desc" data-i18n="portfolio.p1.desc">以建築、土木與現場協調為主題，把專業術語、會議表達與真實溝通情境整合成可操作教材。</p>
+          <a class="portfolio-link" href="https://claude.ai/public/artifacts/791f67f8-32ec-4fe5-9605-8c9e27f916a1" target="_blank" rel="noopener" data-i18n="portfolio.open">開啟作品</a>
+        </div>
+      </article>
+      <article class="portfolio-card" data-category="engineering">
+        <div class="portfolio-cover"><span class="mark">現場</span><span class="type">Metro SitePrep OJT</span></div>
+        <div class="portfolio-body">
+          <div class="portfolio-meta" data-i18n="portfolio.p4.meta">捷運準備工程 · OJT 雙語教材</div>
+          <h3 class="portfolio-title" data-i18n="portfolio.p4.title">捷運土木工程 OJT：開工準備與現地調查</h3>
+          <p class="portfolio-desc" data-i18n="portfolio.p4.desc">以捷運開工準備、地盤鑽探、SPT與平板載重試驗、管線透地雷達及臺灣職安法規（丁類危評/交維）為主題之雙向雙語實務互動教材。</p>
+          <a class="portfolio-link" href="/works/metro-siteprep-ojt.html" target="_blank" rel="noopener" data-i18n="portfolio.open">開啟作品</a>
+        </div>
+      </article>
+      <article class="portfolio-card" data-category="engineering">
+        <div class="portfolio-cover"><span class="mark">現場</span><span class="type">Slurry Plant OJT</span></div>
+        <div class="portfolio-body">
+          <div class="portfolio-meta" data-i18n="portfolio.p5.meta">泥水加壓潛盾 · OJT 雙語教材</div>
+          <h3 class="portfolio-title" data-i18n="portfolio.p5.title">潛盾工程 OJT：泥水處理設備機制・施工計畫與日常點檢</h3>
+          <p class="portfolio-desc" data-i18n="portfolio.p5.desc">彙整泥水處理廠四階段固液分離機制、24組四層級專業單字、8大工程文書與口譯語法、《泥水處理設備施工計畫書》與《日常自主點檢表》中日對譯及異常因果鏈會話測驗。</p>
+          <a class="portfolio-link" href="/works/slurry-plant-ojt.html" target="_blank" rel="noopener" data-i18n="portfolio.open">開啟作品</a>
+        </div>
+      </article>
+      <article class="portfolio-card" data-category="conversation">
+        <div class="portfolio-cover"><span class="mark">対話</span><span class="type">Situational Learning</span></div>
+        <div class="portfolio-body">
+          <div class="portfolio-meta" data-i18n="portfolio.p2.meta">情境會話 · 雙語學習</div>
+          <h3 class="portfolio-title" data-i18n="portfolio.p2.title">中日雙語情境學習</h3>
+          <p class="portfolio-desc" data-i18n="portfolio.p2.desc">用對話、任務與提問帶動輸出，讓學習者不只是「看得懂」，更能在工作與生活中真正說出口。</p>
+          <a class="portfolio-link" href="https://claude.ai/public/artifacts/1119ac75-122e-4c4e-aadb-dbd83029e156" target="_blank" rel="noopener" data-i18n="portfolio.open">開啟作品</a>
+        </div>
+      </article>
+      <article class="portfolio-card" data-category="culture">
+        <div class="portfolio-cover"><span class="mark">文化</span><span class="type">Culture &amp; Language</span></div>
+        <div class="portfolio-body">
+          <div class="portfolio-meta" data-i18n="portfolio.p3.meta">文化理解 · 互動教材</div>
+          <h3 class="portfolio-title" data-i18n="portfolio.p3.title">職場語感與文化溝通</h3>
+          <p class="portfolio-desc" data-i18n="portfolio.p3.desc">從台日文化差異切入，整理職場語感、隱性規則與溝通策略，讓語言學習跨過「文法正確但氣氛不對」的那道牆。</p>
+          <a class="portfolio-link" href="https://claude.ai/public/artifacts/80be4662-e7f7-441f-b45d-33bf3ff703ee" target="_blank" rel="noopener" data-i18n="portfolio.open">開啟作品</a>
+        </div>
+      </article>
+    </div>
+    <p class="portfolio-note" data-i18n="portfolio.note">作品集將持續更新。課程教材會依學員程度、職種與實際需求重新設計。</p>
+    <div style="text-align:center; margin-top:24px;">
+      <a href="https://openchat.line.me/tw/cover/ZjQDlO8ZM2pNj_RLuBBBFk_kKgJFcW3PZy_xGPBKTYq59aOB6HbQnczgiWg" class="btn-openchat" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        <span data-i18n="portfolio.btn_openchat">進入 LINE 社群交流 · 索取教材範本</span>
+      </a>
     </div>
   </div>
 </section>
@@ -1743,7 +2156,7 @@
   <div class="interp-head">
     <div class="eyebrow" data-i18n="interp.eyebrow">INTERPRETATION SERVICES · 口譯服務</div>
     <h2 class="h2" data-i18n="interp.h2" data-i18n-html="true">
-      <span class="em">日中</span>技術口譯
+      <span class="em">日中</span>技術・商務口譯
       <span class="jp-mark">通訳サービス</span>
     </h2>
     <p class="lede" style="margin: 0 auto;" data-i18n="interp.lede">
@@ -1845,169 +2258,53 @@
   </div>
 </section>
 
-<!-- ============== TEACHING ============== -->
-<section class="teach-wrap" id="teach">
-  <div class="teach-inner">
-    <div class="teach-head">
-      <div class="eyebrow" data-i18n="teach.eyebrow">TEACHING · 教學服務</div>
-      <h2 class="h2" data-i18n="teach.h2" data-i18n-html="true">
-        <span class="em">AI × 個人化</span> 量身訂做學習<span class="jp-mark">レッスン</span>
+<!-- ============== ABOUT ============== -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div>
+      <div class="eyebrow" data-i18n="about.eyebrow">ABOUT FOBEE</div>
+      <h2 class="h2" data-i18n="about.h2" data-i18n-html="true">
+        20 年，<span class="em">站在日方與台方之間</span>。
       </h2>
-      <p class="lede" data-i18n="teach.lede">帶一個下次開會想問的問題來。例如，材料晚到一天，要怎麼向日方確認哪些工序得調整？我們先用你熟悉的說法演練，再用 AI 輔助製作符合你程度的對話，交換角色，練習追問。</p>
-      <p><a href="/trial/" class="btn-primary" data-i18n="teach.book">預約 25 分鐘一對一試上課（NT$250）</a></p>
     </div>
+    <div>
+      <p class="about-bio" data-i18n="about.p1" data-i18n-html="true">
+        名古屋大學修士。從事中日技術口譯 20 年以上，曾跨足建築、捷運、土木、空調、設備與汽車等技術領域。近年主要投入建築集合住宅現場，也可承接捷運潛盾工程的現場溝通、技術會議，以及業主與廠商之間的協調；同時也服務一般中小型公司的實務商談。過去亦曾擔任鹿島建設工程例會口譯，以及<strong>「GT-R 之父」水野和敏在台專任口譯</strong>。
+      </p>
+      <p class="about-bio" data-i18n="about.p2">
+        現階段也把更多心力放在教學推廣，協助學習者運用 AI，把個人的程度、職業與當下問題，立即轉化成專屬教材與練習，實現「因材施教、量身訂做、立即呈現」。
+      </p>
 
-    <div class="teach-grid">
-      <div class="teach-card">
-        <div class="teach-card-head">
-          <div class="lang-icon">日</div>
+      <div class="credentials">
+        <div class="credential">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
           <div>
-            <h3 data-i18n="teach.j.title">日文教學</h3>
-            <div class="lang-mark" data-i18n="teach.j.mark">日本語レッスン</div>
+            <div class="lbl" data-i18n="about.cred1.lbl">EXPERIENCE</div>
+            <div class="val" data-i18n="about.cred1.val">技術・商務口譯 20+ 年</div>
           </div>
         </div>
-
-        <div class="audience-tags">
-          <span class="audience-tag" data-i18n="teach.j.tag1">台灣學生</span>
-          <span class="audience-tag" data-i18n="teach.j.tag2">成人學習者</span>
-          <span class="audience-tag" data-i18n="teach.j.tag3">AI 個人化學習</span>
-        </div>
-
-        <div class="gate">
-          <span class="gate-label" data-i18n="teach.gate.label">入學門檻</span>
-          <span data-i18n="teach.j.gate">需具備五十音識讀能力（N5 程度以上）。本課程不教零基礎。</span>
-        </div>
-
-        <ul class="feat-list">
-          <li data-i18n="teach.j.f1">初級會話．日常溝通</li>
-          <li data-i18n="teach.j.f2">觀光會話．旅遊文化用語</li>
-          <li data-i18n="teach.j.f3">中高級．商務／職場日語</li>
-          <li data-i18n="teach.j.f4">AI 生成個人化情境與即時練習</li>
-        </ul>
-      </div>
-
-      <div class="teach-card">
-        <div class="teach-card-head">
-          <div class="lang-icon">中</div>
+        <div class="credential">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
           <div>
-            <h3 data-i18n="teach.c.title">中文教學</h3>
-            <div class="lang-mark" data-i18n="teach.c.mark">中国語レッスン</div>
+            <div class="lbl" data-i18n="about.cred2.lbl">DOMAINS</div>
+            <div class="val" data-i18n="about.cred2.val">多元技術與商務領域</div>
           </div>
         </div>
-
-        <div class="audience-tags">
-          <span class="audience-tag" data-i18n="teach.c.tag1">日本人學員</span>
-          <span class="audience-tag" data-i18n="teach.c.tag2">全世界外國人</span>
-          <span class="audience-tag" data-i18n="teach.c.tag3">AI 個人化學習</span>
+        <div class="credential">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+          <div>
+            <div class="lbl" data-i18n="about.cred3.lbl">EDUCATION</div>
+            <div class="val" data-i18n="about.cred3.val">名古屋大學 修士</div>
+          </div>
         </div>
-
-        <div class="gate">
-          <span class="gate-label" data-i18n="teach.gate.label">入學門檻</span>
-          <span data-i18n="teach.c.gate">需具備基本中文會話能力（HSK 3 程度以上）。對象包含全世界想學中文的外國人。</span>
+        <div class="credential">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+          <div>
+            <div class="lbl" data-i18n="about.cred4.lbl">PHILOSOPHY</div>
+            <div class="val" data-i18n="about.cred4.val">AI 個人化學習</div>
+          </div>
         </div>
-
-        <ul class="feat-list">
-          <li data-i18n="teach.c.f1">基本會話強化</li>
-          <li data-i18n="teach.c.f2">中高級．商務／生活中文</li>
-          <li data-i18n="teach.c.f3">繁體中文與台灣文化</li>
-          <li data-i18n="teach.c.f4">AI 生成個人化情境與即時練習</li>
-        </ul>
       </div>
-    </div>
-
-    <div class="teach-format-box">
-      <div class="teach-format-icon">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-      </div>
-      <div class="teach-format-text" data-i18n="teach.format" data-i18n-html="true">
-        <strong>形式：</strong>線上 1 對 1 或小團體（2 〜 4 人）教學。課程依程度、職業與實際需求設計，並可運用 AI 即時產生專屬例句、情境、教材與練習。詳細費用、頻率與內容歡迎加入 LINE 社群或透過 Email 討論。
-      </div>
-    </div>
-
-    <div style="text-align:center; margin-top:28px;">
-      <a href="https://openchat.line.me/tw/cover/ZjQDlO8ZM2pNj_RLuBBBFk_kKgJFcW3PZy_xGPBKTYq59aOB6HbQnczgiWg" class="btn-openchat" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
-        <span data-i18n="teach.btn_openchat">加入 LINE 社群 · 諮詢教學與客製課程</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============== TEACHING PORTFOLIO ============== -->
-<section class="portfolio-section" id="portfolio">
-  <div class="portfolio-inner">
-    <div class="portfolio-head">
-      <div>
-        <div class="eyebrow" data-i18n="portfolio.eyebrow">TEACHING PORTFOLIO · 教學作品集</div>
-        <h2 class="h2" data-i18n="portfolio.h2" data-i18n-html="true">從現場語言，做成<span class="em">真正用得上的教材</span></h2>
-      </div>
-      <p class="lede" data-i18n="portfolio.lede">選一份教材，練習用日語說明施工步驟、回應同事的提問，或聽懂台日職場裡一句話的言外之意。也可以先到 YouTube 看一段職場日語教學。</p>
-    </div>
-
-    <p style="margin-bottom:24px"><a class="btn-secondary" href="https://youtube.com/@tsaichinlan" target="_blank" rel="noopener" data-i18n="portfolio.youtube">到 YouTube 看職場日語</a></p>
-    <div class="portfolio-filters" role="group" aria-label="Portfolio filters">
-      <button class="portfolio-filter active" type="button" data-filter="all" data-i18n="portfolio.filter.all">全部作品</button>
-      <button class="portfolio-filter" type="button" data-filter="engineering" data-i18n="portfolio.filter.engineering">工程日語</button>
-      <button class="portfolio-filter" type="button" data-filter="conversation" data-i18n="portfolio.filter.conversation">情境會話</button>
-      <button class="portfolio-filter" type="button" data-filter="culture" data-i18n="portfolio.filter.culture">文化教材</button>
-    </div>
-
-    <div class="portfolio-grid">
-<article class="portfolio-card" data-category="engineering">
-<div class="portfolio-cover"><span class="mark">潛盾</span><span class="type">Shield OJT Academy</span></div>
-<div class="portfolio-body"><div class="portfolio-meta">FOBEE Engineering Academy · 教材籌備中</div><h3 class="portfolio-title">泥水加壓潛盾工程實務技術研修學院</h3><p lang="ja" style="color:#005BBB">泥水式シールド工事・実務技術研修アカデミー</p><p class="portfolio-desc">12大技術專編、120章規劃、30週研修計畫。中日雙語工程師OJT教材，陸續更新。</p><a class="portfolio-link" href="/works/shield-ojt/">查看公開研修計畫</a></div></article>
-      <article class="portfolio-card" data-category="engineering">
-        <div class="portfolio-cover"><span class="mark">現場</span><span class="type">Engineering Japanese</span></div>
-        <div class="portfolio-body">
-          <div class="portfolio-meta" data-i18n="portfolio.p1.meta">工程日語 · 互動教材</div>
-          <h3 class="portfolio-title" data-i18n="portfolio.p1.title">工程現場日語實戰教材</h3>
-          <p class="portfolio-desc" data-i18n="portfolio.p1.desc">以建築、土木與現場協調為主題，把專業術語、會議表達與真實溝通情境整合成可操作教材。</p>
-          <a class="portfolio-link" href="https://claude.ai/public/artifacts/791f67f8-32ec-4fe5-9605-8c9e27f916a1" target="_blank" rel="noopener" data-i18n="portfolio.open">開啟作品</a>
-        </div>
-      </article>
-      <article class="portfolio-card" data-category="engineering">
-        <div class="portfolio-cover"><span class="mark">現場</span><span class="type">Metro SitePrep OJT</span></div>
-        <div class="portfolio-body">
-          <div class="portfolio-meta" data-i18n="portfolio.p4.meta">捷運準備工程 · OJT 雙語教材</div>
-          <h3 class="portfolio-title" data-i18n="portfolio.p4.title">捷運土木工程 OJT：開工準備與現地調查</h3>
-          <p class="portfolio-desc" data-i18n="portfolio.p4.desc">以捷運開工準備、地盤鑽探、SPT與平板載重試驗、管線透地雷達及臺灣職安法規（丁類危評/交維）為主題之雙向雙語實務互動教材。</p>
-          <a class="portfolio-link" href="/works/metro-siteprep-ojt.html" target="_blank" rel="noopener" data-i18n="portfolio.open">開啟作品</a>
-        </div>
-      </article>
-      <article class="portfolio-card" data-category="engineering">
-        <div class="portfolio-cover"><span class="mark">現場</span><span class="type">Slurry Plant OJT</span></div>
-        <div class="portfolio-body">
-          <div class="portfolio-meta" data-i18n="portfolio.p5.meta">泥水加壓潛盾 · OJT 雙語教材</div>
-          <h3 class="portfolio-title" data-i18n="portfolio.p5.title">潛盾工程 OJT：泥水處理設備機制・施工計畫與日常點檢</h3>
-          <p class="portfolio-desc" data-i18n="portfolio.p5.desc">彙整泥水處理廠四階段固液分離機制、24組四層級專業單字、8大工程文書與口譯語法、《泥水處理設備施工計畫書》與《日常自主點檢表》中日對譯及異常因果鏈會話測驗。</p>
-          <a class="portfolio-link" href="/works/slurry-plant-ojt.html" target="_blank" rel="noopener" data-i18n="portfolio.open">開啟作品</a>
-        </div>
-      </article>
-      <article class="portfolio-card" data-category="conversation">
-        <div class="portfolio-cover"><span class="mark">対話</span><span class="type">Situational Learning</span></div>
-        <div class="portfolio-body">
-          <div class="portfolio-meta" data-i18n="portfolio.p2.meta">情境會話 · 雙語學習</div>
-          <h3 class="portfolio-title" data-i18n="portfolio.p2.title">中日雙語情境學習</h3>
-          <p class="portfolio-desc" data-i18n="portfolio.p2.desc">用對話、任務與提問帶動輸出，讓學習者不只是「看得懂」，更能在工作與生活中真正說出口。</p>
-          <a class="portfolio-link" href="https://claude.ai/public/artifacts/1119ac75-122e-4c4e-aadb-dbd83029e156" target="_blank" rel="noopener" data-i18n="portfolio.open">開啟作品</a>
-        </div>
-      </article>
-      <article class="portfolio-card" data-category="culture">
-        <div class="portfolio-cover"><span class="mark">文化</span><span class="type">Culture &amp; Language</span></div>
-        <div class="portfolio-body">
-          <div class="portfolio-meta" data-i18n="portfolio.p3.meta">文化理解 · 互動教材</div>
-          <h3 class="portfolio-title" data-i18n="portfolio.p3.title">職場語感與文化溝通</h3>
-          <p class="portfolio-desc" data-i18n="portfolio.p3.desc">從台日文化差異切入，整理職場語感、隱性規則與溝通策略，讓語言學習跨過「文法正確但氣氛不對」的那道牆。</p>
-          <a class="portfolio-link" href="https://claude.ai/public/artifacts/80be4662-e7f7-441f-b45d-33bf3ff703ee" target="_blank" rel="noopener" data-i18n="portfolio.open">開啟作品</a>
-        </div>
-      </article>
-    </div>
-    <p class="portfolio-note" data-i18n="portfolio.note">作品集將持續更新。課程教材會依學員程度、職種與實際需求重新設計。</p>
-    <div style="text-align:center; margin-top:24px;">
-      <a href="https://openchat.line.me/tw/cover/ZjQDlO8ZM2pNj_RLuBBBFk_kKgJFcW3PZy_xGPBKTYq59aOB6HbQnczgiWg" class="btn-openchat" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
-        <span data-i18n="portfolio.btn_openchat">進入 LINE 社群交流 · 索取教材範本</span>
-      </a>
     </div>
   </div>
 </section>
@@ -2133,7 +2430,7 @@
         <svg viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
       </div>
       <div class="ch-label" data-i18n="contact.line.label">LINE 社群</div>
-      <div class="ch-val" data-i18n="contact.line.val">建築・土木・日語專精</div>
+      <div class="ch-val" data-i18n="contact.line.val">技術・商務・實務日語</div>
       <div class="ch-sub" data-i18n="contact.line.sub">語言學習與現場交流</div>
     </a>
     <a class="contact-card" href="mailto:fobee2@gmail.com">
@@ -2169,21 +2466,23 @@
         <span class="name">FOBEE</span>
       </a>
       <p data-i18n="footer.tagline" data-i18n-html="true">
-        日中技術口譯．名古屋大學 修士<br/>
-        多元技術領域．小型技術會議．AI 個人化教學
+        日中技術・商務口譯．名古屋大學 修士<br/>
+        多元技術與商務領域．小型技術會議．AI 個人化教學
       </p>
     </div>
     <div class="footer-links">
-      <a href="#about" data-i18n="nav.about">關於</a>
-      <a href="#interpret" data-i18n="nav.interpret">口譯服務</a>
+      <a href="#subscribe" data-i18n="nav.subscribe">免費電子報</a>
       <a href="#teach" data-i18n="nav.teach">教學</a>
       <a href="#portfolio" data-i18n="nav.portfolio">教學作品集</a>
+      <a href="#interpret" data-i18n="nav.interpret">口譯服務</a>
+      <a href="#about" data-i18n="nav.about">關於</a>
+      <a href="#clients" data-i18n="nav.clients">服務實績</a>
       <a href="#testimonials" data-i18n="nav.testi">學員評價</a>
       <a href="#contact" data-i18n="nav.contact">聯絡</a>
     </div>
   </div>
   <div class="footer-bottom">
-    <span data-i18n="footer.copy">© 2026 FOBEE．日中技術口譯．All rights reserved.</span>
+    <span data-i18n="footer.copy">© 2026 FOBEE．日中技術・商務口譯與教學．All rights reserved.</span>
   </div>
 </footer>
 
@@ -2193,9 +2492,10 @@
   // ============================================================
   const i18n = {
     zh: {
-      "meta.title": "FOBEE｜日中技術口譯・AI 個人化教學",
-      "meta.desc": "FOBEE｜20 年以上日中技術口譯經驗，承接小型技術會議、現場協調與實務商談，並提供 AI 個人化語言教學。",
-      "brand.role": "日中技術口譯",
+      "meta.title": "FOBEE｜日中技術・商務口譯與 AI 個人化教學",
+      "meta.desc": "FOBEE｜20 年以上日中技術與商務口譯經驗，跨足建築土木、製造設備與企業商談，並提供 AI 個人化一對一日語／中文教學與免費實務電子報。",
+      "brand.role": "日中技術・商務口譯與教學",
+      "nav.subscribe": "免費電子報",
       "nav.about": "關於",
       "nav.interpret": "口譯服務",
       "nav.teach": "教學",
@@ -2203,35 +2503,68 @@
       "nav.clients": "服務實績",
       "nav.testi": "學員評價",
       "nav.contact": "聯絡",
-      "nav.cta": "詢問口譯",
+      "nav.cta": "免費訂閱教材",
       "float.line": "LINE 社群",
 
-      "hero.eyebrow": "JAPANESE INTERPRETATION · TAIPEI",
-      "hero.title": "建築與土木工程中日口譯",
-      "hero.subtitle": "設計變更後，現場要依哪一版圖說施工？我協助台日團隊在<strong>集合住宅工地、捷運潛盾工程與技術會議</strong>中釐清這類問題。<br/>我也把 20 多年的口譯經驗帶進一對一課堂，陪你用日語或中文說明進度、確認條件、提出疑問。",
-      "hero.meta1": "YEARS · 年資",
+      "hero.eyebrow": "JP ↔ ZH INTERPRETING & AI-TAILORED LESSONS",
+      "hero.title": '日中技術・商務口譯<br/>與 <span class="accent">AI 個人化教學</span>',
+      "hero.subtitle": "協助台日團隊在<strong>技術會議、工程現場與企業商談</strong>中精準對齊，並將 20 多年跨足建築土木、製造設備與汽車產業的口譯實戰，轉化為一對一客製化日語／中文課程，陪你在職場自信溝通。",
+      "hero.meta1": "YEARS · 技術與商務",
       "hero.meta2": "名古屋大學",
-      "hero.meta3": "技術・商談",
+      "hero.meta3": "個人化實務教學",
+      "hero.cta_sub": "免費訂閱實務日語電子報",
       "hero.cta1": "詢問口譯案",
       "teach.diagnosis": "預約 25 分鐘一對一試上課（NT$250）",
       "teach.book": "預約 25 分鐘一對一試上課（NT$250）",
       "hero.cta2": "了解教學服務",
       "hero.stamp1": "受 付 中",
       "hero.stamp2": "NOW BOOKING",
-      "hi.d1": "建築現場",
-      "hi.d2": "潛盾工程",
-      "hi.d3": "技術會議",
-      "hi.d4": "現場協調",
-      "hi.d5": "商談",
+      "hi.big": "日中 技術・商務<br/>通訳 × 教學",
+      "hi.d1": "技術會議",
+      "hi.d2": "建築土木",
+      "hi.d3": "製造設備",
+      "hi.d4": "商務談判",
+      "hi.d5": "AI 教材",
+
+      "sub.eyebrow": "FREE NEWSLETTER · 免費電子報",
+      "sub.h2": '每週 1 則｜<span class="em">台日職場與技術會議</span>實戰日語',
+      "sub.desc": "從 20 年台日會議與現場提煉：如何禮貌追問進度、委婉確認規格與交期變更、聽懂日方「言外之意」。不限產業，工程、製造與一般日商上班族都適用。",
+      "sub.bonus": "🎁 訂閱即免費解鎖：精選互動實務教材與最新職場日語筆記通知",
+      "sub.email_lbl": "你的 Email（接收免費教材與每週一則）",
+      "sub.topic_lbl": "最想學的主題（選填，幫你調整內容）",
+      "sub.t1": "商務・職場會話",
+      "sub.t2": "技術・工程溝通",
+      "sub.t3": "AI 個人化自學",
+      "sub.submit": "免費訂閱實務日語電子報",
+      "sub.note": "不需加入公開群組・絕不發垃圾信・隨時可退訂",
+      "sub.sending": "送出中…",
+      "sub.success": '✓ 訂閱成功！感謝加入 FOBEE 實務日語電子報。你可以先到 <a href="#portfolio">教學作品集</a> 體驗免費互動教材，或直接 <a href="/trial/">預約 25 分鐘試上課</a>。',
+      "sub.error": "送出時發生問題，請稍後再試，或直接來信 fobee2@gmail.com。",
+
+      "price.p1.badge": "推薦第一步",
+      "price.p1.title": "25 分鐘一對一試上課",
+      "price.p1.unit": "/ 體驗一次",
+      "price.p1.desc": "帶一個工作或開會卡住的情境來，現場演練並立即用 AI 生成你的專屬練習教材。",
+      "price.p1.cta": "立即預約試上課",
+      "price.p2.badge": "職場・技術日語（N5+）",
+      "price.p2.title": "商務與技術實務日語",
+      "price.p2.unit": "/ 50 分鐘",
+      "price.p2.desc": "適合工程師、製造業、專案管理與日商上班族。專攻會議報告、條件確認與專業詞彙。",
+      "price.p2.meta": "線上 1 對 1 或 2–4 人小班",
+      "price.p3.badge": "日語會話 / 華語（HSK 3+）",
+      "price.p3.title": "日常進階會話・繁體中文",
+      "price.p3.unit": "/ 50 分鐘",
+      "price.p3.desc": "擺脫死背教科書，針對生活深度對話，或協助日本／外國學員掌握自然台灣職場中文。",
+      "price.p3.meta": "全球線上授課・彈性排課",
 
       "about.eyebrow": "ABOUT FOBEE",
       "about.h2": '20 年，<span class="em">站在日方與台方之間</span>。',
       "about.p1": "名古屋大學修士。從事中日技術口譯 20 年以上，曾跨足建築、捷運、土木、空調、設備與汽車等技術領域。近年主要投入建築集合住宅現場，也可承接捷運潛盾工程的現場溝通、技術會議，以及業主與廠商之間的協調；同時也服務一般中小型公司的實務商談。過去亦曾擔任鹿島建設工程例會口譯，以及<strong>「GT-R 之父」水野和敏在台專任口譯</strong>。",
       "about.p2": "現階段也把更多心力放在教學推廣，協助學習者運用 AI，把個人的程度、職業與當下問題，立即轉化成專屬教材與練習，實現「因材施教、量身訂做、立即呈現」。",
       "about.cred1.lbl": "EXPERIENCE",
-      "about.cred1.val": "技術口譯 20+ 年",
+      "about.cred1.val": "技術・商務口譯 20+ 年",
       "about.cred2.lbl": "DOMAINS",
-      "about.cred2.val": "多元技術領域",
+      "about.cred2.val": "多元技術與商務領域",
       "about.cred3.lbl": "EDUCATION",
       "about.cred3.val": "名古屋大學 修士",
       "about.cred4.lbl": "PHILOSOPHY",
@@ -2241,7 +2574,7 @@
       "online.sub": "無論你身在台灣、日本、或世界任一角落，只要有網路即可上課",
 
       "interp.eyebrow": "INTERPRETATION SERVICES · 口譯服務",
-      "interp.h2": '<span class="em">日中</span>技術口譯<span class="jp-mark">通訳サービス</span>',
+      "interp.h2": '<span class="em">日中</span>技術・商務口譯<span class="jp-mark">通訳サービス</span>',
       "interp.lede": "服務以小型技術會議、工程現場溝通，以及業主與廠商間的商談為主。重視專業術語、立場與責任關係，也適合一般中小型公司的會議與實務談判。",
       "interp.s1.title": "小型技術會議口譯",
       "interp.s1.jp": "技術会議通訳 · Technical Meetings",
@@ -2273,7 +2606,7 @@
       "teach.j.gate": "需具備五十音識讀能力（N5 程度以上）。本課程不教零基礎。",
       "teach.j.f1": "初級會話．日常溝通",
       "teach.j.f2": "觀光會話．旅遊文化用語",
-      "teach.j.f3": "中高級．商務／職場日語",
+      "teach.j.f3": "中高級．商務／職場與技術日語",
       "teach.j.f4": "AI 生成個人化情境與即時練習",
       "teach.c.title": "中文教學",
       "teach.c.mark": "中国語レッスン",
@@ -2285,7 +2618,7 @@
       "teach.c.f2": "中高級．商務／生活中文",
       "teach.c.f3": "繁體中文與台灣文化",
       "teach.c.f4": "AI 生成個人化情境與即時練習",
-      "teach.format": "<strong>形式：</strong>線上 1 對 1 或小團體（2 〜 4 人）教學。課程依程度、職業與實際需求設計，並可運用 AI 即時產生專屬例句、情境、教材與練習。詳細費用、頻率與內容歡迎加入 LINE 社群或透過 Email 討論。",
+      "teach.format": "<strong>形式：</strong>線上 1 對 1 或小團體（2 〜 4 人）教學。課程依程度、職業與實際需求設計，並可運用 AI 即時產生專屬例句、情境、教材與練習。歡迎直接預約 25 分鐘試上課，或加入 LINE 社群討論。",
       "teach.btn_openchat": "加入 LINE 社群 · 諮詢教學與客製課程",
 
 
@@ -2342,21 +2675,22 @@
       "contact.h2": '案件詢問．<span class="em">直接聯繫</span>',
       "contact.lede": "口譯專案請透過 Email 聯繫；日語／中文教學諮詢與教材交流，歡迎加入專屬 LINE 社群。",
       "contact.line.label": "LINE 社群",
-      "contact.line.val": "建築・土木・日語專精",
+      "contact.line.val": "技術・商務・實務日語",
       "contact.line.sub": "語言學習與現場交流",
       "contact.email.label": "EMAIL",
       "contact.email.sub": "口譯案・商務合作洽詢",
       "contact.yt.sub": "影音教學與現場分享",
       "contact.cta": "加入 LINE 社群（日語／中文學習與交流）",
 
-      "footer.tagline": "日中技術口譯．名古屋大學 修士<br/>小型技術會議．現場協調．AI 個人化教學",
-      "footer.copy": "© 2026 FOBEE．日中技術口譯．All rights reserved."
+      "footer.tagline": "日中技術・商務口譯．名古屋大學 修士<br/>多元技術與商務領域．小型技術會議．AI 個人化教學",
+      "footer.copy": "© 2026 FOBEE．日中技術・商務口譯與教學．All rights reserved."
     },
 
     ja: {
-      "meta.title": "FOBEE｜日中技術通訳・AI個別レッスン",
-      "meta.desc": "FOBEE｜20年以上の日中技術通訳経験。少人数の技術会議、現場調整、実務商談に対応し、AIを活用した個別最適化レッスンを提供。",
-      "brand.role": "日中技術通訳",
+      "meta.title": "FOBEE｜日中技術・ビジネス通訳＆AI個別最適化レッスン",
+      "meta.desc": "FOBEE｜20年以上の日中技術・ビジネス通訳経験。建築土木・製造設備・企業商談に対応し、AI活用の個別最適化日本語・中国語レッスンと無料メルマガを提供。",
+      "brand.role": "日中技術・ビジネス通訳＆レッスン",
+      "nav.subscribe": "無料メルマガ",
       "nav.about": "プロフィール",
       "nav.interpret": "通訳サービス",
       "nav.teach": "レッスン",
@@ -2364,26 +2698,59 @@
       "nav.clients": "実績",
       "nav.testi": "受講者の声",
       "nav.contact": "お問合せ",
-      "nav.cta": "通訳のご依頼",
+      "nav.cta": "無料メルマガ登録",
       "float.line": "LINE オープンチャット",
 
-      "hero.eyebrow": "日中通訳・台北",
-      "hero.title": "建築・土木の日中通訳",
-      "hero.subtitle": "設計変更後は、どの図面に基づいて施工するのか。<strong>集合住宅の建設現場や地下鉄のシールド工事、技術打合せ</strong>で、日台の担当者がこうした点を確認し合えるよう通訳します。<br/>個人レッスンでは、20年以上の通訳経験を生かし、日本語または中国語で進捗を報告したり、条件を確かめたりする練習をします。",
-      "hero.meta1": "年の現場経験",
+      "hero.eyebrow": "JP ↔ ZH INTERPRETING & AI-TAILORED LESSONS",
+      "hero.title": '日中技術・ビジネス通訳<br/>＆ <span class="accent">AI個別最適化レッスン</span>',
+      "hero.subtitle": "<strong>技術会議・工事現場・企業商談</strong>で日台チームの意思疎通を支え、建築土木・製造設備・自動車など20年以上の実務経験を、AI活用の個別最適化日本語・中国語レッスンへ還元します。",
+      "hero.meta1": "年の技術・商談経験",
       "hero.meta2": "名古屋大学",
-      "hero.meta3": "技術・商談",
+      "hero.meta3": "個別最適化レッスン",
+      "hero.cta_sub": "無料の実務語学メルマガに登録",
       "hero.cta1": "通訳のご依頼",
       "teach.diagnosis": "25分間のマンツーマン体験レッスンを予約（NT$250）",
       "teach.book": "25分間のマンツーマン体験レッスンを予約（NT$250）",
       "hero.cta2": "レッスン案内",
       "hero.stamp1": "受 付 中",
       "hero.stamp2": "NOW BOOKING",
-      "hi.d1": "建築現場",
-      "hi.d2": "シールド工事",
-      "hi.d3": "技術会議",
-      "hi.d4": "現場調整",
-      "hi.d5": "商談",
+      "hi.big": "日中 技術・商務<br/>通訳 × レッスン",
+      "hi.d1": "技術会議",
+      "hi.d2": "建築土木",
+      "hi.d3": "製造設備",
+      "hi.d4": "企業商談",
+      "hi.d5": "AI教材",
+
+      "sub.eyebrow": "FREE NEWSLETTER · 無料メルマガ",
+      "sub.h2": '週1回配信｜<span class="em">日台ビジネス＆技術会議</span>の実践フレーズ',
+      "sub.desc": "20年の通訳現場から厳選：進捗の丁寧な確認、仕様変更や納期調整の伝え方、日台職場のニュアンスまで。建設・製造・一般ビジネスどの職種でも使える表現をお届けします。",
+      "sub.bonus": "🎁 登録特典：無料インタラクティブ教材＆最新ビジネス語学ノートのご案内",
+      "sub.email_lbl": "メールアドレス（無料教材・週1回配信の受信先）",
+      "sub.topic_lbl": "関心のあるテーマ（任意）",
+      "sub.t1": "ビジネス・職場会話",
+      "sub.t2": "技術・現場コミュニケーション",
+      "sub.t3": "AI活用セルフ学習",
+      "sub.submit": "無料メルマガに登録する",
+      "sub.note": "公開グループ参加不要・広告なし・いつでも解除可能",
+      "sub.sending": "送信中…",
+      "sub.success": '✓ ご登録ありがとうございます！まずは <a href="#portfolio">教材ポートフォリオ</a> で無料教材をお試しいただくか、<a href="/trial/">25分体験レッスン</a> をご予約ください。',
+      "sub.error": "送信に失敗しました。時間をおいて再度お試しいただくか、fobee2@gmail.com までご連絡ください。",
+
+      "price.p1.badge": "まずはここから",
+      "price.p1.title": "25分マンツーマン体験レッスン",
+      "price.p1.unit": "/ 初回限定",
+      "price.p1.desc": "次の会議や仕事で伝えたい場面をお持ちください。その場でロールプレイし、AIで専用練習教材を作成します。",
+      "price.p1.cta": "体験レッスンを予約",
+      "price.p2.badge": "職場・技術日本語（N5以上）",
+      "price.p2.title": "ビジネス＆技術実践レッスン",
+      "price.p2.unit": "/ 50分",
+      "price.p2.desc": "エンジニア、製造業、プロジェクト管理、日系企業勤務の方向け。会議報告・条件確認・専門語彙を強化。",
+      "price.p2.meta": "オンライン1対1 または 2〜4名少人数",
+      "price.p3.badge": "日常会話 / 中国語（HSK3以上）",
+      "price.p3.title": "日常・ビジネス中国語＆日本語",
+      "price.p3.unit": "/ 50分",
+      "price.p3.desc": "教科書を離れ、自然な会話力や台湾の職場・ビジネスで通じる繁体字中国語を実践的に習得します。",
+      "price.p3.meta": "世界中どこでもオンライン受講可能",
 
       "about.eyebrow": "ABOUT FOBEE",
       "about.h2": '20年、<span class="em">日本側と台湾側のあいだ</span>に。',
@@ -2402,7 +2769,7 @@
       "online.sub": "台湾、日本、世界のどこからでも、ネット環境があれば受講可能",
 
       "interp.eyebrow": "通訳サービス",
-      "interp.h2": '<span class="em">日中</span>技術通訳<span class="jp-mark">Interpretation</span>',
+      "interp.h2": '<span class="em">日中</span>技術・ビジネス通訳<span class="jp-mark">Interpretation</span>',
       "interp.lede": "少人数の技術会議、工事現場でのコミュニケーション、発注者・業者間の打合せを中心に対応。専門用語だけでなく、立場と責任関係を踏まえた実務的な通訳を重視します。中小企業の会議や商談にも対応可能です。",
       "interp.s1.title": "少人数の技術会議通訳",
       "interp.s1.jp": "Technical Meetings",
@@ -2503,21 +2870,22 @@
       "contact.h2": '案件のご相談．<span class="em">直接ご連絡ください</span>',
       "contact.lede": "通訳案件のご依頼はメールにて、日本語・中国語レッスンや教材に関するご相談は LINE オープンチャットにてお気軽にご連絡ください。",
       "contact.line.label": "LINE オープンチャット",
-      "contact.line.val": "建築・土木・技術日本語",
+      "contact.line.val": "技術・ビジネス実践語学",
       "contact.line.sub": "語学学習・実務交流",
       "contact.email.label": "EMAIL",
       "contact.email.sub": "通訳案件・ビジネス商談",
       "contact.yt.sub": "動画解説・現場ノウハウ",
       "contact.cta": "LINE オープンチャットに参加する",
 
-      "footer.tagline": "日中技術通訳・名古屋大学 修士<br/>少人数の技術会議・現場調整・AI個別最適化レッスン",
-      "footer.copy": "© 2026 FOBEE・日中技術通訳・All rights reserved."
+      "footer.tagline": "日中技術・ビジネス通訳・名古屋大学 修士<br/>少人数の技術会議・現場調整・AI個別最適化レッスン",
+      "footer.copy": "© 2026 FOBEE・日中技術・ビジネス通訳＆レッスン・All rights reserved."
     },
 
     en: {
-      "meta.title": "FOBEE | Japanese-Chinese Technical Interpreting & AI-Powered Learning",
-      "meta.desc": "FOBEE | Japanese-Chinese technical interpreting with 20+ years of experience, available for small technical meetings, on-site coordination, practical business discussions, and AI-personalized learning.",
-      "brand.role": "JP-ZH Technical Interpreter",
+      "meta.title": "FOBEE | JP–ZH Technical & Business Interpreting & AI Lessons",
+      "meta.desc": "FOBEE | 20+ years of Japanese-Chinese technical and business interpreting across construction, manufacturing, and corporate talks, plus AI-personalized 1-on-1 lessons and free weekly notes.",
+      "brand.role": "JP-ZH Interpreting & AI Lessons",
+      "nav.subscribe": "Newsletter",
       "nav.about": "About",
       "nav.interpret": "Interpretation",
       "nav.teach": "Teaching",
@@ -2525,26 +2893,59 @@
       "nav.clients": "Clients",
       "nav.testi": "Reviews",
       "nav.contact": "Contact",
-      "nav.cta": "Hire Now",
+      "nav.cta": "Free Newsletter",
       "float.line": "LINE OpenChat",
 
-      "hero.eyebrow": "JAPANESE-CHINESE INTERPRETATION · TAIPEI",
-      "hero.title": "Japanese–Chinese interpreting for construction",
-      "hero.subtitle": "Which drawing should the crew use after a design change? I interpret between Japanese and Mandarin on <strong>residential building sites, metro shield tunnelling projects and in technical meetings</strong>.<br/>My one-to-one lessons draw on over 20 years of interpreting experience to help you report progress, clarify requirements and ask follow-up questions.",
-      "hero.meta1": "YEARS",
+      "hero.eyebrow": "JP ↔ ZH INTERPRETING & AI-TAILORED LESSONS",
+      "hero.title": 'JP–ZH Technical &amp; Business<br/>Interpreting &amp; <span class="accent">AI Lessons</span>',
+      "hero.subtitle": "Helping Japan–Taiwan teams align in <strong>technical meetings, engineering sites, and business negotiations</strong>—and turning 20+ years of cross-industry interpreting into AI-tailored one-to-one Japanese &amp; Chinese lessons.",
+      "hero.meta1": "YEARS · TECH & BIZ",
       "hero.meta2": "Nagoya Univ.",
-      "hero.meta3": "TECH & BUSINESS",
+      "hero.meta3": "AI-TAILORED LESSONS",
+      "hero.cta_sub": "Subscribe to Free Weekly Notes",
       "hero.cta1": "Hire as Interpreter",
       "teach.diagnosis": "Book a 25-minute one-to-one trial lesson (NT$250)",
       "teach.book": "Book a 25-minute one-to-one trial lesson (NT$250)",
       "hero.cta2": "Teaching Services",
       "hero.stamp1": "NOW",
       "hero.stamp2": "BOOKING",
-      "hi.d1": "Building Sites",
-      "hi.d2": "Shield Tunneling",
-      "hi.d3": "Tech Meetings",
-      "hi.d4": "Site Coordination",
-      "hi.d5": "Business Talks",
+      "hi.big": "JP–ZH Tech &amp; Biz<br/>Interpreting × Teaching",
+      "hi.d1": "Tech Meetings",
+      "hi.d2": "Civil & Build",
+      "hi.d3": "Equipment",
+      "hi.d4": "Business Talks",
+      "hi.d5": "AI Materials",
+
+      "sub.eyebrow": "FREE WEEKLY NEWSLETTER",
+      "sub.h2": 'Weekly Practical Notes | <span class="em">Japan–Taiwan Workplace &amp; Tech Japanese</span>',
+      "sub.desc": "Distilled from 20+ years in real meetings and project sites: how to follow up politely, confirm spec or schedule changes, and read between the lines in Japanese workplaces.",
+      "sub.bonus": "🎁 Free with subscription: curated interactive workplace materials & weekly phrase updates",
+      "sub.email_lbl": "Your Email (for free materials & weekly notes)",
+      "sub.topic_lbl": "Topics you want most (optional)",
+      "sub.t1": "Business & Workplace",
+      "sub.t2": "Technical & Engineering",
+      "sub.t3": "AI Self-Study",
+      "sub.submit": "Subscribe Free to Weekly Notes",
+      "sub.note": "No public group required · No spam · Unsubscribe anytime",
+      "sub.sending": "Subscribing…",
+      "sub.success": '✓ Subscribed! Thank you for joining. Explore free interactive resources in the <a href="#portfolio">Teaching Portfolio</a> or <a href="/trial/">book a 25-min trial lesson</a>.',
+      "sub.error": "Something went wrong. Please try again or email fobee2@gmail.com.",
+
+      "price.p1.badge": "RECOMMENDED FIRST STEP",
+      "price.p1.title": "25-Min 1-on-1 Trial Lesson",
+      "price.p1.unit": "/ one-time",
+      "price.p1.desc": "Bring a real work or meeting scenario you get stuck on. Practise live and get AI-tailored study materials on the spot.",
+      "price.p1.cta": "Book Trial Lesson",
+      "price.p2.badge": "WORKPLACE & TECH JP (N5+)",
+      "price.p2.title": "Business & Technical Japanese",
+      "price.p2.unit": "/ 50 min",
+      "price.p2.desc": "Built for engineers, manufacturing teams, PMs, and Japanese-firm professionals: reporting, clarifying specs, and nuance.",
+      "price.p2.meta": "Online 1-on-1 or small group (2–4)",
+      "price.p3.badge": "CONVERSATION / MANDARIN (HSK 3+)",
+      "price.p3.title": "Daily Japanese & Taiwan Mandarin",
+      "price.p3.unit": "/ 50 min",
+      "price.p3.desc": "Move beyond textbooks for natural conversation, or help Japanese and global learners master practical Taiwan Mandarin.",
+      "price.p3.meta": "Online worldwide · Flexible schedule",
 
       "about.eyebrow": "ABOUT FOBEE",
       "about.h2": '20 years, <span class="em">between Japan and Taiwan</span>.',
@@ -2563,7 +2964,7 @@
       "online.sub": "Whether you are in Taiwan, Japan, or anywhere on earth — all you need is internet",
 
       "interp.eyebrow": "INTERPRETATION SERVICES",
-      "interp.h2": '<span class="em">Japanese-Chinese</span> technical interpreting<span class="jp-mark">Services</span>',
+      "interp.h2": '<span class="em">Japanese-Chinese</span> technical &amp; business interpreting<span class="jp-mark">Services</span>',
       "interp.lede": "Focused on small technical meetings, on-site engineering communication, and owner-vendor discussions. The service prioritizes technical terminology, roles, and responsibility boundaries, and also supports practical meetings and negotiations for small and midsize companies.",
       "interp.s1.title": "Small Technical Meetings",
       "interp.s1.jp": "Interactive Meetings · 技術会議通訳",
@@ -2664,15 +3065,15 @@
       "contact.h2": 'Project inquiries · <span class="em">reach out directly</span>',
       "contact.lede": "For interpreting projects, please contact via Email; for language tutoring and materials, welcome to join our LINE OpenChat.",
       "contact.line.label": "LINE OPENCHAT",
-      "contact.line.val": "Architecture & Civil Japanese",
+      "contact.line.val": "Tech & Business Japanese",
       "contact.line.sub": "Language & Practice Community",
       "contact.email.label": "EMAIL",
       "contact.email.sub": "Interpreting & Business Inquiries",
       "contact.yt.sub": "Video Lessons & Field Insights",
       "contact.cta": "Join our LINE OpenChat",
 
-      "footer.tagline": "Japanese-Chinese Technical Interpreter · M.A. Nagoya University<br/>Small Technical Meetings · On-site Coordination · AI-Personalized Learning",
-      "footer.copy": "© 2026 FOBEE · Japanese-Chinese Technical Interpreting · All rights reserved."
+      "footer.tagline": "Japanese-Chinese Technical & Business Interpreter · M.A. Nagoya University<br/>Small Technical Meetings · On-site Coordination · AI-Personalized Learning",
+      "footer.copy": "© 2026 FOBEE · Technical & Business Interpreting & Teaching · All rights reserved."
     }
   };
 
@@ -2767,9 +3168,64 @@
     .then(data => { portfolioItems = Array.isArray(data.items) ? data.items : []; renderPortfolio(); })
     .catch(error => console.warn("Portfolio fallback is in use.", error));
 
-  // scroll reveal
-  const revealEls = document.querySelectorAll(".service-card, .teach-card, .portfolio-card, .credential, .client-cell, .contact-card, .domain-cell, .testi-card");
+  // newsletter form (Netlify Forms AJAX submit)
+  (function initNewsletter() {
+    const form = document.getElementById("newsletter-form");
+    const statusEl = document.getElementById("sub-status");
+    const submitBtn = document.getElementById("sub-btn");
+    if (!form || !statusEl) return;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const lang = document.body.getAttribute("data-lang") || "zh";
+      const dict = i18n[lang] || i18n.zh;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = dict["sub.sending"] || "送出中…";
+      }
+      statusEl.className = "subscribe-status";
+      statusEl.innerHTML = "";
+
+      try {
+        const formData = new FormData(form);
+        const params = new URLSearchParams();
+        for (const [k, v] of formData.entries()) {
+          params.append(k, v);
+        }
+        const res = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: params.toString()
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        form.reset();
+        statusEl.className = "subscribe-status show";
+        statusEl.innerHTML = dict["sub.success"] || "訂閱成功！";
+      } catch (err) {
+        statusEl.className = "subscribe-status show error";
+        statusEl.textContent = dict["sub.error"] || "送出失敗，請稍後再試。";
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = dict["sub.submit"] || "免費訂閱實務日語電子報";
+        }
+      }
+    });
+  })();
+
+  // scroll reveal (with anchor-jump & fast-scroll safety)
+  const revealEls = document.querySelectorAll(".service-card, .teach-card, .price-card, .portfolio-card, .credential, .client-cell, .contact-card, .domain-cell, .testi-card");
   revealEls.forEach(el => el.classList.add("reveal"));
+  function revealInView() {
+    const vh = window.innerHeight || 800;
+    revealEls.forEach(el => {
+      if (el.classList.contains("visible")) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 1.05) {
+        el.classList.add("visible");
+      }
+    });
+  }
   const ro = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
@@ -2777,8 +3233,11 @@
         ro.unobserve(e.target);
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.05 });
   revealEls.forEach(el => ro.observe(el));
+  window.addEventListener("hashchange", () => setTimeout(revealInView, 120));
+  window.addEventListener("scroll", revealInView, { passive: true });
+  setTimeout(revealInView, 150);
 </script>
 
 </body>

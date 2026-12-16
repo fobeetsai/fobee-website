@@ -1,6 +1,6 @@
 (()=>{
 'use strict'
-const {salt,start}={"salt":"BbgBh4C0BajQST6GmzwKusszSZdRY3Lc","start":"77ece73bd70abb910f812cde8bd2d4a0"}, e=s=>document.querySelector(s), frame=e('iframe'),pass=e('#pass'),status=e('#status')
+const {salt,start}={"salt":"BbgBh4C0BajQST6GmzwKusszSZdRY3Lc","start":"d4b4c9ce5ffdca97ee91743885d22124"}, e=s=>document.querySelector(s), frame=e('iframe'),pass=e('#pass'),status=e('#status')
 const enc=new TextEncoder(),dec=new TextDecoder()
 let key,dirs,timeout,locked=false,version=0,teacher=0,view='',bookUrl
 const images=new Map()
